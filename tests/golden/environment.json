@@ -1,0 +1,8 @@
+{
+ "note": "golden.json was recorded in this environment. Exact (bit-for-bit) comparison is only meaningful with these versions: other numpy/scipy/pandas builds round differently, and the differences can flip a campaign's decisions. Recreate it with environment.yml.",
+ "python": "3.11",
+ "numpy": "1.26.4",
+ "scipy": "1.12.0",
+ "pandas": "2.3.3",
+ "platform": "arm64 Darwin (macOS, Apple silicon)"
+}

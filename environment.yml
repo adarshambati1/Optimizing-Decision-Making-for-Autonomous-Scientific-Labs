@@ -1,0 +1,14 @@
+# The reference environment: the one tests/golden/golden.json was recorded in.
+#   conda env create -f environment.yml && conda activate autolab && pip install -e . --no-build-isolation
+# Other versions run everything fine, but the exact golden check then skips
+# (tests/golden/environment.json explains why).
+name: autolab
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=1.26.4
+  - scipy=1.12.0
+  - pandas=2.3.3
+  - matplotlib=3.8.4
+  - pip

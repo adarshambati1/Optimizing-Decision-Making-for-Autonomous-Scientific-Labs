@@ -1,3 +1,9 @@
 .vscode/
 .DS_Store
 __pycache__/
+
+# regenerated data (see docs/)
+results/offline_solvers/solved/
+results/offline_rl/data/
+results/offline_rl/models/*.pkl
+*.egg-info/
