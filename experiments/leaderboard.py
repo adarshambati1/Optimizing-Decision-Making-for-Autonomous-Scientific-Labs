@@ -73,13 +73,16 @@ def job(args):
                 wall_time=r["wall_time"], sec_per_decision=r["wall_time"] / max(decisions, 1))
 
 
-def preflight(datasets) -> None:
-    from autolab.agents.offline_solvers.solvers import ALL_METHODS
-    check_models([str(reference("offline_solvers", f"solved/{ds}_{mt}.pkl")) for ds in datasets for mt in ALL_METHODS],
-                 regenerate="python experiments/offline_solvers_solve.py")
-    check_models([model_path(k, c) for k in KINDS for c in band_centers()],
-                 regenerate="python experiments/offline_rl_train.py")
-    catalogue()   # reads the gate weights, learned stoppers' paths and tuned settings
+def preflight(names, datasets) -> None:
+    """Stop before any campaign if a selected agent's saved model is missing."""
+    solvers = [n[len("pomdp_"):] for n in names if n.startswith("pomdp_")]
+    if solvers:
+        check_models([str(reference("offline_solvers", f"solved/{ds}_{mt}.pkl")) for ds in datasets for mt in solvers],
+                     regenerate="python experiments/offline_solvers_solve.py")
+    kinds = [k for k in KINDS if any(n.startswith(f"model_{k}_") for n in names)]
+    if kinds:
+        check_models([model_path(k, c) for k in kinds for c in band_centers()],
+                     regenerate="python experiments/offline_rl_train.py")
 
 
 def oracle(datasets) -> dict:
@@ -98,10 +101,12 @@ def tables(df: pd.DataFrame, datasets) -> tuple[pd.DataFrame, pd.DataFrame, str]
                n=("seed", "count")).reset_index()
 
     wide = by.pivot(index="agent", columns="dataset", values="net_utility")[list(datasets)]
-    se = by.pivot(index="agent", columns="dataset", values="net_se")[list(datasets)]
+    # every dataset uses the same seeds, so average each seed over the datasets first and take
+    # the standard error across seeds (keeps any correlation between datasets on the same seed)
+    per_seed = df.groupby(["agent", "seed"]).net_utility.mean().unstack()
     rank = pd.DataFrame({
         "overall": wide.mean(1),                                     # each dataset weighted equally
-        "overall_se": np.sqrt((se ** 2).sum(1)) / len(datasets),     # datasets are independent
+        "overall_se": per_seed.std(1, ddof=1) / np.sqrt(per_seed.count(1)),
     }).join(wide)
     rank["experiments"] = by.groupby("agent").experiments.mean()
     rank["sec_per_decision"] = by.groupby("agent").sec_per_decision.median()
@@ -121,7 +126,12 @@ def tables(df: pd.DataFrame, datasets) -> tuple[pd.DataFrame, pd.DataFrame, str]
             + "  ".join(f"{ds} {v:.3f}" for ds, v in orc.items())
             + f"  (average {np.mean(list(orc.values())):.3f})\n")
     top = rank.index[0]
-    for ref, label in ((top, f"the top agent ({top})"), ("mcts", "MCTS"), ("voi_rule", "the one-step rule")):
+    refs = {top: f"the top agent ({top})"}                      # dict: the top agent may be one of the others
+    refs.setdefault("mcts", "MCTS")
+    refs.setdefault("voi_rule", "the one-step rule")
+    for ref, label in refs.items():
+        if ref not in rank.index or len(rank) < 2:          # not in this run, or nothing to compare with
+            continue
         rows = []
         for a in rank.index:
             if a == ref:
@@ -150,7 +160,7 @@ if __name__ == "__main__":
     unknown = set(names) - set(catalogue())
     if unknown:
         raise SystemExit(f"unknown agents: {sorted(unknown)}")
-    preflight(a.datasets)
+    preflight(names, a.datasets)
 
     done = set()
     if a.resume and os.path.exists(path):
