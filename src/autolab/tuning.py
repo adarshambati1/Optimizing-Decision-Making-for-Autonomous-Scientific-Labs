@@ -46,12 +46,14 @@ def make_policy(params: dict):
     return PlanningCost(BeliefMCTS(n_sims=200, **p), lam)
 
 
-def campaigns_for(kind: str, it: int, n: int, seed0: int) -> list:
-    """The iteration's campaigns: (kind, seed, dataset), shared by every sample in the iteration."""
+def campaigns_for(kind: str, it: int, n: int, seed0: int, datasets=None) -> list:
+    """The iteration's campaigns: (kind, seed, dataset), shared by every sample in the iteration.
+
+    Real campaigns rotate over `datasets` (default: every dataset in the study)."""
     base = seed0 + 1000 * it
     if kind == "synthetic":
         return [(kind, base + j, None) for j in range(n)]
-    ds = list(DATASETS)
+    ds = list(DATASETS if datasets is None else datasets)
     return [(kind, base + j, ds[j % len(ds)]) for j in range(n)]
 
 

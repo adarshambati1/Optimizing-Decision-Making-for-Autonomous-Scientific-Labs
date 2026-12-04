@@ -32,6 +32,9 @@ DATASETS = {
     # 3D-printed crossed-barrel structures: maximize toughness
     "crossed_barrel": dict(file="Crossed barrel_dataset.csv", target="toughness",
                            goal="max", transform=None),
+    # silver nanoparticle synthesis: minimize the loss between measured and target
+    # absorbance spectra (bounded in (0, 1), not heavy tailed -> no transform)
+    "agnp": dict(file="AgNP_dataset.csv", target="loss", goal="min", transform=None),
 }
 
 

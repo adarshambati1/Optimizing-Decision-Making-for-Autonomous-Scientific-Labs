@@ -26,6 +26,7 @@ os.environ.pop("AUTOLAB_RESULTS", None)   # the snapshot always reads the commit
 import argparse
 import hashlib
 import importlib
+import inspect
 import json
 import multiprocessing as mp
 import pickle
@@ -128,9 +129,13 @@ def probe_runner_by_name(args):
     return outcome(C["runner_run_episode"](C["load_pool"](ds), C["TaskConfig"](**cfg_kw), name, seed, kw))
 
 
+# the datasets the snapshot was recorded on (AgNP was added later and has no golden values)
+ORIGINAL_DATASETS = ("p3ht", "perovskite", "crossed_barrel")
+
+
 def probe_datasets(_):
     out = {}
-    for ds in C["DATASETS"]:
+    for ds in ORIGINAL_DATASETS:
         p = C["load_pool"](ds)
         out[ds] = {"X": fp(p.X), "f": fp(p.f), "replicate_sd": float(p.replicate_sd), "K": int(p.K),
                    "names": list(p.feature_names)}
@@ -301,12 +306,13 @@ def probe_cem(_):
     mu, Sig = cem.cross_entropy(lambda Z, it: -((Z - target) ** 2).sum(1) + 0.01 * noise.standard_normal(len(Z)),
                                 np.zeros(3), np.eye(3) * 4, 6, 20, 5, np.random.default_rng(0))
     return {"mu": fp(mu), "Sigma": fp(Sig), "roundtrip": cem.to_params(cem.to_z(cem.DEFAULT)),
-            "campaigns": [list(map(str, c)) for c in cem.campaigns_for("real", 2, 6, 10_000)]}
+            "campaigns": [list(map(str, c)) for c in cem.campaigns_for("real", 2, 6, 10_000, *(
+                [ORIGINAL_DATASETS] if "datasets" in inspect.signature(cem.campaigns_for).parameters else []))]}
 
 
 # ------------------------------------------------------------------ the plan --
 def plan():
-    DS = list(C["DATASETS"])
+    DS = list(ORIGINAL_DATASETS)
     jobs = []                                                   # (key, function, args)
     for spec in AGENTS + trade_agents() + cem_agents():
         slow = spec[0] in ("mcts", "cem") or (spec[0] == "picker" and spec[1]["stop"] == "mcts") or \

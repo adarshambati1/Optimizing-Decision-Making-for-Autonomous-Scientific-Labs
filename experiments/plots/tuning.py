@@ -13,7 +13,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from autolab.analysis.style import DS_LABEL, GRID, INK, MUTED, apply_style  # noqa: E402
+from autolab.analysis.style import DS_LABEL, present, GRID, INK, MUTED, apply_style  # noqa: E402
 from autolab.paths import results  # noqa: E402
 import numpy as np
 import pandas as pd
@@ -72,13 +72,14 @@ def test_figure():
     g = df.groupby(["dataset", "policy"]).net_utility
     m, se = g.mean(), g.sem()
     fig, ax = plt.subplots(figsize=(7.5, 3.6))
-    for i, ds in enumerate(["p3ht", "perovskite", "crossed_barrel"]):
+    dss = present(df)
+    for i, ds in enumerate(dss):
         for j, p in enumerate(pols):
             ax.bar(i + (j - 1) * 0.26, m[(ds, p)], 0.24, yerr=se[(ds, p)], color=col[p], label=lab[p] if i == 0 else None,
                    error_kw=dict(ecolor=MUTED, lw=0.8))
     ax.axhline(0, color=MUTED, lw=0.6)
-    ax.set_xticks(range(3))
-    ax.set_xticklabels([DS_LABEL[d] for d in ["p3ht", "perovskite", "crossed_barrel"]])
+    ax.set_xticks(range(len(dss)))
+    ax.set_xticklabels([DS_LABEL[d] for d in dss])
     ax.set_ylabel("Net utility (held-out seeds 0–249)")
     ax.legend(frameon=False, fontsize=8)
     ax.set_title("MCTS before and after CEM tuning, on the benchmark's seeds (never used in tuning)", fontsize=9)
