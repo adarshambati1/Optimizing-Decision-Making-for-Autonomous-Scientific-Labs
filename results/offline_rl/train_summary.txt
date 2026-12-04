@@ -4,55 +4,55 @@ ground truth from 1000 fresh campaigns per policy (made-up pools, seeds 81000000
 Model-free learners:
 {
  "bc_voi": {
-  "train_rows": 4781,
-  "heldout_accuracy": 0.993260756868844,
-  "expert_continue_rate": 0.924492783936415
+  "train_rows": 4770,
+  "heldout_accuracy": 0.9910994764397906,
+  "expert_continue_rate": 0.9241090146750525
  },
  "bc_mcts": {
-  "train_rows": 2402,
-  "heldout_accuracy": 0.9584120982986768,
-  "expert_continue_rate": 0.9279766860949209
+  "train_rows": 2466,
+  "heldout_accuracy": 0.953125,
+  "expert_continue_rate": 0.9302514193025142
  },
  "batch_q": {
-  "train_rows": 30676,
-  "last_td_mse_or_change": 0.01590163895756458
+  "train_rows": 30774,
+  "last_td_mse_or_change": 0.011204923859521704
  },
  "fitted_q": {
-  "train_rows": 30676,
-  "last_td_mse_or_change": 5.9206610050321906e-05
+  "train_rows": 30774,
+  "last_td_mse_or_change": 7.902586596203465e-05
  }
 }
 
 Reading models estimated from the log (per noise band):
       kind  noise_lo  noise_hi  fail_prob  p_high_good  p_high_bad  n_readings  solve_sec
-       mle     0.000     0.250      0.103        0.835       0.037        6507     18.221
-       mle     0.250     0.350      0.099        0.777       0.049        6959     18.303
-       mle     0.350     0.450      0.105        0.725       0.060        6999     18.147
-       mle     0.450     0.600      0.100        0.761       0.077        8055     18.555
-       mle     0.600     1.000      0.097        0.677       0.087        7196     18.291
-bayes_mean     0.000     0.250      0.103        0.834       0.037        6507     18.432
-bayes_mean     0.250     0.350      0.099        0.776       0.049        6959     18.405
-bayes_mean     0.350     0.450      0.105        0.725       0.061        6999     18.370
-bayes_mean     0.450     0.600      0.100        0.760       0.078        8055     18.008
-bayes_mean     0.600     1.000      0.097        0.677       0.087        7196     18.174
-bayes_pess     0.000     0.250      0.109        0.809       0.041        6507     14.610
-bayes_pess     0.250     0.350      0.105        0.749       0.054        6959     14.511
-bayes_pess     0.350     0.450      0.111        0.697       0.066        6999     14.468
-bayes_pess     0.450     0.600      0.106        0.734       0.083        8055     14.513
-bayes_pess     0.600     1.000      0.103        0.641       0.093        7196     14.411
+       mle     0.000     0.250      0.102        0.828       0.039        6613     16.647
+       mle     0.250     0.350      0.099        0.780       0.050        6909     16.552
+       mle     0.350     0.450      0.104        0.722       0.060        7090     16.539
+       mle     0.450     0.600      0.100        0.764       0.078        8064     16.524
+       mle     0.600     1.000      0.097        0.677       0.086        7138     16.342
+bayes_mean     0.000     0.250      0.102        0.827       0.039        6613     16.613
+bayes_mean     0.250     0.350      0.099        0.780       0.050        6909     16.534
+bayes_mean     0.350     0.450      0.104        0.722       0.061        7090     16.565
+bayes_mean     0.450     0.600      0.100        0.763       0.078        8064     16.751
+bayes_mean     0.600     1.000      0.097        0.677       0.086        7138     16.636
+bayes_pess     0.000     0.250      0.108        0.801       0.043        6613     14.147
+bayes_pess     0.250     0.350      0.105        0.753       0.055        6909     14.057
+bayes_pess     0.350     0.450      0.110        0.694       0.066        7090     14.051
+bayes_pess     0.450     0.600      0.106        0.737       0.083        8064     14.018
+bayes_pess     0.600     1.000      0.102        0.641       0.093        7138     13.973
 
 Every policy, true net utility vs. its importance-sampling estimate (blank: not estimable from the log):
                     policy  true_net  true_se  is_ordinary  is_se  is_weighted  is_per_decision    ess  experiments   hit  abandon
-                      gate     0.383    0.016        0.254  0.058        0.483            0.134 31.356       24.252 0.724    0.017
-          learned_fitted_q     0.378    0.016        0.242  0.059        0.511            0.081 24.473       24.107 0.718    0.015
-           learned_batch_q     0.370    0.016        0.297  0.071        0.475            0.160 28.763       24.530 0.714    0.017
-           learned_bc_mcts     0.339    0.015        0.306  0.172        0.288            0.330 11.102       21.543 0.641    0.137
-            learned_bc_voi     0.308    0.015        0.241  0.051        0.351            0.186 44.267       14.878 0.537    0.196
-                  voi_rule     0.288    0.016        0.203  0.045        0.318            0.144 44.136       14.411 0.511    0.214
-     model_bayes_mean_full     0.236    0.015                                                                25.114 0.561    0.264
-       model_mle_stop_only     0.229    0.015                                                                26.060 0.564    0.258
-model_bayes_mean_stop_only     0.229    0.015                                                                25.843 0.561    0.265
-model_bayes_pess_stop_only     0.224    0.015                                                                24.474 0.540    0.287
-            model_mle_full     0.216    0.015                                                                25.876 0.549    0.257
-     model_bayes_pess_full     0.214    0.015                                                                24.658 0.533    0.280
-                        ei     0.138    0.014        0.008  0.022        0.030           -0.195 34.990       50.000 0.736    0.018
+                      gate     0.389    0.016        0.240  0.064        0.387            0.139 27.373       24.348 0.731    0.019
+          learned_fitted_q     0.388    0.016        0.274  0.069        0.434            0.169 25.574       23.869 0.725    0.019
+           learned_batch_q     0.376    0.016        0.204  0.064        0.350            0.084 23.467       25.514 0.729    0.019
+           learned_bc_mcts     0.333    0.016        0.163  0.100        0.226            0.133 12.399       23.206 0.651    0.139
+            learned_bc_voi     0.302    0.016        0.318  0.079        0.367            0.305 32.057       14.710 0.529    0.205
+                  voi_rule     0.289    0.016        0.327  0.072        0.452            0.288 35.231       14.340 0.510    0.224
+     model_bayes_pess_full     0.234    0.014                                                                24.758 0.552    0.291
+            model_mle_full     0.231    0.015                                                                25.611 0.561    0.262
+model_bayes_mean_stop_only     0.224    0.015                                                                26.509 0.563    0.265
+       model_mle_stop_only     0.223    0.015                                                                26.539 0.562    0.265
+     model_bayes_mean_full     0.223    0.015                                                                25.995 0.558    0.249
+model_bayes_pess_stop_only     0.212    0.015                                                                25.022 0.533    0.292
+                        ei     0.138    0.014        0.006  0.022        0.022           -0.195 34.990       50.000 0.736    0.019

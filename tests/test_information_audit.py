@@ -13,14 +13,14 @@ _spec = importlib.util.spec_from_file_location(
     "information_audit", Path(__file__).resolve().parents[1] / "experiments" / "information_audit.py")
 audit = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(audit)
-CAT = audit.catalogue()
+CAT = audit.catalogue()  # autolab.agents.catalogue
 KEEP = ("dataset", "seed", "net_utility", "n_measure", "committed", "hit_target")
 
 
 def _same_with_and_without_proxy(name, ds="p3ht", seed=0):
     pool, cfg = load_pool(ds), TaskConfig()
-    plain = run_episode(pool, cfg, CAT[name][2](ds), seed)
-    wrapped = audit.Audited(CAT[name][2](ds))
+    plain = run_episode(pool, cfg, CAT[name].build(ds), seed)
+    wrapped = audit.Audited(CAT[name].build(ds))
     logged = run_episode(pool, cfg, wrapped, seed)
     assert {k: plain[k] for k in KEEP} == {k: logged[k] for k in KEEP}, name
     return wrapped
