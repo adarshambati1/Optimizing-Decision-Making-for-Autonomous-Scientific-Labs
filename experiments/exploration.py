@@ -1,4 +1,4 @@
-"""Exploration strategies (ADM 15.4) for choosing the experiment, under three stopping rules.
+"""Exploration strategies for choosing the experiment, under three stopping rules.
 
     python experiments/exploration.py --seeds 250
 

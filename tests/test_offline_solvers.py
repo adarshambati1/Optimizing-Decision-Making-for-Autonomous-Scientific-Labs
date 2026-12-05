@@ -64,7 +64,7 @@ def test_bounds_bracket_the_exact_value():
     assert np.all(q.values(test) >= f.values(test) - 1e-12)
 
 
-def test_policy_runs_in_keiras_simulator():
+def test_policy_runs_in_the_simulator():
     import pickle
     import tempfile
 

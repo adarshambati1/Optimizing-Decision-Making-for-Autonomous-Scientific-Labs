@@ -1,6 +1,6 @@
-"""Determinized sparse tree search (ADM section 22.6; DESPOT, Ye et al. 2017) on Keira's GP belief.
+"""Determinized sparse tree search (DESPOT, Ye et al. 2017) on the GP belief.
 
-The book's version: fix m scenarios up front. Scenario i has a sampled hidden state
+The method: fix m scenarios up front. Scenario i has a sampled hidden state
 and a row of a determinizing matrix Phi (uniform random numbers), and Phi[i, j]
 decides the outcome that scenario sees at depth j for whatever action is taken.
 A belief node is the set of scenario particles that reached it, so the tree has
@@ -22,8 +22,8 @@ Here, per decision:
     hold one particle whose future is fixed, so the search could choose actions
     knowing their outcomes.)
   * a node with fewer than `min_particles` particles is a leaf: the search does not
-    branch on what too few scenarios say (a simple form of the regularization the
-    book notes DESPOT uses);
+    branch on what too few scenarios say (a simple form of the regularization
+    DESPOT uses);
   * U(node) = max(V_stop(b), max_a Q(a)),  Q(a) = -c + sum_children (n_child / n) U(child);
     leaves use V_stop(b), as forward search and sparse sampling do.
 

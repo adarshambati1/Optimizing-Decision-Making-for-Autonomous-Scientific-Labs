@@ -1,4 +1,4 @@
-"""An LLM as the lab's decision maker, plugged into Keira's POMDP.
+"""An LLM as the lab's decision maker, plugged into the POMDP.
 
 The LLM replaces only the *decision rule*. It is shown the same belief the
 other agents use (the GP posterior from autolab.sim) for a shortlist
@@ -8,7 +8,7 @@ of candidates, plus the economics of the task, and returns one action:
 
 Fairness controls:
   * same simulator, seeds, initial design, GP belief and outlier filter as
-    GP-EI and MCTS (Keira's run_episode drives all three);
+    GP-EI and MCTS (run_episode drives all three);
   * the shortlist is built the way MCTS builds its own action set (top
     candidates by upper confidence bound, plus the best commit candidates);
   * by default feature names and the material are hidden (x1, x2, ...), so the

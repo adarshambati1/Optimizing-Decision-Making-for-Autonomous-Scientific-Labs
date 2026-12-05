@@ -1,4 +1,4 @@
-"""The nine offline solvers vs. GP-EI, MCTS and the one-step rule in Keira's simulator.
+"""The nine offline solvers vs. GP-EI, MCTS and the one-step rule in the simulator.
 
     python experiments/offline_solvers_solve.py              # first: solve offline (writes results/solved/)
     python experiments/offline_solvers.py --seeds 250

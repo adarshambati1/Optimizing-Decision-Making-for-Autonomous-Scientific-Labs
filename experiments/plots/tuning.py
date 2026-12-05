@@ -54,7 +54,7 @@ def progress_figure():
         ax.set_xlabel("Iteration")
         ax.set_ylabel("Search mean / default (log scale)")
         ax.legend(frameon=False, fontsize=8, ncol=3)
-    fig.suptitle("Cross-entropy method tuning MCTS (ADM 10.4): 16 samples per iteration, 4 elites (colored)",
+    fig.suptitle("Cross-entropy method tuning MCTS: 16 samples per iteration, 4 elites (colored)",
                  fontsize=10)
     fig.savefig(os.path.join(FIG, "cem_progress.png"))
     plt.close(fig)

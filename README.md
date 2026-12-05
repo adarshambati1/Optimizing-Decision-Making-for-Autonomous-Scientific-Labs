@@ -1,9 +1,8 @@
 # Optimizing Decision Making for Autonomous Scientific Labs
 
 CS 238 final project (Adarsh Ambati, Keira Cornwell, Antonio Noyola). We model an
-autonomous materials lab as a POMDP and compare decision-making methods from
-*Algorithms for Decision Making* (Kochenderfer, Wheeler & Wray; free at
-<https://algorithmsbook.com/files/dm.pdf>) on four real datasets from Liang et al. (2021).
+autonomous materials lab as a POMDP and compare decision-making methods on four real
+datasets from Liang et al. (2021).
 
 **The problem.** Each campaign looks for one material that meets spec (the top 5% of a
 pool). The agent runs noisy experiments that sometimes fail or give outlier readings, keeps
@@ -45,11 +44,11 @@ src/autolab/              the package (all reusable code)
   agents/                 every decision maker; registry.make_policy builds any of them by name
   analysis/               parallel campaign runner, paired statistics, plot style
   studies/                definitions of the robustness and trade studies
-  tuning.py               the cross-entropy method (ch. 10)
+  tuning.py               the cross-entropy method, used to tune MCTS
   paths.py                where data/ and results/ live
 experiments/              one script per study (+ plots/), run from anywhere
 results/<study>/          each study's CSVs, summaries and figures
-docs/<study>.md           write-up of each of Antonio's studies; docs/simulator_changes.md
+docs/<study>.md           write-up of each study; docs/simulator_changes.md
 tests/                    every test, including a golden snapshot of exact behavior
 data/                     the five dataset CSVs
 benchmarking_model/       clone of the paper's repository (untouched)
@@ -57,20 +56,20 @@ benchmarking_model/       clone of the paper's repository (untouched)
 
 ## Studies
 
-| Study | Author | Book | Run | Headline result |
-|---|---|---|---|---|
-| **Baselines**: GP-EI vs. MCTS | Keira | ch. 9, 22.5 | `experiments/baselines.py` | MCTS beats GP-EI by stopping early (or giving up on Perovskite); GP-EI always spends the full budget |
-| **Learned stopping gate** and the **one-step value-of-information rule** | Adarsh | ch. 11–12 | `experiments/gate_train.py`, `gate_benchmark.py`, `gate_diagnose.py` | A simple one-step rule ties or beats MCTS. Gates trained on made-up pools beat GP-EI but fail on Perovskite, because the made-up pools lack hopeless campaigns |
-| **No-cost experiments** | Adarsh | ch. 22.5 | `experiments/no_cost.py` | With free experiments, MCTS's advantage disappears: it came from saving experiment costs |
-| **LLM agent** | Adarsh | none | `experiments/llm.py` | A pilot (5 seeds): Claude learns to stop early; too few seeds to conclude |
-| **Offline POMDP solvers** ([docs](docs/offline_solvers.md)) | Antonio | ch. 21 | `experiments/offline_solvers_solve.py`, `offline_solvers.py` | Valid bounds in seconds, but no solver beats the one-step rule; 8 of 9 fail on P3HT by over-experimenting |
-| **Offline RL** ([docs](docs/offline_rl.md)) | Antonio | 16–18, A.14 | `experiments/offline_rl_log.py`, `offline_rl_train.py`, `offline_rl_benchmark.py` | Cloning MCTS beats MCTS on Crossed barrel; batch Q-learning inherits the gate's Perovskite failure; importance sampling is unreliable over long campaigns |
-| **Online belief planning** ([docs](docs/online_planning.md)) | Antonio | ch. 22 | `experiments/online_planning.py` | Looking further ahead than one step barely helps; sparse sampling over-experiments |
-| **Exploration strategies** ([docs](docs/exploration.md)) | Antonio | 15.3–15.4 | `experiments/exploration.py` | None beats GP-EI as the way to pick the experiment |
-| **Robustness and trade analysis** ([docs](docs/validation.md)) | Antonio | 14.3–14.4 | `experiments/robustness.py`, `trade.py` | The simple planners are the most robust; adaptive stopping beats any fixed budget |
-| **Tuning MCTS** ([docs](docs/tuning.md)) | Antonio | 10.4 | `experiments/tune_mcts.py` | Tuning does not significantly improve MCTS; its defaults sit on a flat optimum |
-| **Information audit** ([docs](docs/information_audit.md)) | Antonio | none | `experiments/information_audit.py` | No agent is held back by information we withhold; the offline solvers and model-based agents have the default costs built in, which matters for a sweep |
-| **Leaderboard** | Antonio | all | `experiments/leaderboard.py` | Every agent (59, from `autolab.agents.catalogue`) on the four datasets, default settings, 250 paired seeds. Results in `results/leaderboard/` (`summary.txt`, `ranking.csv`) |
+| Study | Run | Headline result |
+|---|---|---|
+| **Baselines**: GP-EI vs. MCTS | `experiments/baselines.py` | MCTS beats GP-EI by stopping early (or giving up on Perovskite); GP-EI always spends the full budget |
+| **Learned stopping gate** and the **one-step value-of-information rule** | `experiments/gate_train.py`, `gate_benchmark.py`, `gate_diagnose.py` | A simple one-step rule ties or beats MCTS. Gates trained on made-up pools beat GP-EI but fail on Perovskite, because the made-up pools lack hopeless campaigns |
+| **No-cost experiments** | `experiments/no_cost.py` | With free experiments, MCTS's advantage disappears: it came from saving experiment costs |
+| **LLM agent** | `experiments/llm.py` | A pilot (5 seeds): Claude learns to stop early; too few seeds to conclude |
+| **Offline POMDP solvers** ([docs](docs/offline_solvers.md)) | `experiments/offline_solvers_solve.py`, `offline_solvers.py` | Valid bounds in seconds, but no solver beats the one-step rule; 8 of 9 fail on P3HT by over-experimenting |
+| **Offline RL** ([docs](docs/offline_rl.md)) | `experiments/offline_rl_log.py`, `offline_rl_train.py`, `offline_rl_benchmark.py` | Cloning MCTS beats MCTS on Crossed barrel; batch Q-learning inherits the gate's Perovskite failure; importance sampling is unreliable over long campaigns |
+| **Online belief planning** ([docs](docs/online_planning.md)) | `experiments/online_planning.py` | Looking further ahead than one step barely helps; sparse sampling over-experiments |
+| **Exploration strategies** ([docs](docs/exploration.md)) | `experiments/exploration.py` | None beats GP-EI as the way to pick the experiment |
+| **Robustness and trade analysis** ([docs](docs/validation.md)) | `experiments/robustness.py`, `trade.py` | The simple planners are the most robust; adaptive stopping beats any fixed budget |
+| **Tuning MCTS** ([docs](docs/tuning.md)) | `experiments/tune_mcts.py` | Tuning does not significantly improve MCTS; its defaults sit on a flat optimum |
+| **Information audit** ([docs](docs/information_audit.md)) | `experiments/information_audit.py` | No agent is held back by information we withhold; the offline solvers and model-based agents have the default costs built in, which matters for a sweep |
+| **Leaderboard** | `experiments/leaderboard.py` | Every agent (59, from `autolab.agents.catalogue`) on the four datasets, default settings, 250 paired seeds. Results in `results/leaderboard/` (`summary.txt`, `ranking.csv`) |
 
 Each `experiments/` script takes `--seeds` and similar flags, writes to `results/<study>/`,
 and has a matching `experiments/plots/<study>.py`.
@@ -79,19 +78,19 @@ and has a matching `experiments/plots/<study>.py`.
 
 1. **Deciding *when to stop* is what matters.** Every agent that beats GP-EI does it by
    stopping early, or by giving up on hopeless pools like Perovskite. *Which* experiment to
-   run is effectively solved by GP-EI: no exploration strategy from ch. 15 beats it under
+   run is effectively solved by GP-EI: no exploration strategy beats it under
    any stopping rule ([exploration](docs/exploration.md)).
 2. **The one-step value-of-information rule is very hard to beat.** Deeper lookahead ties it
    on P3HT and Perovskite; the largest consistent gain is +0.04
    ([online planning](docs/online_planning.md)). Offline solvers
-   ([ch. 21](docs/offline_solvers.md)), learned models ([offline RL](docs/offline_rl.md))
+   ([offline solvers](docs/offline_solvers.md)), learned models ([offline RL](docs/offline_rl.md))
    and tuned MCTS ([tuning](docs/tuning.md)) don't beat it either. It is also among the most
    robust agents when the world differs from its model ([validation](docs/validation.md)).
 3. **Pairing MCTS's stop decision with GP-EI's pick does at least as well as MCTS, but this
    is significant only on Crossed barrel.** The behavioral clone of MCTS's stopping
    decision beats MCTS there (+0.10, z = 2.4) and leans ahead on P3HT (z = 1.6); MCTS
    stopping with GP-EI picking leans the same way (z = 1.8 and 1.1), but it is the policy
-   the clone imitates, so the two are not independent. No ch. 22 planner is significantly
+   the clone imitates, so the two are not independent. No online planner is significantly
    worse when GP-EI picks its experiment.
 4. **The right amount of experimenting depends on the pool.** Crossed barrel (600
    candidates) rewards experimenting more; P3HT and Perovskite reward stopping early.
@@ -105,7 +104,7 @@ and has a matching `experiments/plots/<study>.py`.
 6. **Overestimating noise is the safer modeling mistake.** Readings noisier than assumed
    hurt everyone (up to −0.55); readings more precise than assumed are mostly harmless.
 7. **Two methodological cautions.** Importance-sampling estimates from a log can't replace
-   real runs here. The discrete abstraction behind ch. 21 fails on P3HT because of its
+   real runs here. The discrete abstraction behind the offline solvers fails on P3HT because of its
    structure, not miscalibration.
 
 ## Results status
@@ -115,7 +114,7 @@ and has a matching `experiments/plots/<study>.py`.
   for the simulator):
   1. the GP refit order in the simulator. Measured impact on GP-EI, MCTS and the one-step
      rule: every change within noise (|z| ≤ 1.8).
-  2. tie-breaking between equivalent ch. 21 solvers
+  2. tie-breaking between equivalent offline solvers
   3. the gap-search upper bound
   4. a leaky train/test split, which was never used and is now disabled in
      `experiments/explore_data.py`
@@ -135,8 +134,8 @@ and has a matching `experiments/plots/<study>.py`.
 - **Bad pickers make the stopping rule run longer**; why is untested.
 - **Learned stopping on Perovskite:** train on made-up pools that include hopeless campaigns.
 - **Tuning MCTS:** a budget about 10× larger.
-- **Optional methods not built:** actor-critic with MCTS (13.4), a particle-filter belief (19.6).
-- **Terminology:** "offline RL" can mean offline *planning* (ch. 21) or learning from logged
+- **Optional methods not built:** actor-critic with MCTS, a particle-filter belief.
+- **Terminology:** "offline RL" can mean offline *planning* (the offline solvers) or learning from logged
   data (offline RL study). Say which.
 
 ## Tests and reruns

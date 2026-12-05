@@ -1,4 +1,4 @@
-"""Robustness study (ADM 14.3): conditions and agents (originally experiments/robustness.py).
+"""Robustness study: conditions and agents (originally experiments/robustness.py).
 
 Each condition is (changes to the TRUE world, changes to what the agent ASSUMES);
 run with autolab.sim.runner.run_episode(pool, TaskConfig(**true), policy, seed,

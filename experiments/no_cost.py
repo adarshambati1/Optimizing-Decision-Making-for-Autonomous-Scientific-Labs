@@ -3,9 +3,9 @@
     python experiments/no_cost.py --seeds 50
     python experiments/no_cost.py --seeds 5 --n_sims 50     # quick smoke run
 
-Runs Keira's benchmark (experiments/baselines.py) under two conditions on the same seeds:
+Runs the baseline benchmark (experiments/baselines.py) under two conditions on the same seeds:
 
-  with_cost : her default TaskConfig (0.01 per experiment, budget 0.5 = 50 experiments)
+  with_cost : the default TaskConfig (0.01 per experiment, budget 0.5 = 50 experiments)
   no_cost   : experiments are free, but still capped at 50 per campaign
 
 "Free" is implemented as a negligible cost (1e-9) with a budget of 50 of them,

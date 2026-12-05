@@ -1,5 +1,4 @@
-"""Offline POMDP solvers from Algorithms for Decision Making, chapter 21
-(offline belief state planning).
+"""Offline POMDP solvers (offline belief state planning).
 
 Every solver returns a value function `vf` with `vf.values(B)` mapping an
 (N, S) array of beliefs to (N,) values. The policy for every method is the
@@ -218,7 +217,7 @@ def sample_beliefs(P: DiscretePOMDP, n: int, rng, h=None, a=0.7, b=1.5) -> np.nd
 
 
 def exploratory_expansion(P: DiscretePOMDP, B: np.ndarray, n_target: int, rng) -> np.ndarray:
-    """ADM exploratory belief expansion: for each b, add the successor (one sampled
+    """Exploratory belief expansion: for each b, add the successor (one sampled
     observation per action) that is farthest (L1) from the current set."""
     B = list(B)
     while len(B) < n_target:

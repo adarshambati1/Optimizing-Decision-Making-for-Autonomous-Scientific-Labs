@@ -1,9 +1,9 @@
-# Policy validation (ADM ch. 14)
+# Policy validation
 
-| Method | Book section | Status |
-|---|---|---|
-| Robustness analysis | 14.3 | done (`robustness.py`) |
-| Trade analysis | 14.4 | done (`trade.py`) |
+| Method | Status |
+|---|---|
+| Robustness analysis | done (`robustness.py`) |
+| Trade analysis | done (`trade.py`) |
 
 ```bash
 python tests/test_robustness.py
@@ -13,12 +13,12 @@ python experiments/trade.py --seeds 100         # about 10 min on 10 cores
 python experiments/plots/validation.py
 ```
 
-## Robustness analysis (14.3)
+## Robustness analysis
 
-Section 14.3: keep each policy's planning model fixed, and evaluate it in worlds that
-deviate from that model. Its Figure 14.4 plots performance as one true parameter moves
-away from the assumed value. Here every agent assumes Keira's defaults: noise = 1× the
-replicate noise, 5% outliers, 10% failures. The simulated world changes one thing at a
+Keep each policy's planning model fixed, and evaluate it in worlds that deviate from
+that model, moving one true parameter away from the assumed value at a time. Here
+every agent assumes the default settings: noise = 1× the replicate noise, 5% outliers,
+10% failures. The simulated world changes one thing at a
 time:
 
 - **Reading noise** 0.5×, 2× or 4×. Each level also runs with the agent **told** the true
@@ -30,12 +30,12 @@ time:
 
 Agents:
 - GP-EI, MCTS, and the one-step rule
-- Adarsh's gate (`hard_voi`)
+- The learned gate (`hard_voi`)
 - depth-2 forward search and depth-3 determinized search, both with GP-EI picking
 - the behavioral clone of MCTS (`offline_rl/`)
 
 That is 13 worlds × 7 agents × 3 datasets × **100 paired seeds**, so about 27,000
-campaigns. The runner is Keira's `run_episode` with the agent's model built separately
+campaigns. The runner is `run_episode` with the agent's model built separately
 from the world's. **The tests check that with no mismatch it reproduces `run_episode`
 exactly**, and that the agent really keeps its assumed noise while the world's readings
 scatter 4× more.
@@ -45,7 +45,7 @@ folders (for example, the one-step rule scores 0.31 vs 0.39 on P3HT). **Compare 
 grid**, where every world uses the same seeds.
 
 Figures:
-- `results/validation/figures/robustness_noise.png`: net utility vs. the true noise, as in Fig. 14.4.
+- `results/validation/figures/robustness_noise.png`: net utility vs. the true noise.
   Solid lines: the agent assumes 1×. Dashed: the agent is told the truth.
 - `results/validation/figures/robustness_other.png`: the change from the default world for the other
   mismatches.
@@ -62,7 +62,7 @@ Full tables: `results/validation/robustness_summary.txt`. Paired changes with st
   - on P3HT: the one-step rule +0.14 (z = 2.7), forward search +0.14 (z = 2.6),
     GP-EI +0.33 (z = 5.7), MCTS +0.11 (z = 1.7)
   - smaller gains on the other two datasets
-- **It does not help the learned stopping rules, and often hurts them.** Adarsh's gate
+- **It does not help the learned stopping rules, and often hurts them.** The learned gate
   loses 0.25 on Perovskite (z = −6.8) and 0.16 on Crossed barrel (z = −2.7). The MCTS clone
   loses 0.12 on Crossed barrel (z = −2.2). Told the truth, the gate keeps experimenting
   (32–48 experiments instead of 11–18). Learned rules read the belief through features
@@ -102,7 +102,7 @@ of 3, nearly every change is insignificant. The exceptions all involve MCTS:
 | MCTS | 0.027 | 0.16 | 9 of 39 |
 | Determinized d3 (GP-EI picks) | 0.043 | 0.20 | 2 of 39 |
 | Behavioral clone of MCTS | 0.059 | 0.20 | 1 of 39 |
-| Adarsh's gate | 0.086 | 0.41 | 6 of 39 |
+| Learned gate | 0.086 | 0.41 | 6 of 39 |
 | GP-EI | 0.364 | 0.61 | 0 of 39 |
 
 The simple planners (the one-step rule and depth-2 forward search) are the most robust:
@@ -110,9 +110,9 @@ never more than 0.16 behind the best agent in any world. The learned policies ha
 worst worst cases, because they do not adapt when the world moves away from their
 training conditions.
 
-## Trade analysis (14.4)
+## Trade analysis
 
-Section 14.4: vary one parameter of each policy at a time to trace a trade-off curve
+Vary one parameter of each policy at a time to trace a trade-off curve
 between two competing metrics, then keep the Pareto-optimal policies, the ones no other
 policy beats on both. The two metrics:
 - **experiments run** (cost)
@@ -125,7 +125,7 @@ One knob per agent family:
   multiplier* λ ∈ {0.25, 0.5, 1, 2, 4}. The planner believes each experiment costs λ times
   its real cost. Its budget is rescaled so it can still afford exactly the experiments the
   real budget allows. Real costs are unchanged.
-- **Adarsh's gate:** the threshold t on P(continue), from 0.2 to 0.8 (0.5 as deployed).
+- **The learned gate:** the threshold t on P(continue), from 0.2 to 0.8 (0.5 as deployed).
 
 That is 26 settings × 3 datasets × 100 paired seeds. **The tests check that the default
 settings reproduce each agent exactly**, that the knobs move experiment counts the right
@@ -165,7 +165,7 @@ Each of these is individually short of significance, but the three planners agre
 direction on both datasets. Tuning one knob per dataset could add about 0.05. It needs to
 know in advance which kind of pool you are in, which a real lab would not.
 
-**4. Adarsh's gate is too eager to continue.** Raising its threshold from 0.5 to 0.8 helps
+**4. The learned gate is too eager to continue.** Raising its threshold from 0.5 to 0.8 helps
 on P3HT (+0.09, z = 2.3) and Perovskite (+0.10, z = 2.5). Even then, it still loses 0.20
 on Perovskite, where it runs about 38 experiments against about 10 for the planners. The
 threshold does not fix the gate's Perovskite failure.

@@ -6,7 +6,7 @@
   results/figures/ope.png        offline (importance-sampling) estimates vs. true values
 
 Same style as the other figures. GP-EI, MCTS, the
-one-step rule and Adarsh's gate keep their colors.
+one-step rule and the learned gate keep their colors.
 """
 import os
 
@@ -37,7 +37,7 @@ COLOR = {"ei": "#2a78d6", "mcts": "#eb6834", "voi_rule": "#1baf7a", "gate": "#62
          "model_mle_stop_only": "#d9d9d9", "model_bayes_mean_stop_only": "#bdbdbd",
          "model_bayes_pess_stop_only": "#969696", "model_mle_full": "#737373",
          "model_bayes_mean_full": "#525252", "model_bayes_pess_full": "#252525"}
-LABEL = {"ei": "GP-EI (baseline)", "mcts": "MCTS", "voi_rule": "One-step rule", "gate": "Adarsh's gate (online RL)",
+LABEL = {"ei": "GP-EI (baseline)", "mcts": "MCTS", "voi_rule": "One-step rule", "gate": "Learned gate (online RL)",
          "learned_bc_voi": "Behavioral cloning: one-step rule", "learned_bc_mcts": "Behavioral cloning: MCTS",
          "learned_batch_q": "Batch Q-learning (replay)", "learned_fitted_q": "Batch Q-learning (fitted)",
          "model_mle_stop_only": "Learned model, MLE (stop only)",

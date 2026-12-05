@@ -14,7 +14,7 @@ from autolab.sim.pomdp import LabTask, TaskConfig
 from autolab.agents.voi import VOIRulePolicy
 
 
-def test_no_mismatch_reproduces_keiras_runner():
+def test_no_mismatch_reproduces_the_runner():
     for ds in ("p3ht", "crossed_barrel"):
         pool = load_pool(ds)
         for agent in ("ei", "voi_rule"):

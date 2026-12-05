@@ -1,4 +1,4 @@
-"""Belief-space forward search (ADM section 22.2, eq. 22.1) on Keira's GP belief.
+"""Belief-space forward search on the GP belief.
 
     Q_d(b, a) = R(b, a) + sum_o P(o | b, a) U_{d-1}(Update(b, a, o))    (d > 0)
     U_d(b)    = max_a Q_d(b, a),       U_0(b) = V_stop(b)
@@ -14,9 +14,9 @@ Observations of measure(k), using the agent's own model:
   * a reading y ~ N(mu_k, Sigma_kk + sigma^2). The GP update is exact: Sigma'
     does not depend on y and mu' is linear in y, so the expectation over y is
     done by Gauss-Hermite quadrature (15 nodes at the last level, fewer above).
-Outlier readings are left out of the lookahead, as in Adarsh's one-step rule.
+Outlier readings are left out of the lookahead, as in the one-step rule.
 
-Depth 1 is exactly Adarsh's one-step value-of-information test: measure some k
+Depth 1 is exactly the one-step value-of-information test: measure some k
 iff  -c + q V_stop(b) + (1 - q) E_y[V_stop(b')] > V_stop(b),  i.e. VOI(k) > c.
 The tests check that equivalence. Deeper searches can see experiments that
 only pay off in combination, which is what the one-step rule misses.
@@ -96,7 +96,7 @@ class ForwardSearch:
 
 
 class ForwardSearchPolicy(Policy):
-    """Plan with forward search at every real decision (receding horizon, ADM 9.1).
+    """Plan with forward search at every real decision (receding horizon).
 
     picker = "self": measure the best action the search finds.
     picker = "ei":   use the search only to decide whether to continue; GP-EI picks

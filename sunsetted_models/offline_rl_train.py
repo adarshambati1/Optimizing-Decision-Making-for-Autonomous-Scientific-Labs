@@ -4,15 +4,15 @@
     python experiments/offline_rl_train.py
 
 1. Train, on 70% of the logged campaigns (split by campaign, within each behavior):
-     bc_voi, bc_mcts       behavioral cloning of the one-step rule / of MCTS (18.1)
-     batch_q, fitted_q     batch Q-learning with experience replay, and its least-squares variant (17.2-17.7)
+     bc_voi, bc_mcts       behavioral cloning of the one-step rule / of MCTS
+     batch_q, fitted_q     batch Q-learning with experience replay, and its least-squares variant
      mle, bayes_mean, bayes_pess   reading-model estimates per noise band, solved with PBVI (16.1, 16.4)
    Model-free models go to models/*.json; solved models to models/*.pkl (git-ignored).
 
 2. Evaluate on made-up pools only (the real datasets are for Phase 3):
      offline  importance sampling on the held-out 30% of the log (model-free policies only:
               the model-based ones need the GP state, which the log does not store)
-     online   1,000 fresh campaigns per policy in Keira's simulator, as ground truth
+     online   1,000 fresh campaigns per policy in the simulator, as ground truth
               for checking the offline estimates
 
 Writes results/train_summary.txt, results/offline_eval.csv and results/models.csv.

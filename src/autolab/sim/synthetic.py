@@ -1,4 +1,4 @@
-"""Made-up candidate pools drawn from a GP prior (Adarsh; originally autolab/agents/gate.py).
+"""Made-up candidate pools drawn from a GP prior (originally autolab/agents/gate.py).
 
 Used to train and diagnose learned policies without touching the three real datasets.
 """

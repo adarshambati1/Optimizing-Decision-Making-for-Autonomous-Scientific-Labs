@@ -4,7 +4,7 @@
     python experiments/plots/llm.py --csv results/llm/<another run>.csv
 
 Same layout and style as experiments/plots/baselines.py, with the LLM agent
-added. GP-EI and MCTS keep the colors they have in Keira's figure.
+added. GP-EI and MCTS keep the colors they have in the baselines figure.
 """
 import argparse
 import glob

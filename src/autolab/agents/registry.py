@@ -4,16 +4,16 @@ This is the one place agents are registered. The episode runner
 (autolab.sim.runner.run_episode) and the parallel grid (autolab.analysis.grid)
 look names up here, in every worker process, so no script needs to patch anything.
 
-    ei, mcts                      Keira's GP-EI baseline and MCTS (kwargs passed through)
-    voi_rule                      Adarsh's one-step value-of-information rule
-    gate*                         Adarsh's learned stopping gate (theta=..., e.g. gate_hard_voi)
-    llm, llm_mock                 Adarsh's LLM agent (needs the anthropic/pydantic extras)
-    fs*, ss*, ds*, gs*            ch. 22 online planners (ONLINE_PLANNERS below; kwargs
+    ei, mcts                      the GP-EI baseline and MCTS (kwargs passed through)
+    voi_rule                      the one-step value-of-information rule
+    gate*                         the learned stopping gate (theta=..., e.g. gate_hard_voi)
+    llm, llm_mock                 the LLM agent (needs the anthropic/pydantic extras)
+    fs*, ss*, ds*, gs*            online planners (ONLINE_PLANNERS below; kwargs
                                   override the preset, e.g. make_policy("ss2", n_samples=100))
-    pomdp_*                       ch. 21 offline solver policies (path=<solved .pkl>)
+    pomdp_*                       offline solver policies (path=<solved .pkl>)
     learned_*                     offline-RL stopping rules (path=<model .json>)
     model_*                       offline-RL learned models + PBVI (kind=..., mode=...)
-    <stop>_<picker>               ch. 15 exploration: stop in never/voi/mcts, picker in
+    <stop>_<picker>               exploration: stop in never/voi/mcts, picker in
                                   ei/greedy/quantile/ucb1/thompson/mcts (e.g. voi_thompson);
                                   kwargs: n_sims (MCTS stopping), alpha (quantile), c (UCB1)
 

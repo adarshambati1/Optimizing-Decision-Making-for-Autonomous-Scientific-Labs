@@ -127,7 +127,7 @@ def probe_campaign(args):
 
 
 def probe_runner_by_name(args):
-    """Keira's run_episode, called by agent name (the path every old benchmark used)."""
+    """run_episode, called by agent name (the path every old benchmark used)."""
     name, kw, ds, seed, cfg_kw = args
     return outcome(C["runner_run_episode"](C["load_pool"](ds), C["TaskConfig"](**cfg_kw), name, seed, kw))
 

@@ -1,8 +1,8 @@
-# Chapter 21: offline POMDP solvers
+# Offline POMDP solvers
 
-*Author: Antonio. Code: `src/autolab/agents/offline_solvers/`; runners: `experiments/offline_solvers_solve.py` (solve) and `experiments/offline_solvers.py` (benchmark).*
+*Code: `src/autolab/agents/offline_solvers/`; runners: `experiments/offline_solvers_solve.py` (solve) and `experiments/offline_solvers.py` (benchmark).*
 
-Benchmarks the nine offline belief-state planning methods from ch. 21 against GP-EI, MCTS
+Benchmarks the nine offline belief-state planning methods against GP-EI, MCTS
 and the one-step rule, on 250 paired seeds.
 
 | Method | Kind |
@@ -20,7 +20,7 @@ and the one-step rule, on 250 paired seeds.
 ## Why an abstraction
 
 These are offline solvers for **discrete** POMDPs: they need the state space written down
-as matrices. Keira's POMDP has a continuous hidden state (the true score of each of up to
+as matrices. The POMDP has a continuous hidden state (the true score of each of up to
 600 candidates), so they cannot be run on it directly. `abstraction.py` builds a small
 discrete POMDP that keeps the decision that matters (keep measuring, commit, or give up):
 
@@ -29,10 +29,10 @@ discrete POMDP that keeps the decision that matters (keep measuring, commit, or 
   meet spec (2⁴), plus a terminal state: **177 states**
 - **actions:** measure(i), commit(i), abandon: **9 actions**
 - **observations:** fail / reading below spec / reading above spec: **3 observations**
-- **rewards:** Keira's costs: −0.01 per experiment, payoff 1 for a candidate that meets
+- **rewards:** the task's costs: −0.01 per experiment, payoff 1 for a candidate that meets
   spec, −0.1 to commit
 
-The reading probabilities come only from what Keira's agent knows (noise, outlier and
+The reading probabilities come only from what the agent knows (noise, outlier and
 failure rates, the spec threshold). A "near miss" slot is modeled as a score between the
 75th percentile and the spec.
 
@@ -61,7 +61,7 @@ they approximate the value function.
   which overvalue experimenting.
 - Offline cost: under 25 s per method per dataset.
 
-## Results in Keira's simulator (`results/offline_solvers/benchmark_summary.txt`, `results/offline_solvers/figures/benchmark.png`)
+## Results in the simulator (`results/offline_solvers/benchmark_summary.txt`, `results/offline_solvers/figures/benchmark.png`)
 
 Net utility, 250 paired seeds (± ≈ 0.03):
 

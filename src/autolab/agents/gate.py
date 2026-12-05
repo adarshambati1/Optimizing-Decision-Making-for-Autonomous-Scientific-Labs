@@ -10,7 +10,7 @@ The gate is a logistic policy over a few summary features of the belief:
     P(continue | s) = sigmoid(theta . phi(s))
 
 It is trained by policy gradient (likelihood ratio with reward-to-go and
-baseline subtraction; Algorithms for Decision Making, ch. 11) on SYNTHETIC
+baseline subtraction) on SYNTHETIC
 pools sampled from a GP prior, never on the three real datasets, so the real
 pools are a held-out test.
 
@@ -122,7 +122,7 @@ def rollout(args) -> dict:
 
 # ---------------------------------------------------- policy-gradient training --
 def gradient(theta, batch):
-    """Likelihood-ratio policy gradient with reward-to-go and baseline subtraction (ADM 11.3-11.5),
+    """Likelihood-ratio policy gradient with reward-to-go and baseline subtraction,
     averaged over a batch of rollout() campaigns (originally experiments/gate_train.py)."""
     g = np.zeros_like(theta)
     for ep in batch:

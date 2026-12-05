@@ -1,6 +1,6 @@
 """Summaries and paired comparisons of benchmark results.
 
-summarize and paired_difference are Keira's (originally src/autolab/analysis/grid.py);
+summarize and paired_difference come from the baselines study (originally src/autolab/analysis/grid.py);
 pareto is from the trade analysis (originally experiments/trade.py).
 """
 from __future__ import annotations
