@@ -6,8 +6,8 @@
 
 Requires: numpy scipy pandas anthropic.
 
-All three agents play Keira's POMDP (autolab.sim) through her
-run_episode, with her default TaskConfig. Only the decision rule differs.
+All three agents play the POMDP (autolab.sim) through
+run_episode, with the default TaskConfig. Only the decision rule differs.
 Every LLM decision and its stated reason is logged to results/llm_decisions.jsonl.
 
 A real run makes one API call per decision: up to 47 per campaign after the
@@ -48,7 +48,7 @@ if __name__ == "__main__":
     llm_name = "llm_mock" if a.mock else "llm"
     tag = "mock" if a.mock else f"{a.model}_{a.names}"
 
-    # 1. GP-EI and MCTS (Keira's parallel runner)
+    # 1. GP-EI and MCTS (the parallel runner)
     jobs = [(ds, cfg, p, s, {"n_sims": a.n_sims} if p == "mcts" else None)
             for ds in a.datasets for p in ("ei", "mcts") for s in range(a.seeds)]
     df = run_grid(jobs)

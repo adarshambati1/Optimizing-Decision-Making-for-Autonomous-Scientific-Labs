@@ -103,7 +103,7 @@ def test_reading_model_counts_and_pessimism():
     assert abs(estimate_reading_model(me, ca, 0.3, "bayes_mean")["p_high_good"] - mle["p_high_good"]) < 0.01
 
 
-def test_learned_model_policy_runs_in_keiras_simulator():
+def test_learned_model_policy_runs_in_the_simulator():
     import autolab.agents.offline_rl.model_based as model_based
     from autolab.agents.offline_rl.logger import run_campaign
     from autolab.sim.datasets import load_pool

@@ -29,7 +29,7 @@ def test_parameter_mapping():
     assert all(isinstance(wild[k], int) for k, v in PARAMS.items() if v[3])
 
 
-def test_default_settings_are_keiras_mcts():
+def test_default_settings_are_default_mcts():
     pool = load_pool("perovskite")
     a = run_mismatched(pool, TaskConfig(), TaskConfig(), make_policy(DEFAULT), 0)
     b = run_mismatched(pool, TaskConfig(), TaskConfig(), BeliefMCTS(n_sims=200), 0)

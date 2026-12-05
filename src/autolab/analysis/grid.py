@@ -1,4 +1,4 @@
-"""Run many campaigns in parallel (Keira; originally src/autolab/analysis/grid.py).
+"""Run many campaigns in parallel (originally src/autolab/analysis/grid.py).
 
     jobs = [(dataset, TaskConfig(), "mcts", seed, {"n_sims": 200}), ...]
     df = run_grid(jobs)            # one row per campaign (autolab.sim.runner.run_episode)

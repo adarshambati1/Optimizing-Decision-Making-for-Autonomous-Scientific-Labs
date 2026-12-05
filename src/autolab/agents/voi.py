@@ -1,4 +1,4 @@
-"""Adarsh's one-step value-of-information rule (originally autolab/agents/gate.py).
+"""The one-step value-of-information rule (originally autolab/agents/gate.py).
 
     VOI(k) = (1 - fail_prob) * ( E_y[ V_stop(belief after y) ] - V_stop(belief now) )
 

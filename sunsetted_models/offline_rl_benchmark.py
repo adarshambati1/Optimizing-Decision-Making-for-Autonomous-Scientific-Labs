@@ -67,7 +67,7 @@ if __name__ == "__main__":
     text = f"{a.seeds} paired seeds per dataset; learned policies trained on made-up pools only\n\n"
     text += summ.to_string(index=False, float_format=fmt) + "\n"
     learned = [p for p in specs if p.startswith(("learned_", "model_"))]
-    for other, label in (("voi_rule", "one-step rule"), ("mcts", "MCTS"), ("gate", "Adarsh's gate"), ("ei", "GP-EI")):
+    for other, label in (("voi_rule", "one-step rule"), ("mcts", "MCTS"), ("gate", "learned gate"), ("ei", "GP-EI")):
         rows = []
         for p in learned:
             d = paired_difference(df, p, other)

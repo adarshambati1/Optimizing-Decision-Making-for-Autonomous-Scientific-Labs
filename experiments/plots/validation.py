@@ -1,8 +1,8 @@
-"""Figures for the validation experiments (ADM ch. 14).
+"""Figures for the validation experiments (robustness and trade analysis).
 
     python experiments/plots/validation.py
 
-  results/figures/robustness_noise.png   net utility vs. the TRUE noise level, like ADM fig. 14.4.
+  results/figures/robustness_noise.png   net utility vs. the TRUE noise level.
                                           solid: the agent keeps assuming the default noise;
                                           dashed: the agent is told the true noise
   results/figures/robustness_other.png   change in net utility from the default world for the
@@ -28,7 +28,7 @@ os.makedirs(FIG, exist_ok=True)
 AGENTS = ["ei", "mcts", "voi_rule", "gate", "fs2_ei", "ds3_ei", "bc_mcts"]
 COLOR = {"ei": "#2a78d6", "mcts": "#eb6834", "voi_rule": "#1baf7a", "gate": "#6250d6",
          "fs2_ei": "#6baed6", "ds3_ei": "#7a0177", "bc_mcts": "#f7b48f"}
-LABEL = {"ei": "GP-EI", "mcts": "MCTS", "voi_rule": "One-step rule", "gate": "Adarsh's gate",
+LABEL = {"ei": "GP-EI", "mcts": "MCTS", "voi_rule": "One-step rule", "gate": "Learned gate",
          "fs2_ei": "Forward search d2 (GP-EI picks)", "ds3_ei": "Determinized d3 (GP-EI picks)",
          "bc_mcts": "Behavioral clone of MCTS"}
 OTHER = [("outlier_0", "no outliers"), ("outlier_0.2", "20% outliers"), ("fail_0", "no failures"),
@@ -66,7 +66,7 @@ def noise_figure(df):
     labels = [LABEL[a] for a in AGENTS] + ["agent assumes 1× (mismatched)", "agent told the true noise"]
     fig.legend(handles, labels, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, -0.12))
     n = int(df.groupby(["dataset", "condition", "agent"]).size().max())
-    fig.suptitle(f"Robustness to reading noise (ADM 14.3; {n} paired seeds per point, band ±1 SE on the solid lines)",
+    fig.suptitle(f"Robustness to reading noise ({n} paired seeds per point, band ±1 SE on the solid lines)",
                  fontsize=10)
     fig.savefig(os.path.join(FIG, "robustness_noise.png"))
     plt.close(fig)
@@ -100,7 +100,7 @@ def other_figure(ch):
 
 FAM = {"ei": ("GP-EI, fixed budget", "#2a78d6", 47), "voi": ("One-step rule, planning cost ×λ", "#1baf7a", 1.0),
        "fs2": ("Forward search d2, planning cost ×λ", "#6baed6", 1.0), "mcts": ("MCTS, planning cost ×λ", "#eb6834", 1.0),
-       "gate": ("Adarsh's gate, threshold t", "#6250d6", 0.5)}
+       "gate": ("Learned gate, threshold t", "#6250d6", 0.5)}
 
 
 def trade_figure(s):
@@ -126,7 +126,7 @@ def trade_figure(s):
     axes[0].set_ylabel("P(committed candidate meets spec)")
     h, lab = axes[0].get_legend_handles_labels()
     fig.legend(h, lab, loc="lower center", ncol=6, frameon=False, bbox_to_anchor=(0.5, -0.1))
-    fig.suptitle("Trade analysis (ADM 14.4): experiment spend vs. success. Large dots: each agent as deployed. "
+    fig.suptitle("Trade analysis: experiment spend vs. success. Large dots: each agent as deployed. "
                  "Grey lines: equal net utility if every campaign commits (+0.1 per line).", fontsize=10)
     fig.savefig(os.path.join(FIG, "trade.png"))
     plt.close(fig)

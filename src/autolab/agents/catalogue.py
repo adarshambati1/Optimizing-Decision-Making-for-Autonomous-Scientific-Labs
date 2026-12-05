@@ -55,9 +55,9 @@ def catalogue() -> dict[str, Entry]:
                 note=fixed_budget if s == "never" else "")
     add("mcts_mcts", "picker x stopper", LIVE, lambda ds: make_policy("mcts_mcts"))
     for n in ONLINE_PLANNERS:
-        add(n, "online planner (ch. 22)", LIVE, lambda ds, n=n: make_policy(n))
+        add(n, "online planner", LIVE, lambda ds, n=n: make_policy(n))
     for mt in ALL_METHODS:
-        add(f"pomdp_{mt}", "offline solver (ch. 21)", FITTED, lambda ds, mt=mt: make_policy(
+        add(f"pomdp_{mt}", "offline solver", FITTED, lambda ds, mt=mt: make_policy(
             f"pomdp_{mt}", path=str(reference("offline_solvers", f"solved/{ds}_{mt}.pkl"))),
             fitted_on="no data: solved from the task model")
     for n in LEARNED:

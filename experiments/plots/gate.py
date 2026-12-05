@@ -4,7 +4,7 @@
 
 Same layout and style as experiments/plots/baselines.py, with all seven
 agents from gate_benchmark.csv. GP-EI and MCTS keep the colors they have in
-Keira's figure.
+the baselines figure.
 """
 import os
 

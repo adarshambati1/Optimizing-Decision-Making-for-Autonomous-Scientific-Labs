@@ -2,26 +2,26 @@
 
 The model is the discrete abstraction from autolab/agents/offline_solvers/abstraction.py
 (4 shortlisted candidates, up to 10 more experiments). Instead of assuming its
-observation model, as the ch. 21 offline solvers did, it is estimated from the logged
+observation model, as the offline solvers did, it is estimated from the logged
 experiments, separately for pools in each noise band:
 
-    mle         ADM 16.1  counts: P(fail), P(high reading | meets spec), P(high | below spec)
-    bayes_mean  ADM 16.4  Beta(1, 1) prior, posterior mean
-    bayes_pess  ADM 16.4  the same posterior, read pessimistically (readings less informative,
-                          failures more likely), so the planner does not over-trust rare data
+    mle         counts: P(fail), P(high reading | meets spec), P(high | below spec)
+    bayes_mean  Beta(1, 1) prior, posterior mean
+    bayes_pess  the same posterior, read pessimistically (readings less informative,
+                failures more likely), so the planner does not over-trust rare data
 
 "Below spec" pools near misses and weaker candidates, as they actually show up
-in the log; the ch. 21 abstraction assumed every non-good slot was a
-near miss. Costs and payoff are Keira's (the log's mean rewards recover them
+in the log; the offline solvers' abstraction assumed every non-good slot was a
+near miss. Costs and payoff are the task's own (the log's mean rewards recover them
 exactly, so they are not re-estimated).
 
 Each (noise band, estimator) model is solved offline with PBVI, the method
-whose policies transferred best in the ch. 21 study. Two ways to use it online:
+whose policies transferred best in the offline-solvers study. Two ways to use it online:
 
     stop_only  the model only decides continue vs. stop; GP-EI picks the experiment
                (the same decision the model-free offline learners make)
     full       the model also picks which shortlisted candidate to measure
-               (exactly how the ch. 21 study deployed its solvers)
+               (exactly how the offline-solvers study deployed its solvers)
 """
 from __future__ import annotations
 

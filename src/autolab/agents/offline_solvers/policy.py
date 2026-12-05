@@ -1,4 +1,4 @@
-"""Use an offline-solved abstraction as a policy in Keira's simulator.
+"""Use an offline-solved abstraction as a policy in the simulator.
 
 Each real decision:
   1. pick n slots from the GP belief: the best commit candidates first

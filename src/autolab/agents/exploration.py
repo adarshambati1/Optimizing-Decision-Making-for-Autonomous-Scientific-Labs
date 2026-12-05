@@ -1,27 +1,27 @@
-"""Which experiment to run: exploration strategies from ADM ch. 15, on Keira's GP belief.
+"""Which experiment to run: exploration strategies, on the GP belief.
 
 Every agent in the project decides two things each step: whether to keep
 experimenting, and which candidate to measure. Most of them use GP-EI for the
-second. This module swaps that choice for the book's exploration strategies,
+second. This module swaps that choice for directed-exploration strategies,
 adapted from bandits (pull an arm many times) to this problem (measure each
 candidate at most once, under a GP belief):
 
-    ei         expected improvement over the best tested posterior mean (Keira's baseline picker)
-    greedy     argmax mu_k                                               (15.3, no exploration)
+    ei         expected improvement over the best tested posterior mean (the baseline picker)
+    greedy     argmax mu_k                                               (no exploration)
     quantile   argmax of the alpha-quantile of f_k: mu_k + Phi^-1(alpha) sd_k,
-               alpha = 0.95                                              (15.4, algorithm 15.6)
-    ucb1       argmax mu_k + c sqrt(log N / N(k))                        (15.4, eq. 15.3, algorithm 15.7)
-               with the book's Bayesian adaptation of the count: N(k) is the number of
+               alpha = 0.95
+    ucb1       argmax mu_k + c sqrt(log N / N(k))
+               with a Bayesian adaptation of the count: N(k) is the number of
                noise-level readings the posterior on f_k is worth, sigma^2 / sd_k^2, and
                N the readings taken so far; so the bonus is c (sd_k / sigma) sqrt(log N).
                c = 1, not tuned.
-    thompson   draw one joint sample f ~ GP posterior, measure argmax f_k (15.4, algorithm 15.8)
+    thompson   draw one joint sample f ~ GP posterior, measure argmax f_k
 
 Each picker is paired with a stopping rule:
 
     never      run the whole budget (as GP-EI does)
-    voi        Adarsh's one-step rule: stop when no experiment's one-step value of information beats its cost
-    mcts       Keira's MCTS decides stop vs. continue (200 simulations); the picker chooses the experiment
+    voi        the one-step rule: stop when no experiment's one-step value of information beats its cost
+    mcts       MCTS decides stop vs. continue (200 simulations); the picker chooses the experiment
 
 never + ei is GP-EI, voi + ei is the one-step rule, and MCTS with its own choice is MCTS.
 """

@@ -1,6 +1,6 @@
-"""The cross-entropy method (ADM 10.4) and MCTS's tunable settings (originally antonio_tests/tuning/cem.py).
+"""The cross-entropy method and MCTS's tunable settings (originally antonio_tests/tuning/cem.py).
 
-    cross_entropy(score_batch, mu, Sigma, k_max, m, m_elite, rng)   algorithm 10.4
+    cross_entropy(score_batch, mu, Sigma, k_max, m, m_elite, rng)   the CEM loop
     PARAMS / DEFAULT / to_params / to_z                             MCTS's six settings, in log space
     make_policy(params)                                             MCTS (200 simulations) with those settings
     campaigns_for(kind, it, n, seed0)                               an iteration's training campaigns
@@ -58,7 +58,7 @@ def campaigns_for(kind: str, it: int, n: int, seed0: int, datasets=None) -> list
 
 
 def cross_entropy(score_batch, mu, Sigma, k_max: int, m: int, m_elite: int, rng, log=None):
-    """Algorithm 10.4: sample m points from N(mu, Sigma), score them, refit to the m_elite best.
+    """Cross-entropy method: sample m points from N(mu, Sigma), score them, refit to the m_elite best.
 
     score_batch(Z, iteration) -> scores (higher is better). The current mean is always
     scored as sample 0. The refit is the maximum-likelihood Gaussian of the elites

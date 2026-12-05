@@ -13,7 +13,7 @@ The rules (docs/information_audit.md):
   * the all-knowing agent (knows every true score, commits to the best at no experiment
     cost) is a reference row, not ranked.
 
-Needs the fitted agents' models (gates, offline-RL models, solved ch. 21 models, tuned
+Needs the fitted agents' models (gates, offline-RL models, solved offline-solver models, tuned
 MCTS); missing ones stop the run before it starts, with the command that rebuilds them.
 
 Writes to results/leaderboard/ (or --out):

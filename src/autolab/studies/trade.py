@@ -1,10 +1,10 @@
-"""Trade analysis (ADM 14.4): one knob per agent family (originally experiments/trade.py).
+"""Trade analysis: one knob per agent family (originally experiments/trade.py).
 
     ei_B{n}     GP-EI with a fixed budget of n experiments after the 3 initial ones
     voi_L{x}    the one-step rule, planning as if each experiment cost x times its real cost
     fs2_L{x}    depth-2 forward search (GP-EI picks), same planning-cost multiplier
     mcts_L{x}   MCTS, same planning-cost multiplier
-    gate_T{t}   Adarsh's gate, continue iff P(continue) > t (t = 0.5 as deployed)
+    gate_T{t}   the learned gate, continue iff P(continue) > t (t = 0.5 as deployed)
 
 Runner: experiments/trade.py. The Pareto filter is autolab.analysis.stats.pareto.
 """

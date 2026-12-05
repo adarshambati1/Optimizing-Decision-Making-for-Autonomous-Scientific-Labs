@@ -1,4 +1,4 @@
-"""Belief-space sparse sampling (ADM section 22.4, eq. 22.2) on Keira's GP belief.
+"""Belief-space sparse sampling on the GP belief.
 
     Q_d(b, a) = (1/m) sum_{i=1..m} [ r_a^(i) + U_{d-1}(Update(b, a, o_a^(i))) ]    (d > 0)
     U_d(b)    = max_a Q_d(b, a),       U_0(b) = V_stop(b)

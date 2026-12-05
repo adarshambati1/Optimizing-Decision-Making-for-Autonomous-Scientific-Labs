@@ -60,7 +60,7 @@ def test_measurements_match_campaigns():
 
 
 def test_unrandomized_logger_reproduces_the_team_agents():
-    """eps = 0 must reproduce GP-EI and the one-step rule exactly, as run by Keira's run_episode."""
+    """eps = 0 must reproduce GP-EI and the one-step rule exactly, as run by run_episode."""
     for name in ("ei", "voi_rule"):
         for seed in (11, 12, 13):
             _, _, camp = run_campaign((name, 0.0, seed, 0))
