@@ -2,7 +2,8 @@
 
     python experiments/plots/online_planning.py
 
-Plots every policy in results/benchmark.csv, baselines first. GP-EI, MCTS and
+Plots every policy in results/benchmark.csv except the sunsetted ones (determinized search ds*,
+gap search gs*; their rows stay in the CSV), baselines first. GP-EI, MCTS and
 the one-step rule keep the colors they have everywhere else in the repo.
 """
 import os
@@ -44,11 +45,13 @@ LABEL = {"ei": "GP-EI (baseline)", "mcts": "MCTS", "voi_rule": "One-step rule",
          "ds3_p100": "Determinized depth 3, 100 scenarios",
          "gs3": "Gap heuristic search, depth 3", "gs3_ei": "Gap search depth 3, GP-EI picks",
          "gs6": "Gap heuristic search, depth 6"}
+SUNSETTED = ("ds", "gs")
 apply_style()
 
 
 def benchmark_figure():
     df = pd.read_csv(os.path.join(RESULTS, "benchmark.csv"))
+    df = df[~df.policy.str.match(r"^(%s)\d" % "|".join(SUNSETTED))]
     s = summarize(df).set_index(["dataset", "policy"])
     pols = [p for p in ORDER if p in set(df.policy)] + sorted(set(df.policy) - set(ORDER))
     n = int(s["n"].max())

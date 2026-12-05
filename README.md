@@ -12,8 +12,8 @@ abandoning the campaign. The score is **net utility**: 1 if the committed candid
 meets spec, minus 0.1 to commit, minus 0.01 per experiment, up to 50 experiments. The real
 datasets are P3HT/CNT, Perovskite, Crossed barrel and AgNP. AgNP was added after the saved
 results were made, so those cover only the first three; the pending rerun includes it.
-AutoAM, the fifth dataset in `data/`, is left out: it has no repeated measurements to
-set the noise level from.
+Liang et al.'s fifth dataset, AutoAM, was removed: it has no repeated measurements to set
+the noise level from.
 
 **How everything is compared.** Every agent runs in the same simulator with the same task,
 on the same random seeds (250 per dataset in most studies). So every comparison is
@@ -49,7 +49,7 @@ results/<study>/          each study's CSVs, summaries and figures
 docs/<study>.md           write-up of each study; docs/simulator_changes.md
 tests/                    every test
 sunsetted_models/         archived scripts and tests no longer in use (incl. the golden snapshot)
-data/                     the five dataset CSVs
+data/                     the four dataset CSVs
 ```
 
 ## Studies

@@ -36,8 +36,9 @@ RESULTS = results("sweep")
 FIG = RESULTS / "figures"
 os.makedirs(FIG, exist_ok=True)
 
-AGENTS = ["ei", "mcts", "voi_rule", "pandora_stop", "fs2", "ss2", "gate_hard_voi", "gate_hard", "learned_bc_mcts",
-          "learned_batch_q"]
+AGENTS = ["ei", "mcts", "voi_rule", "pandora_stop", "fs2", "ss2", "gate_hard_voi", "gate_hard"]
+# The learned stoppers (learned_bc_mcts, learned_batch_q) are sunsetted: their rows stay in sweep.csv
+# but are left out of every figure, winner map included.
 COLOR = {"ei": "#2a78d6", "mcts": "#eb6834", "voi_rule": "#1baf7a", "pandora_stop": "#c2185b", "fs2": "#eda100",
          "ss2": "#e87ba4", "gate_hard_voi": "#6250d6", "gate_hard": "#008300",
          "learned_bc_mcts": "#8a5a2b", "learned_batch_q": "#8c8c8c", "tie": "#d6d5d0"}
@@ -223,12 +224,12 @@ def fig_winner_map(df):
 
 
 LIVE = ["mcts", "voi_rule", "fs2", "ss2"]       # pandora_stop is shown on its own, not in the group
-FROZEN = ["gate_hard_voi", "gate_hard", "learned_bc_mcts", "learned_batch_q"]
+FROZEN = ["gate_hard_voi", "gate_hard"]
 
 
 def fig_live_vs_frozen(df):
     grp = {"Plans with the told values (MCTS, one-step, FS, SS)": (LIVE, "#eb6834", "-"),
-           "Fitted at defaults (2 gates, 2 learned stoppers)": (FROZEN, "#6250d6", "--"),
+           "Fitted at defaults (2 learned gates)": (FROZEN, "#6250d6", "--"),
            "GP-EI baseline (no stopping)": (["ei"], "#2a78d6", ":")}
     per_seed = df.groupby(["setting", "value", "agent", "seed"]).net_utility.mean().reset_index()
     fig, axes = plt.subplots(2, 4, figsize=(15, 6.6))
@@ -284,6 +285,7 @@ def fig_info_matrix(tiers):
 
 if __name__ == "__main__":
     df = pd.read_csv(RESULTS / "sweep.csv")
+    df = df[df.agent.isin(AGENTS)]
     access = pd.read_csv(reference("information_audit", "access.csv")).set_index("agent")
     tiers = {(a, s): tier(a, s, access) for a in AGENTS for s in SETTINGS if a in set(df.agent)}
     fig_info_matrix(tiers)

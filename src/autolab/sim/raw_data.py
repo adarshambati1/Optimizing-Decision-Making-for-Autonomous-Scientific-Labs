@@ -10,17 +10,16 @@ def load_data():
         None
     Out:
         df1: df corresponding to AgNP_dataset.csv
-        df2: df corresponding to AutoAM_dataset.csv
         df3: df corresponding to Crossed barrel_dataset.csv
         df4: df corresponding to P3HT_dataset.csv
         df5: df corresponding to Perovskite_dataset.csv
     Purpose:
-        Load in all five datasets and standardize naming
+        Load in the four datasets and standardize naming. (AutoAM, Liang et al.'s fifth
+        dataset, was removed: it has no repeated measurements to set the noise level from.)
     """
 
-    # load in the three datasets
+    # load in the four datasets
     df1 = pd.read_csv(DATA_DIR / 'AgNP_dataset.csv')
-    df2 = pd.read_csv(DATA_DIR / 'AutoAM_dataset.csv')
     df3 = pd.read_csv(DATA_DIR / 'Crossed barrel_dataset.csv')
     df4 = pd.read_csv(DATA_DIR / 'P3HT_dataset.csv')
     df5 = pd.read_csv(DATA_DIR / 'Perovskite_dataset.csv')
@@ -32,11 +31,6 @@ def load_data():
                               'Qseed(%)': 'o4',
                               'Qtot(uL/min)': 'o5',
                               'loss': 's'})
-    df2 = df2.rename(columns={'Prime Delay': 'o1',
-                              'Print Speed': 'o2', 
-                              'X Offset Correction': 'o3',
-                              'Y Offset Correction': 'o4',
-                              'Score': 's'})
     df3 = df3.rename(columns={'n': 'o1',
                               'theta': 'o2',
                               'r': 'o3',
@@ -53,7 +47,7 @@ def load_data():
                               'MAPbI': 'o3',
                               'Instability index': 's'})
 
-    return df1, df2, df3, df4, df5
+    return df1, df3, df4, df5
 
 def split_data(data):
     """

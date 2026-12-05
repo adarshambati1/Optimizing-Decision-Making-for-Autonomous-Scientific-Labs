@@ -15,8 +15,8 @@ def main():
     """
 
     # load in each dataset
-    df1, df2, df3, df4, df5 = load_data()
-    datasets = [df1, df2, df3, df4, df5]
+    df1, df3, df4, df5 = load_data()
+    datasets = [df1, df3, df4, df5]
 
     # split into train and test sets
     # DISABLED: split_data has a known bug. It samples individual rows, but several datasets
