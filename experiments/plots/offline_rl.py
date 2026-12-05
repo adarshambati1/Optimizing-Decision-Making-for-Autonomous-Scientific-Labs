@@ -18,7 +18,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from autolab.analysis.style import DS_LABEL, GRID, INK, MUTED, apply_style  # noqa: E402
+from autolab.analysis.style import DS_LABEL, present, GRID, INK, MUTED, apply_style  # noqa: E402
 import numpy as np
 import pandas as pd
 from matplotlib.patches import Patch
@@ -45,7 +45,6 @@ LABEL = {"ei": "GP-EI (baseline)", "mcts": "MCTS", "voi_rule": "One-step rule", 
          "model_bayes_pess_stop_only": "Learned model, Bayes pessimistic (stop only)",
          "model_mle_full": "Learned model, MLE (full)", "model_bayes_mean_full": "Learned model, Bayes mean (full)",
          "model_bayes_pess_full": "Learned model, Bayes pessimistic (full)"}
-DATASETS = ["p3ht", "perovskite", "crossed_barrel"]
 apply_style()
 
 
@@ -56,7 +55,8 @@ def benchmark_figure():
     rows = [("net_utility", "Net utility\n(payoff − costs)"),
             ("hit_target", "P(committed candidate\nmeets spec)"),
             ("n_measure", "Experiments run\n(of 50 allowed)")]
-    fig, axes = plt.subplots(3, 3, figsize=(14, 8.5), sharex=True)
+    DATASETS = present(df)
+    fig, axes = plt.subplots(3, len(DATASETS), figsize=(14 * len(DATASETS) / 3, 8.5), sharex=True, squeeze=False)
     x = np.arange(len(POLICIES))
     for j, ds in enumerate(DATASETS):
         for i, (col, ylab) in enumerate(rows):

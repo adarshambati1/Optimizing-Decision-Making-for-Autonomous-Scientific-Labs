@@ -31,5 +31,7 @@ $P experiments/trade.py --seeds 100
 $P experiments/tune_mcts.py --pools real
 $P experiments/tune_mcts.py --pools synthetic
 $P experiments/tune_mcts.py --test
+$P experiments/information_audit.py --seeds 20
+$P experiments/leaderboard.py
 
 for p in experiments/plots/*.py; do $P "$p"; done

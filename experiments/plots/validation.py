@@ -14,7 +14,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from autolab.analysis.style import DS_LABEL, GRID, INK, MUTED, apply_style  # noqa: E402
+from autolab.analysis.style import DS_LABEL, present, GRID, INK, MUTED, apply_style  # noqa: E402
 from autolab.paths import results  # noqa: E402
 import numpy as np
 import pandas as pd
@@ -31,7 +31,6 @@ COLOR = {"ei": "#2a78d6", "mcts": "#eb6834", "voi_rule": "#1baf7a", "gate": "#62
 LABEL = {"ei": "GP-EI", "mcts": "MCTS", "voi_rule": "One-step rule", "gate": "Adarsh's gate",
          "fs2_ei": "Forward search d2 (GP-EI picks)", "ds3_ei": "Determinized d3 (GP-EI picks)",
          "bc_mcts": "Behavioral clone of MCTS"}
-DATASETS = ["p3ht", "perovskite", "crossed_barrel"]
 OTHER = [("outlier_0", "no outliers"), ("outlier_0.2", "20% outliers"), ("fail_0", "no failures"),
          ("fail_0.3", "30% failures"), ("init_1", "1 initial exp."), ("init_10", "10 initial exp.")]
 apply_style()
@@ -43,7 +42,9 @@ def noise_figure(df):
     scales = [0.5, 1.0, 2.0, 4.0]
     mis = {0.5: "noise_x0.5", 1.0: "default", 2.0: "noise_x2", 4.0: "noise_x4"}
     known = {0.5: "known_noise_x0.5", 1.0: "default", 2.0: "known_noise_x2", 4.0: "known_noise_x4"}
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4.2))
+    DATASETS = present(df)
+    fig, axes = plt.subplots(1, len(DATASETS), figsize=(14 * len(DATASETS) / 3, 4.2), squeeze=False)
+    axes = axes[0]
     for ax, ds in zip(axes, DATASETS):
         for ag in AGENTS:
             for conds, ls in ((mis, "-"), (known, "--")):
@@ -72,7 +73,9 @@ def noise_figure(df):
 
 
 def other_figure(ch):
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4.2), sharey=True)
+    DATASETS = present(ch)
+    fig, axes = plt.subplots(1, len(DATASETS), figsize=(14 * len(DATASETS) / 3, 4.2), sharey=True, squeeze=False)
+    axes = axes[0]
     width = 0.11
     for ax, ds in zip(axes, DATASETS):
         d = ch[ch.dataset == ds].set_index(["condition", "agent"])
@@ -101,7 +104,9 @@ FAM = {"ei": ("GP-EI, fixed budget", "#2a78d6", 47), "voi": ("One-step rule, pla
 
 
 def trade_figure(s):
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4.6))
+    DATASETS = present(s)
+    fig, axes = plt.subplots(1, len(DATASETS), figsize=(14 * len(DATASETS) / 3, 4.6), squeeze=False)
+    axes = axes[0]
     for ax, ds in zip(axes, DATASETS):
         d = s[s.dataset == ds]
         xs = np.linspace(0, 52, 2)

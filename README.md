@@ -3,7 +3,7 @@
 CS 238 final project (Adarsh Ambati, Keira Cornwell, Antonio Noyola). We model an
 autonomous materials lab as a POMDP and compare decision-making methods from
 *Algorithms for Decision Making* (Kochenderfer, Wheeler & Wray; free at
-<https://algorithmsbook.com/files/dm.pdf>) on three real datasets from Liang et al. (2021).
+<https://algorithmsbook.com/files/dm.pdf>) on four real datasets from Liang et al. (2021).
 
 **The problem.** Each campaign looks for one material that meets spec (the top 5% of a
 pool). The agent runs noisy experiments that sometimes fail or give outlier readings, keeps
@@ -11,7 +11,10 @@ a Gaussian-process belief over every candidate's true score, and at each step ei
 measures another candidate or stops. Stopping means committing to the best candidate or
 abandoning the campaign. The score is **net utility**: 1 if the committed candidate truly
 meets spec, minus 0.1 to commit, minus 0.01 per experiment, up to 50 experiments. The real
-datasets are P3HT/CNT, Perovskite and Crossed barrel.
+datasets are P3HT/CNT, Perovskite, Crossed barrel and AgNP. AgNP was added after the saved
+results were made, so those cover only the first three; the pending rerun includes it.
+AutoAM, the fifth dataset in `data/`, is left out: it has no repeated measurements to
+set the noise level from.
 
 **How everything is compared.** Every agent runs in the same simulator with the same task,
 on the same random seeds (250 per dataset in most studies). So every comparison is
@@ -66,6 +69,8 @@ benchmarking_model/       clone of the paper's repository (untouched)
 | **Exploration strategies** ([docs](docs/exploration.md)) | Antonio | 15.3–15.4 | `experiments/exploration.py` | None beats GP-EI as the way to pick the experiment |
 | **Robustness and trade analysis** ([docs](docs/validation.md)) | Antonio | 14.3–14.4 | `experiments/robustness.py`, `trade.py` | The simple planners are the most robust; adaptive stopping beats any fixed budget |
 | **Tuning MCTS** ([docs](docs/tuning.md)) | Antonio | 10.4 | `experiments/tune_mcts.py` | Tuning does not significantly improve MCTS; its defaults sit on a flat optimum |
+| **Information audit** ([docs](docs/information_audit.md)) | Antonio | none | `experiments/information_audit.py` | No agent is held back by information we withhold; the offline solvers and model-based agents have the default costs built in, which matters for a sweep |
+| **Leaderboard** | Antonio | all | `experiments/leaderboard.py` | Every agent (59, from `autolab.agents.catalogue`) on the four datasets, default settings, 250 paired seeds. Results in `results/leaderboard/` (`summary.txt`, `ranking.csv`) |
 
 Each `experiments/` script takes `--seeds` and similar flags, writes to `results/<study>/`,
 and has a matching `experiments/plots/<study>.py`.
@@ -137,7 +142,7 @@ and has a matching `experiments/plots/<study>.py`.
 ## Tests and reruns
 
 ```bash
-for t in tests/test_*.py; do python "$t"; done     # 54 tests, about 2 minutes
+for t in tests/test_*.py; do python "$t"; done     # 56 tests, about 2 minutes
 bash scripts/run_all.sh                            # tests + every study + figures (several hours)
 ```
 

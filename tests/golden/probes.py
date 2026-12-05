@@ -5,9 +5,10 @@
 
 golden.json was recorded with the pre-refactor code (commit 9517532, before the repo was
 reorganized by function) and the refactored package reproduces all of it bit for bit.
-It pins the code's behavior given the committed inputs it reads (results/gate weights,
-results/offline_rl/models, results/tuning settings); rerunning those studies changes
-the inputs, so re-record deliberately after doing so.
+It pins the code's behavior given the fitted inputs it reads (gate weights, learned
+stoppers, tuned MCTS settings). Those are frozen in tests/golden/inputs, copies of the
+results/ files the snapshot was recorded with (commit 8fb4d7f), so rerunning the studies
+does not change what the snapshot checks.
 
 Each probe returns a JSON-safe payload. Floats are kept at full precision (JSON
 round-trips Python floats exactly) and arrays are fingerprinted with sha256 of
@@ -21,11 +22,14 @@ import os
 
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ[v] = "1"
-os.environ.pop("AUTOLAB_RESULTS", None)   # the snapshot always reads the committed inputs
+# the snapshot reads the fitted inputs it was recorded with (gate weights, learned stoppers,
+# tuned MCTS settings), frozen in tests/golden/inputs, never the live results/ that reruns overwrite
+os.environ["AUTOLAB_RESULTS"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "inputs")
 
 import argparse
 import hashlib
 import importlib
+import inspect
 import json
 import multiprocessing as mp
 import pickle
@@ -128,9 +132,13 @@ def probe_runner_by_name(args):
     return outcome(C["runner_run_episode"](C["load_pool"](ds), C["TaskConfig"](**cfg_kw), name, seed, kw))
 
 
+# the datasets the snapshot was recorded on (AgNP was added later and has no golden values)
+ORIGINAL_DATASETS = ("p3ht", "perovskite", "crossed_barrel")
+
+
 def probe_datasets(_):
     out = {}
-    for ds in C["DATASETS"]:
+    for ds in ORIGINAL_DATASETS:
         p = C["load_pool"](ds)
         out[ds] = {"X": fp(p.X), "f": fp(p.f), "replicate_sd": float(p.replicate_sd), "K": int(p.K),
                    "names": list(p.feature_names)}
@@ -301,12 +309,13 @@ def probe_cem(_):
     mu, Sig = cem.cross_entropy(lambda Z, it: -((Z - target) ** 2).sum(1) + 0.01 * noise.standard_normal(len(Z)),
                                 np.zeros(3), np.eye(3) * 4, 6, 20, 5, np.random.default_rng(0))
     return {"mu": fp(mu), "Sigma": fp(Sig), "roundtrip": cem.to_params(cem.to_z(cem.DEFAULT)),
-            "campaigns": [list(map(str, c)) for c in cem.campaigns_for("real", 2, 6, 10_000)]}
+            "campaigns": [list(map(str, c)) for c in cem.campaigns_for("real", 2, 6, 10_000, *(
+                [ORIGINAL_DATASETS] if "datasets" in inspect.signature(cem.campaigns_for).parameters else []))]}
 
 
 # ------------------------------------------------------------------ the plan --
 def plan():
-    DS = list(C["DATASETS"])
+    DS = list(ORIGINAL_DATASETS)
     jobs = []                                                   # (key, function, args)
     for spec in AGENTS + trade_agents() + cem_agents():
         slow = spec[0] in ("mcts", "cem") or (spec[0] == "picker" and spec[1]["stop"] == "mcts") or \

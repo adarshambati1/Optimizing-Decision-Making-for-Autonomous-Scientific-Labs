@@ -22,12 +22,12 @@ Score of a parameter vector: mean net utility over the iteration's campaigns.
 Every vector in an iteration plays the same campaigns (common random numbers),
 and campaigns are redrawn every iteration so the search cannot overfit a fixed set.
 
-    --pools real        campaigns on P3HT, Perovskite and Crossed barrel with seeds
-                        10,000 and up: never the benchmark seeds 0-249
+    --pools real        campaigns on the real datasets (P3HT, Perovskite, Crossed barrel,
+                        AgNP) with seeds 10,000 and up: never the benchmark seeds 0-249
     --pools synthetic   campaigns on Adarsh's made-up pools (half easy, half hard)
 
---test runs MCTS with the default and the two tuned settings on the three real
-datasets, seeds 0-249, paired with every other benchmark in the repo.
+--test runs MCTS with the default and the two tuned settings on every real
+dataset, seeds 0-249, paired with every other benchmark in the repo.
 """
 from __future__ import annotations
 

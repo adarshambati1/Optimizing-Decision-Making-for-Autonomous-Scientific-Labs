@@ -17,7 +17,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from autolab.analysis.style import DS_LABEL, GRID, INK, MUTED, apply_style  # noqa: E402
+from autolab.analysis.style import DS_LABEL, present, GRID, INK, MUTED, apply_style  # noqa: E402
 import numpy as np
 import pandas as pd
 from matplotlib.patches import Patch
@@ -39,7 +39,6 @@ LABEL = {"ei": "GP-EI (baseline)", "mcts": "MCTS (belief)", "voi_rule": "One-ste
          "pomdp_pbvi": "PBVI", "pomdp_perseus": "Randomized PBVI", "pomdp_sawtooth": "Sawtooth upper bound",
          "pomdp_point_selection": "Point selection + PBVI", "pomdp_sawtooth_search": "Sawtooth heuristic search",
          "pomdp_triangulated": "Triangulated"}
-DATASETS = ["p3ht", "perovskite", "crossed_barrel"]
 apply_style()
 
 
@@ -50,7 +49,8 @@ def benchmark_figure():
     rows = [("net_utility", "Net utility\n(payoff − costs)"),
             ("hit_target", "P(committed candidate\nmeets spec)"),
             ("n_measure", "Experiments run\n(of 50 allowed)")]
-    fig, axes = plt.subplots(3, 3, figsize=(13, 8.5), sharex=True)
+    DATASETS = present(df)
+    fig, axes = plt.subplots(3, len(DATASETS), figsize=(13 * len(DATASETS) / 3, 8.5), sharex=True, squeeze=False)
     x = np.arange(len(POLICIES))
     for j, ds in enumerate(DATASETS):
         for i, (col, ylab) in enumerate(rows):
@@ -74,8 +74,11 @@ def benchmark_figure():
 
 
 def solver_figure():
-    df = pd.read_csv(os.path.join(RESULTS, "solver_benchmark.csv")).set_index(["dataset", "method"])
-    fig, axes = plt.subplots(1, 3, figsize=(13, 3.8), sharey=True)
+    df = pd.read_csv(os.path.join(RESULTS, "solver_benchmark.csv"))
+    DATASETS = present(df)
+    df = df.set_index(["dataset", "method"])
+    fig, axes = plt.subplots(1, len(DATASETS), figsize=(13 * len(DATASETS) / 3, 3.8), sharey=True, squeeze=False)
+    axes = axes[0]
     x = np.arange(len(METHODS))
     for j, ds in enumerate(DATASETS):
         ax = axes[j]

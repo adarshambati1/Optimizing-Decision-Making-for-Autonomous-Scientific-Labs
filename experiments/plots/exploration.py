@@ -15,7 +15,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from autolab.analysis.style import DS_LABEL, GRID, INK, MUTED, apply_style  # noqa: E402
+from autolab.analysis.style import DS_LABEL, present, GRID, INK, MUTED, apply_style  # noqa: E402
 import numpy as np
 import pandas as pd
 from matplotlib.patches import Patch
@@ -30,7 +30,6 @@ COLOR = {"ei": "#2a78d6", "greedy": "#9e9e9e", "quantile": "#1baf7a", "ucb1": "#
          "thompson": "#c2185b", "mcts": "#eb6834"}
 LABEL = {"ei": "GP-EI", "greedy": "Greedy (highest mean)", "quantile": "Quantile (95%)",
          "ucb1": "UCB1 (Bayesian counts)", "thompson": "Thompson sampling", "mcts": "MCTS's own choice"}
-DATASETS = ["p3ht", "perovskite", "crossed_barrel"]
 apply_style()
 
 
@@ -41,7 +40,8 @@ def benchmark_figure():
     rows = [("net_utility", "Net utility\n(payoff − costs)"),
             ("hit_target", "P(committed candidate\nmeets spec)"),
             ("n_measure", "Experiments run\n(of 50 allowed)")]
-    fig, axes = plt.subplots(3, 3, figsize=(14, 8.5), sharex=True)
+    DATASETS = present(df)
+    fig, axes = plt.subplots(3, len(DATASETS), figsize=(14 * len(DATASETS) / 3, 8.5), sharex=True, squeeze=False)
     width = 0.13
     for j, ds in enumerate(DATASETS):
         for i, (col, ylab) in enumerate(rows):

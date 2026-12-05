@@ -15,7 +15,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from autolab.analysis.style import DS_LABEL, GRID, INK, MUTED, apply_style  # noqa: E402
+from autolab.analysis.style import DS_LABEL, present, GRID, INK, MUTED, apply_style  # noqa: E402
 import numpy as np
 import pandas as pd
 from matplotlib.patches import Patch
@@ -44,7 +44,6 @@ LABEL = {"ei": "GP-EI (baseline)", "mcts": "MCTS", "voi_rule": "One-step rule",
          "ds3_p100": "Determinized depth 3, 100 scenarios",
          "gs3": "Gap heuristic search, depth 3", "gs3_ei": "Gap search depth 3, GP-EI picks",
          "gs6": "Gap heuristic search, depth 6"}
-DATASETS = ["p3ht", "perovskite", "crossed_barrel"]
 apply_style()
 
 
@@ -57,7 +56,8 @@ def benchmark_figure():
             ("hit_target", "P(committed candidate\nmeets spec)"),
             ("n_measure", "Experiments run\n(of 50 allowed)"),
             ("sec", "Seconds per campaign\n(log scale)")]
-    fig, axes = plt.subplots(len(rows), 3, figsize=(16, 10), sharex=True)
+    DATASETS = present(df)
+    fig, axes = plt.subplots(len(rows), len(DATASETS), figsize=(16 * len(DATASETS) / 3, 10), sharex=True, squeeze=False)
     x = np.arange(len(pols))
     for j, ds in enumerate(DATASETS):
         for i, (col, ylab) in enumerate(rows):
