@@ -7,6 +7,7 @@ comparison between policies is paired.
     run_episode(pool, cfg, "mcts", seed, {"n_sims": 200})      # an agent by registry name
     run_episode(pool, cfg, my_policy, seed)                     # or a policy object
     run_episode(pool, true_cfg, policy, seed, assumed_cfg=cfg)  # the agent assumes a different world
+    run_episode(pool, true_cfg, policy, seed, state_cls=EstimatingState)  # the agent estimates it
 
 `assumed_cfg` (default: the world's own config) sets the model the agent plans
 with, while `cfg` sets the simulated world. This is how the robustness study
@@ -25,7 +26,7 @@ from autolab.sim.pomdp import AgentModel, AgentState, LabTask, TaskConfig
 
 def run_episode(pool: Pool, cfg: TaskConfig, policy: str | Policy, seed: int,
                 policy_kwargs: dict | None = None, max_steps: int = 500,
-                assumed_cfg: TaskConfig | None = None) -> dict:
+                assumed_cfg: TaskConfig | None = None, state_cls: type = AgentState) -> dict:
     t0 = time.time()
     task = LabTask(pool, cfg)
     env_rng = np.random.default_rng([seed, 1])
@@ -37,7 +38,7 @@ def run_episode(pool: Pool, cfg: TaskConfig, policy: str | Policy, seed: int,
         policy_name = getattr(policy, "name", type(policy).__name__)
     policy.reset(np.random.default_rng([seed, 3]))
     model = AgentModel.from_task(task if assumed_cfg is None else LabTask(pool, assumed_cfg))
-    state = AgentState(pool.X, model, np.random.default_rng([seed, 4]))
+    state = state_cls(pool.X, model, np.random.default_rng([seed, 4]))
 
     def do_measure(k):
         state.observe(k, *task.measure(k, env_rng))
@@ -70,4 +71,7 @@ def run_episode(pool: Pool, cfg: TaskConfig, policy: str | Policy, seed: int,
         hit_target=bool(committed and pool.f[k] >= task.tau),
         regret=float(pool.f.max() - pool.f[k]) if committed else np.nan,
         wall_time=time.time() - t0,
+        final_noise_var=state.model.noise_var,
+        final_fail_prob=state.model.fail_prob,
+        final_outlier_prob=state.model.outlier_prob,
     )
