@@ -48,9 +48,9 @@ experiments/              one script per study (+ plots/), run from anywhere
 results/<study>/          each study's CSVs, summaries and figures
 docs/<study>.md           write-up of each study; docs/simulator_changes.md
 tests/                    every test
-sunsetted_models/         archived scripts and tests no longer in use (incl. the golden snapshot)
+sunsetted_models/         archived scripts and tests no longer in use (incl. the golden snapshot
+                          and benchmarking_model/, an untouched clone of the paper's repository)
 data/                     the five dataset CSVs
-benchmarking_model/       clone of the paper's repository (untouched)
 ```
 
 ## Studies
