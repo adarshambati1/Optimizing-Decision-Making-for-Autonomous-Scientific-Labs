@@ -69,7 +69,7 @@ benchmarking_model/       clone of the paper's repository (untouched)
 | **Robustness and trade analysis** ([docs](docs/validation.md)) | `experiments/robustness.py`, `trade.py` | The simple planners are the most robust; adaptive stopping beats any fixed budget |
 | **Tuning MCTS** ([docs](docs/tuning.md)) | `experiments/tune_mcts.py` | Tuning does not significantly improve MCTS; its defaults sit on a flat optimum |
 | **Information audit** ([docs](docs/information_audit.md)) | `experiments/information_audit.py` | No agent is held back by information we withhold; the offline solvers and model-based agents have the default costs built in, which matters for a sweep |
-| **Leaderboard** | `experiments/leaderboard.py` | Every agent (59, from `autolab.agents.catalogue`) on the four datasets, default settings, 250 paired seeds. Results in `results/leaderboard/` (`summary.txt`, `ranking.csv`) |
+| **Leaderboard** | `experiments/leaderboard.py` | Every active agent (38 from `autolab.agents.catalogue`; the sunsetted offline-solver, offline-RL and tuned-MCTS agents are left out) on the four datasets, default settings, 250 paired seeds. Results in `results/leaderboard/` (`summary.txt`, `ranking.csv`) |
 
 Each `experiments/` script takes `--seeds` and similar flags, writes to `results/<study>/`,
 and has a matching `experiments/plots/<study>.py`.
