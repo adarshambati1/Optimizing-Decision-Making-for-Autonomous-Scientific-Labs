@@ -1,6 +1,6 @@
 """Agents that ESTIMATE the lab's noise, failure and outlier rates instead of being told them.
 
-    python experiments/estimated_model.py                 # 100 paired seeds
+    python experiments/estimated_model.py                 # 250 paired seeds (the leaderboard's)
     python experiments/estimated_model.py --seeds 3       # quick smoke run
 
 Every other study hands the agent the simulator's observation model. Here each agent
@@ -36,7 +36,7 @@ from autolab.sim.runner import run_episode  # noqa: E402
 from autolab.studies.robustness import make_agent as robustness_agent  # noqa: E402
 
 RESULTS = results("estimated_model")
-AGENTS = ["ei", "voi_rule", "pandora_stop", "fs2_ei", "mcts", "gate", "bc_mcts"]
+AGENTS = ["ei", "voi_rule", "pandora_stop", "fs2", "mcts", "gate", "bc_mcts"]
 CONDITIONS = {
     "default": {}, "noise_x0.5": {"noise_scale": 0.5}, "noise_x2": {"noise_scale": 2.0},
     "noise_x4": {"noise_scale": 4.0}, "outlier_0": {"outlier_prob": 0.0}, "outlier_0.2": {"outlier_prob": 0.2},
@@ -46,9 +46,9 @@ ARMS = ("fixed", "estimated", "known")
 
 
 def make_agent(name):
-    if name == "pandora_stop":
-        from autolab.agents.pandora import PandoraStopPolicy
-        return PandoraStopPolicy()
+    if name in ("pandora_stop", "fs2"):            # the leaderboard's configurations
+        from autolab.agents.registry import make_policy
+        return make_policy(name)
     return robustness_agent(name)
 
 
@@ -78,7 +78,7 @@ def jobs(a):
                 if c == "default" and arm == "known":     # same as fixed
                     continue
                 out += [(ds, c, arm, ag, s) for ag in a.agents for s in range(a.seeds)]
-    out.sort(key=lambda j: j[3] not in ("mcts",))
+    out.sort(key=lambda j: j[3] not in ("mcts",))     # slowest first
     return out
 
 
@@ -137,7 +137,7 @@ def summarize(df: pd.DataFrame) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seeds", type=int, default=100)
+    ap.add_argument("--seeds", type=int, default=250)
     ap.add_argument("--datasets", nargs="+", default=list(DATASETS))
     ap.add_argument("--agents", nargs="+", default=AGENTS)
     ap.add_argument("--conditions", nargs="+", default=list(CONDITIONS))
