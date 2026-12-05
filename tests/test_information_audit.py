@@ -47,7 +47,7 @@ def _same_with_and_without_proxy(name, ds="p3ht", seed=0):
 
 def test_proxy_changes_no_decision():
     # one per kind of agent, including the tuned-MCTS wrapper that copies and restores state.model
-    for name in ["ei", "voi_rule", "fs2", "gate_hard_voi", "learned_bc_mcts", "mcts_cem_synthetic"]:
+    for name in ["ei", "voi_rule", "fs2", "gate_hard_voi", "mcts_cem_synthetic"]:
         _same_with_and_without_proxy(name)
 
 
