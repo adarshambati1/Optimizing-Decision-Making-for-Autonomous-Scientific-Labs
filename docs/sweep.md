@@ -5,9 +5,13 @@ some agents, by construction, use less information than others: GP-EI ignores co
 MCTS and sparse sampling model outliers, and the gates and learned stoppers were fitted at
 the default settings. Does that matter once the settings change, and which agent wins where?
 
+Gate weights, learned stoppers and tuned settings are the ones retrained in the
+information-audit PR (rerun with `python experiments/sweep.py --update --agents ...`).
+
 Code: `experiments/sweep.py`, `experiments/plots/sweep.py`. Results: `results/sweep/`.
 8 settings, one at a time with the rest at default; 4–5 values each; 4 datasets; 9 agents;
-50 paired seeds: 70,200 campaigns. The world and the agent's task model move together, so
+50 paired seeds: 57,600 campaigns (70,200 result rows: the default point is run once
+and labeled under all 8 settings). The world and the agent's task model move together, so
 every agent is told the true value. Fitted agents are **not** refit at each setting
 ("frozen", drawn dashed).
 
@@ -50,13 +54,13 @@ solved policies (`.pkl`) are not committed.
    (GP-EI always spends it all).
 3. **Fitted-at-default agents fall behind as conditions get harder, and only then.** Mean net
    utility, planners minus frozen agents: 0.06 at the defaults, growing to 0.37 at cost 0.04,
-   0.15 at a 100-experiment cap, 0.13 at 4× noise, 0.13 at the top-1% spec, 0.12 at commit
+   0.15 at a 100-experiment cap, 0.14 at 4× noise, 0.14 at the top-1% spec, 0.12 at commit
    cost 0.4. In easier conditions (low noise, loose spec, cheap experiments) the gap closes
    and the frozen agents tie or slightly lead.
 4. **The commit-cost direction bug from the audit shows up in the outcome.** As commit cost
    rises from 0 to 0.4, MCTS / the one-step rule / forward search run fewer experiments
-   (14.9→11.8, 12.7→8.9, 12.9→10.3); the +VOI gate and BC stopper run more (25.4→28.4,
-   17.5→21.6), and the frozen group goes from 0.29 to −0.07.
+   (14.9→11.8, 12.7→8.9, 12.9→10.3); the +VOI gate and BC stopper run more (24.8→28.0,
+   20.8→25.0), and the frozen group goes from 0.29 to −0.08.
 5. **Modeling outliers did not pay off here.** MCTS and sparse sampling (which model outliers)
    do not pull away from forward search and the one-step rule (which rely on the belief's
    outlier filter) as the outlier rate rises to 0.3.

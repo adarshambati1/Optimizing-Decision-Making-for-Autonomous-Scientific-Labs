@@ -2,6 +2,7 @@
 
     python experiments/sweep.py                  # 50 seeds per point (~25 min on 14 cores)
     python experiments/sweep.py --seeds 2        # quick smoke run
+    python experiments/sweep.py --update --agents gate_hard gate_hard_voi   # rerun only these agents
 
 One setting moves at a time; every other setting stays at its default. The world
 and the agent's task model move together (information matched: every agent is told
@@ -104,24 +105,24 @@ _POOLS = {}
 
 
 def _job(args):
-    ds, setting, value, cfg_dict, agent, seed = args
+    """One campaign; returns one row per (setting, value) label that shares its config."""
+    ds, labels, cfg_dict, agent, seed = args
     if ds not in _POOLS:
         _POOLS[ds] = load_pool(ds)
     r = run_episode(_POOLS[ds], TaskConfig(**cfg_dict), AGENTS[agent][2](), seed)
-    r.update(dataset=ds, setting=setting, value=value, agent=agent, seed=seed)
-    return r
+    return [{**r, "dataset": ds, "setting": st, "value": v, "agent": agent, "seed": seed} for st, v in labels]
 
 
 def jobs(seeds, datasets, agents):
-    out = []
+    """Every distinct config runs once. The default config sits in every setting's list, so its
+    campaigns are run once and labeled under all 8 settings (same seeds -> identical results)."""
+    configs = {}                                       # config -> [(setting, value), ...]
     for setting, (values, cfg) in SWEEP.items():
         for v in values:
             c = asdict(cfg(v))
-            for ds in datasets:
-                for a in agents:
-                    for s in range(seeds):
-                        out.append((ds, setting, v, c, a, s))
-    return out
+            configs.setdefault(tuple(sorted(c.items())), (c, []))[1].append((setting, v))
+    return [(ds, labels, c, a, s) for c, labels in configs.values()
+            for ds in datasets for a in agents for s in range(seeds)]
 
 
 def summarize(df: pd.DataFrame) -> str:
@@ -147,6 +148,8 @@ def main():
     ap.add_argument("--datasets", nargs="+", default=list(DATASETS))
     ap.add_argument("--agents", nargs="+", default=list(AGENTS))
     ap.add_argument("--workers", type=int, default=os.cpu_count())
+    ap.add_argument("--update", action="store_true",
+                    help="replace only these agents' rows in the existing sweep.csv (e.g. after refitting them)")
     args = ap.parse_args()
 
     js = jobs(args.seeds, args.datasets, args.agents)
@@ -154,10 +157,14 @@ def main():
     rows = []
     with mp.Pool(args.workers) as pool:
         for i, r in enumerate(pool.imap_unordered(_job, js, chunksize=4)):
-            rows.append(r)
+            rows.extend(r)
             if (i + 1) % 200 == 0 or i + 1 == len(js):
                 print(f"{i + 1}/{len(js)}", flush=True)
     df = pd.DataFrame(rows)
+    if args.update:
+        old = pd.read_csv(RESULTS / "sweep.csv")
+        old = old[~(old.agent.isin(args.agents) & old.dataset.isin(args.datasets))]
+        df = pd.concat([old, df], ignore_index=True)
     access = pd.read_csv(reference("information_audit", "access.csv")).set_index("agent")
     df["tier"] = [tier(a, s, access) for a, s in zip(df.agent, df.setting)]
     os.makedirs(RESULTS, exist_ok=True)
