@@ -7,6 +7,8 @@ look names up here, in every worker process, so no script needs to patch anythin
     ei, mcts                      Keira's GP-EI baseline and MCTS (kwargs passed through)
     voi_rule                      Adarsh's one-step value-of-information rule
     pandora_stop                  cost-aware stopping from Pandora's Box (Xie et al. 2025), GP-EI picks
+    kg, kg_voi, kg_stop           knowledge gradient (Frazier et al. 2009): KG picks; never stops /
+                                  one-step VOI stops / stops when lam * KG <= cost (lam=...)
     gate*                         Adarsh's learned stopping gate (theta=..., e.g. gate_hard_voi)
     llm, llm_mock                 Adarsh's LLM agent (needs the anthropic/pydantic extras)
     fs*, ss*, ds*, gs*            ch. 22 online planners (ONLINE_PLANNERS below; kwargs
@@ -70,6 +72,14 @@ def make_policy(name: str, **kw):
         if kw:
             raise TypeError(f"pandora_stop takes no settings, got {sorted(kw)}")
         return PandoraStopPolicy()
+    if name in ("kg", "kg_voi"):
+        from autolab.agents.kg import KGPolicy, KGVOIPolicy
+        if kw:
+            raise TypeError(f"{name} takes no settings, got {sorted(kw)}")
+        return KGPolicy() if name == "kg" else KGVOIPolicy()
+    if name == "kg_stop":
+        from autolab.agents.kg import KGStopPolicy
+        return KGStopPolicy(**kw)
     if name in ("llm", "llm_mock"):
         from autolab.agents.llm import LLMPolicy
         return LLMPolicy(**kw)
