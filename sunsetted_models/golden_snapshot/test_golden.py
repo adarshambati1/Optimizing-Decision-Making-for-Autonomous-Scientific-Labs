@@ -1,12 +1,14 @@
-"""Golden snapshot: about 580 exact outputs of every agent and component must not change.
+"""ARCHIVED (sunsetted): no longer run as part of tests/. Kept for reference.
 
-    python tests/test_golden.py        (about 30 s on 10 cores)
+Golden snapshot: about 580 exact outputs of every agent and component must not change.
 
-See tests/golden/probes.py. A failure means the code's behavior changed: either a bug,
-or an intended change, in which case re-record tests/golden/golden.json deliberately.
+    python sunsetted_models/golden_snapshot/test_golden.py        (about 30 s on 10 cores)
+
+See sunsetted_models/golden_snapshot/golden/probes.py. A failure means the code's behavior changed: either a bug,
+or an intended change, in which case re-record sunsetted_models/golden_snapshot/golden/golden.json deliberately.
 
 The comparison is bit for bit, so it only means something in the environment the
-snapshot was recorded in (tests/golden/environment.json; recreate it with
+snapshot was recorded in (sunsetted_models/golden_snapshot/golden/environment.json; recreate it with
 environment.yml). With other numpy/scipy/pandas versions, rounding differs and can
 even flip a campaign's decisions, so the test skips and says why.
 """

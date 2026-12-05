@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 
 def components():
-    from autolab.paths import DATA_DIR, RESULTS_DIR   # probes.py points this at tests/golden/inputs
+    from autolab.paths import DATA_DIR, RESULTS_DIR   # probes.py points this at sunsetted_models/golden_snapshot/golden/inputs
     from autolab.sim.runner import run_episode
     from autolab.sim.datasets import DATASETS, load_pool
     from autolab.sim.pomdp import AgentModel, AgentState, LabTask, TaskConfig

@@ -1,12 +1,12 @@
 """Golden-snapshot probes: exact outputs of every component, through an adapter.
 
-    python tests/golden/probes.py --check                  # verify (what tests/test_golden.py runs)
-    python tests/golden/probes.py --out tests/golden/golden.json   # re-record, ONLY after an intended change
+    python sunsetted_models/golden_snapshot/golden/probes.py --check                  # verify (what sunsetted_models/golden_snapshot/test_golden.py runs)
+    python sunsetted_models/golden_snapshot/golden/probes.py --out sunsetted_models/golden_snapshot/golden/golden.json   # re-record, ONLY after an intended change
 
 golden.json was recorded with the pre-refactor code (commit 9517532, before the repo was
 reorganized by function) and the refactored package reproduces all of it bit for bit.
 It pins the code's behavior given the fitted inputs it reads (gate weights, learned
-stoppers, tuned MCTS settings). Those are frozen in tests/golden/inputs, copies of the
+stoppers, tuned MCTS settings). Those are frozen in sunsetted_models/golden_snapshot/golden/inputs, copies of the
 results/ files the snapshot was recorded with (commit 8fb4d7f), so rerunning the studies
 does not change what the snapshot checks.
 
@@ -23,7 +23,7 @@ import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ[v] = "1"
 # the snapshot reads the fitted inputs it was recorded with (gate weights, learned stoppers,
-# tuned MCTS settings), frozen in tests/golden/inputs, never the live results/ that reruns overwrite
+# tuned MCTS settings), frozen in sunsetted_models/golden_snapshot/golden/inputs, never the live results/ that reruns overwrite
 os.environ["AUTOLAB_RESULTS"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "inputs")
 
 import argparse

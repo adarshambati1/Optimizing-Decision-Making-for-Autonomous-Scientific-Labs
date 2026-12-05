@@ -23,14 +23,12 @@ z-score; |z| ≥ 2 is treated as significant.
 ## Setup
 
 ```bash
-conda env create -f environment.yml && conda activate autolab   # the pinned reference environment
+conda env create -f environment.yml && conda activate autolab   # optional: a pinned environment
 pip install -e . --no-build-isolation                           # once, from the repo root
 ```
 
 That makes the code importable as `autolab` from anywhere. Any recent numpy, scipy, pandas
-and matplotlib work. `environment.yml` pins the exact versions the golden snapshot was
-recorded with; the snapshot test is skipped, with a message, in any other environment,
-because other library versions change results at the level of floating-point rounding. The
+and matplotlib work; `environment.yml` is one known-good set of versions. The
 LLM agent also needs `pip install -e ".[llm]"` for anthropic and pydantic.
 
 Any agent can be built by name, with settings that override its preset:
@@ -49,7 +47,8 @@ src/autolab/              the package (all reusable code)
 experiments/              one script per study (+ plots/), run from anywhere
 results/<study>/          each study's CSVs, summaries and figures
 docs/<study>.md           write-up of each study; docs/simulator_changes.md
-tests/                    every test, including a golden snapshot of exact behavior
+tests/                    every test
+sunsetted_models/         archived scripts and tests no longer in use (incl. the golden snapshot)
 data/                     the five dataset CSVs
 benchmarking_model/       clone of the paper's repository (untouched)
 ```
@@ -122,7 +121,7 @@ and has a matching `experiments/plots/<study>.py`.
 - **A full rerun is pending.** Rankings and conclusions are not expected to change.
 - **The repo was reorganized by function** (from per-person folders). A golden snapshot of
   about 580 exact outputs, recorded with the old code, is reproduced bit for bit by the new
-  code (`tests/test_golden.py`). 11 of 14 figures regenerate byte-identical to the committed
+  code (now archived in `sunsetted_models/golden_snapshot/`). 11 of 14 figures regenerate byte-identical to the committed
   files. The other 3 were made on teammates' machines, and match exactly when the old code
   renders them on the same machine.
 
