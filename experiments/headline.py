@@ -1,4 +1,4 @@
-"""The paper's headline table: 10 agents, paired tests against the one-step rule, Holm-corrected.
+"""The paper's headline table: 9 agents, paired tests against the one-step rule, Holm-corrected.
 
     python experiments/headline.py          # reads results/leaderboard/campaigns.csv; no new runs
 
@@ -8,13 +8,14 @@ idea, the same configurations the other studies use (sweep, robustness, estimate
     never stops        ei (Liang et al.'s method), kg (knowledge gradient picks)
     one-step stopping  voi_rule (ours: one-step KG under the task reward), kg_stop_1 (cost-aware
                        KG, exchange rate chosen in hindsight), pandora_stop (Xie et al. 2025)
-    planners           fs2 (forward search), ss2 (sparse sampling), ds3 (DESPOT), mcts
+    planners           fs2 (forward search), ss2 (sparse sampling), mcts
     learned            gate_hard_voi (the learned stopping gate)
 
 Every agent is compared with voi_rule on the same 250 seeds x 4 datasets. Overall: the
 per-seed mean over datasets (datasets weighted equally, as in the leaderboard), a paired
-z-test, two-sided p, and Holm's correction across the 9 comparisons. Per dataset: the
-same test, Holm-corrected across all 36 agent x dataset comparisons.
+z-test, two-sided p, and Holm's correction across the 8 comparisons. Per dataset: the
+same test, Holm-corrected across all 32 agent x dataset comparisons. (DESPOT, sunsetted,
+was a tenth agent in an earlier version; it tied the one-step rule, 0.276 vs 0.277.)
 
 Writes results/headline/{table.csv, summary.txt}.
 """
@@ -38,7 +39,6 @@ AGENTS = {  # agent -> (role, label)
     "pandora_stop": ("one-step stopping", "Pandora's Box stopping (Xie et al.)"),
     "fs2": ("planner", "Forward search, depth 2"),
     "ss2": ("planner", "Sparse sampling, depth 2"),
-    "ds3": ("planner", "DESPOT, depth 3"),
     "mcts": ("planner", "MCTS, 200 simulations"),
     "gate_hard_voi": ("learned", "Learned stopping gate"),
 }

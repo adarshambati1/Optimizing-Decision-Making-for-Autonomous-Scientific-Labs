@@ -1,6 +1,6 @@
 # Headline table for the paper
 
-The leaderboard ranks 42 agents. The paper's main table uses 10, **fixed in advance by role,
+The leaderboard ranks its agents. The paper's main table uses 9, **fixed in advance by role,
 not picked by score**: one canonical configuration per idea, the same ones the other studies
 use. Every agent is compared with the one-step VOI rule on the same 250 seeds × 4 datasets,
 and p-values are Holm-corrected for multiple comparisons.
@@ -12,21 +12,20 @@ Code: `experiments/headline.py` (table, no new runs: reads `results/leaderboard/
 |---|---|---|---|---|---|---|
 | Forward search, depth 2 | planner | 0.300 | +0.022 (+1.3) | n.s. | 13.0 | 10 |
 | **One-step VOI rule (ours)** | one-step stopping | **0.277** | reference | | 13.0 | 5 |
-| DESPOT, depth 3 | planner | 0.276 | −0.001 (−0.1) | n.s. | 15.8 | 42 |
 | Sparse sampling, depth 2 | planner | 0.274 | −0.003 (−0.2) | n.s. | 18.5 | 22 |
 | Cost-aware KG (rate tuned in hindsight) | one-step stopping | 0.269 | −0.009 (−0.5) | n.s. | 16.1 | 23 |
 | MCTS, 200 simulations | planner | 0.259 | −0.018 (−1.1) | n.s. | 15.2 | 56 |
-| Pandora's Box stopping (Xie et al.) | one-step stopping | 0.241 | −0.037 (−2.9) | 0.023 | 22.9 | 5 |
+| Pandora's Box stopping (Xie et al.) | one-step stopping | 0.241 | −0.037 (−2.9) | 0.019 | 22.9 | 5 |
 | Learned stopping gate | learned | 0.222 | −0.055 (−4.9) | < 0.001 | 25.5 | 3 |
 | Knowledge gradient (never stops) | never stops | 0.017 | −0.260 (−16.0) | < 0.001 | 50 | 24 |
 | GP-EI (Liang et al.; never stops) | never stops | 0.011 | −0.266 (−17.1) | < 0.001 | 50 | 5 |
 
-Standard errors ≈ 0.013. Per-dataset values and Holm-corrected per-dataset tests (36
+Standard errors ≈ 0.013. Per-dataset values and Holm-corrected per-dataset tests (32
 comparisons): `results/headline/summary.txt`.
 
 ## What the table says
 
-1. **Nothing beats the one-step rule after correction.** The four planners and tuned
+1. **Nothing beats the one-step rule after correction.** The three planners and tuned
    cost-aware KG are statistically tied with it. Forward search's lead (+0.022) is not
    significant.
 2. **The one-step rule is the cheapest agent in the tie:** about 5 ms per decision, against
@@ -40,6 +39,9 @@ comparisons): `results/headline/summary.txt`.
    This matches the monotonicity study, where the one-step rule stops too early on AgNP.
 
 Figure: `results/headline/figures/score_vs_compute.png`.
+
+DESPOT (depth 3) was a tenth row before it was sunsetted. It tied the one-step rule
+(0.276 vs 0.277, z −0.1); one appendix sentence covers it.
 
 Caveat: compute is wall-clock time per decision, measured during the leaderboard run on
 one machine. Use it as a relative scale, not an absolute cost.

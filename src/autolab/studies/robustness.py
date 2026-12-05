@@ -15,7 +15,6 @@ from autolab.agents.mcts import BeliefMCTS
 from autolab.paths import reference
 
 GATE = str(reference("gate", "gate_weights_hard_voi.json"))
-BC_MCTS = str(reference("offline_rl", "models/bc_mcts.json"))
 
 # condition -> (changes to the TRUE world, changes to what the agent ASSUMES)
 CONDITIONS = {
@@ -29,7 +28,8 @@ CONDITIONS = {
     "fail_0": ({"fail_prob": 0.0}, {}), "fail_0.3": ({"fail_prob": 0.3}, {}),
     "init_1": ({"n_init": 1}, {"n_init": 1}), "init_10": ({"n_init": 10}, {"n_init": 10}),
 }
-AGENTS = ["ei", "mcts", "voi_rule", "gate", "fs2_ei", "ds3_ei", "bc_mcts"]
+# ds3_ei (DESPOT) and bc_mcts (offline RL) were sunsetted; results/validation/ still has their rows
+AGENTS = ["ei", "mcts", "voi_rule", "gate", "fs2_ei"]
 
 
 def make_agent(name):
@@ -46,12 +46,6 @@ def make_agent(name):
     if name == "fs2_ei":
         from autolab.agents.online.forward_search import ForwardSearchPolicy
         return ForwardSearchPolicy(depth=2, picker="ei")
-    if name == "ds3_ei":
-        from autolab.agents.online.despot import DespotPolicy
-        return DespotPolicy(depth=3, picker="ei")
-    if name == "bc_mcts":
-        from autolab.agents.offline_rl.deploy import LearnedStopPolicy
-        return LearnedStopPolicy(path=BC_MCTS)
     raise ValueError(name)
 
 

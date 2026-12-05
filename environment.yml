@@ -1,7 +1,7 @@
-# The reference environment: the one tests/golden/golden.json was recorded in.
+# A pinned, known-good environment (optional; any recent numpy/scipy/pandas/matplotlib work).
 #   conda env create -f environment.yml && conda activate autolab && pip install -e . --no-build-isolation
-# Other versions run everything fine, but the exact golden check then skips
-# (tests/golden/environment.json explains why).
+# These are also the versions the archived golden snapshot was recorded with
+# (sunsetted_models/golden_snapshot/).
 name: autolab
 channels:
   - conda-forge

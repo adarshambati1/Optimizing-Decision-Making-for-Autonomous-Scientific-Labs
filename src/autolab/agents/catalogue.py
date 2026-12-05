@@ -6,7 +6,8 @@
 
 Each entry records its family, how it decides (plans while it runs, or fitted ahead of
 time), what it was fitted on, and the note the leaderboard prints for it
-(docs/information_audit.md). The LLM agent is not included.
+(docs/information_audit.md). Sunsetted agents (LLM, DESPOT, offline solvers, offline RL;
+code in sunsetted_models/) are not included.
 """
 from __future__ import annotations
 
@@ -16,12 +17,8 @@ from dataclasses import dataclass
 from typing import Callable
 
 from autolab.agents.exploration import PICKERS, STOPS
-from autolab.agents.offline_rl.model_based import KINDS
-from autolab.agents.offline_solvers.solvers import ALL_METHODS
 from autolab.agents.registry import ONLINE_PLANNERS, make_policy
 from autolab.paths import reference
-
-LEARNED = ["bc_voi", "bc_mcts", "batch_q", "fitted_q"]
 
 LIVE, FITTED = "plans while it runs", "fitted ahead of time"
 
@@ -62,19 +59,6 @@ def catalogue() -> dict[str, Entry]:
     add("mcts_mcts", "picker x stopper", LIVE, lambda ds: make_policy("mcts_mcts"))
     for n in ONLINE_PLANNERS:
         add(n, "online planner", LIVE, lambda ds, n=n: make_policy(n))
-    for mt in ALL_METHODS:
-        add(f"pomdp_{mt}", "offline solver", FITTED, lambda ds, mt=mt: make_policy(
-            f"pomdp_{mt}", path=str(reference("offline_solvers", f"solved/{ds}_{mt}.pkl"))),
-            fitted_on="no data: solved from the task model")
-    for n in LEARNED:
-        add(f"learned_{n}", "offline RL, learned stopper", FITTED, lambda ds, n=n: make_policy(
-            f"learned_{n}", path=str(reference("offline_rl", f"models/{n}.json"))),
-            fitted_on="logs on made-up pools")
-    for k in KINDS:
-        for mode in ("stop_only", "full"):
-            add(f"model_{k}_{mode}", "offline RL, model-based", FITTED,
-                lambda ds, k=k, mode=mode: make_policy(f"model_{k}_{mode}", kind=k, mode=mode),
-                fitted_on="logs on made-up pools", note="reading model estimated from simulator labels")
     gate_dir = reference("gate", "gate_weights_easy.json").parent
     for path in sorted(glob.glob(str(gate_dir / "gate_weights_*.json"))):
         w = json.load(open(path))

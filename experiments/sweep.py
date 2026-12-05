@@ -80,11 +80,9 @@ AGENTS = {
                       lambda: make_policy("gate", theta=json.load(open(GATE))["theta"])),
     "gate_hard": ("Learned gate (no cost input)", True,
                   lambda: make_policy("gate", theta=json.load(open(GATE_NOVOI))["theta"])),
-    "learned_bc_mcts": ("Learned stopper (BC of MCTS)", True, lambda: make_policy(
-        "learned_bc_mcts", path=str(reference("offline_rl", "models/bc_mcts.json")))),
-    "learned_batch_q": ("Learned stopper (batch Q)", True, lambda: make_policy(
-        "learned_batch_q", path=str(reference("offline_rl", "models/batch_q.json")))),
 }
+# the offline-RL learned stoppers (learned_bc_mcts, learned_batch_q) were sunsetted;
+# results/sweep/ still has their rows
 
 
 # agents added after the information audit ran: (model fields, state fields) read from their code

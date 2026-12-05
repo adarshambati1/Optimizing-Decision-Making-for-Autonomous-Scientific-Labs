@@ -1,6 +1,6 @@
 """Figures for the CEM tuning of MCTS.
 
-    python experiments/plots/tuning.py
+    python sunsetted_models/plots/tuning.py
 
   results/figures/cem_progress.png   each iteration's samples (grey), elites (color) and
                                      the search mean's score (line); and how the search

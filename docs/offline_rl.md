@@ -156,7 +156,7 @@ three real datasets.
 
 ```bash
 python experiments/offline_rl_benchmark.py --seeds 250   # about 10 min on 10 cores
-python experiments/plots/offline_rl.py
+python sunsetted_models/plots/offline_rl.py
 ```
 
 Every learned policy was trained on the made-up-pool log only; none of them saw these

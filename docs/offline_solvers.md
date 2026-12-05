@@ -112,5 +112,5 @@ pessimistic about future information) transfer best to the real simulator.
 | `src/autolab/agents/offline_solvers/policy.py` | solved value function → policy in the simulator |
 | `experiments/offline_solvers_solve.py` | offline solves and the abstraction-level benchmark (writes `results/offline_solvers/solved/`, git-ignored, ~1 min) |
 | `experiments/offline_solvers.py` | end-to-end benchmark |
-| `experiments/plots/offline_solvers.py` | both figures |
+| `sunsetted_models/plots/offline_solvers.py` | both figures |
 | `tests/test_offline_solvers.py` | correctness tests |

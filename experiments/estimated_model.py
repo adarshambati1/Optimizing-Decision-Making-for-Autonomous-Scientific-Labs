@@ -36,7 +36,8 @@ from autolab.sim.runner import run_episode  # noqa: E402
 from autolab.studies.robustness import make_agent as robustness_agent  # noqa: E402
 
 RESULTS = results("estimated_model")
-AGENTS = ["ei", "voi_rule", "pandora_stop", "fs2", "mcts", "gate", "bc_mcts"]
+# bc_mcts (offline RL) was sunsetted; results/estimated_model/ still has its rows
+AGENTS = ["ei", "voi_rule", "pandora_stop", "fs2", "mcts", "gate"]
 CONDITIONS = {
     "default": {}, "noise_x0.5": {"noise_scale": 0.5}, "noise_x2": {"noise_scale": 2.0},
     "noise_x4": {"noise_scale": 4.0}, "outlier_0": {"outlier_prob": 0.0}, "outlier_0.2": {"outlier_prob": 0.2},

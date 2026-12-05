@@ -40,8 +40,9 @@ RESULTS = results("convergence")
 CAP, FREE = 50, 1e-9
 CFG = TaskConfig(cost=FREE, budget=CAP * FREE)
 CENSOR = CAP + 1
-AGENTS = ["ei", "mcts", "voi_rule", "pandora_stop", "fs2", "ss2", "ds3", "never_thompson", "never_ucb1",
-          "never_greedy", "never_quantile", "gate_hard_voi", "learned_batch_q"]
+# ds3 (DESPOT) and learned_batch_q (offline RL) were sunsetted; results/convergence/ still has their rows
+AGENTS = ["ei", "mcts", "voi_rule", "pandora_stop", "fs2", "ss2", "never_thompson", "never_ucb1",
+          "never_greedy", "never_quantile", "gate_hard_voi"]
 
 
 class Tracker(Policy):
@@ -169,7 +170,7 @@ def main():
     ap.add_argument("--agents", nargs="+", default=AGENTS)
     a = ap.parse_args()
     jobs = [(ag, ds, s) for ag in a.agents for ds in a.datasets for s in range(a.seeds)]
-    jobs.sort(key=lambda j: j[0] not in ("mcts", "ds3", "ss2"))
+    jobs.sort(key=lambda j: j[0] not in ("mcts", "ss2"))
     with mp.Pool(os.cpu_count()) as pool:
         rows = list(pool.imap_unordered(job, jobs, chunksize=2))
     df = pd.DataFrame(rows).sort_values(["agent", "dataset", "seed"])

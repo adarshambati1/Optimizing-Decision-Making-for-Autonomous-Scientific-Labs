@@ -23,14 +23,12 @@ z-score; |z| ≥ 2 is treated as significant.
 ## Setup
 
 ```bash
-conda env create -f environment.yml && conda activate autolab   # the pinned reference environment
+conda env create -f environment.yml && conda activate autolab   # optional: a pinned environment
 pip install -e . --no-build-isolation                           # once, from the repo root
 ```
 
 That makes the code importable as `autolab` from anywhere. Any recent numpy, scipy, pandas
-and matplotlib work. `environment.yml` pins the exact versions the golden snapshot was
-recorded with; the snapshot test is skipped, with a message, in any other environment,
-because other library versions change results at the level of floating-point rounding. The
+and matplotlib work; `environment.yml` is one known-good set of versions. The
 LLM agent also needs `pip install -e ".[llm]"` for anthropic and pydantic.
 
 Any agent can be built by name, with settings that override its preset:
@@ -49,9 +47,9 @@ src/autolab/              the package (all reusable code)
 experiments/              one script per study (+ plots/), run from anywhere
 results/<study>/          each study's CSVs, summaries and figures
 docs/<study>.md           write-up of each study; docs/simulator_changes.md
-tests/                    every test, including a golden snapshot of exact behavior
+tests/                    every test
+sunsetted_models/         archived scripts and tests no longer in use (incl. the golden snapshot)
 data/                     the five dataset CSVs
-benchmarking_model/       clone of the paper's repository (untouched)
 ```
 
 ## Studies
@@ -61,13 +59,9 @@ benchmarking_model/       clone of the paper's repository (untouched)
 | **Baselines**: GP-EI vs. MCTS | `experiments/baselines.py` | MCTS beats GP-EI by stopping early (or giving up on Perovskite); GP-EI always spends the full budget |
 | **Learned stopping gate** and the **one-step value-of-information rule** | `experiments/gate_train.py`, `gate_benchmark.py`, `gate_diagnose.py` | A simple one-step rule ties or beats MCTS. Gates trained on made-up pools beat GP-EI but fail on Perovskite, because the made-up pools lack hopeless campaigns |
 | **No-cost experiments** | `experiments/no_cost.py` | With free experiments, MCTS's advantage disappears: it came from saving experiment costs |
-| **LLM agent** | `experiments/llm.py` | A pilot (5 seeds): Claude learns to stop early; too few seeds to conclude |
-| **Offline POMDP solvers** ([docs](docs/offline_solvers.md)) | `experiments/offline_solvers_solve.py`, `offline_solvers.py` | Valid bounds in seconds, but no solver beats the one-step rule; 8 of 9 fail on P3HT by over-experimenting |
-| **Offline RL** ([docs](docs/offline_rl.md)) | `experiments/offline_rl_log.py`, `offline_rl_train.py`, `offline_rl_benchmark.py` | Cloning MCTS beats MCTS on Crossed barrel; batch Q-learning inherits the gate's Perovskite failure; importance sampling is unreliable over long campaigns |
 | **Online belief planning** ([docs](docs/online_planning.md)) | `experiments/online_planning.py` | Looking further ahead than one step barely helps; sparse sampling over-experiments |
 | **Exploration strategies** ([docs](docs/exploration.md)) | `experiments/exploration.py` | None beats GP-EI as the way to pick the experiment |
 | **Robustness and trade analysis** ([docs](docs/validation.md)) | `experiments/robustness.py`, `trade.py` | The simple planners are the most robust; adaptive stopping beats any fixed budget |
-| **Tuning MCTS** ([docs](docs/tuning.md)) | `experiments/tune_mcts.py` | Tuning does not significantly improve MCTS; its defaults sit on a flat optimum |
 | **Information audit** ([docs](docs/information_audit.md)) | `experiments/information_audit.py` | No agent is held back by information we withhold; the offline solvers and model-based agents have the default costs built in, which matters for a sweep |
 | **Leaderboard** | `experiments/leaderboard.py` | Every active agent (38 from `autolab.agents.catalogue`; the sunsetted offline-solver, offline-RL and tuned-MCTS agents are left out) on the four datasets, default settings, 250 paired seeds. Results in `results/leaderboard/` (`summary.txt`, `ranking.csv`) |
 
@@ -122,7 +116,7 @@ and has a matching `experiments/plots/<study>.py`.
 - **A full rerun is pending.** Rankings and conclusions are not expected to change.
 - **The repo was reorganized by function** (from per-person folders). A golden snapshot of
   about 580 exact outputs, recorded with the old code, is reproduced bit for bit by the new
-  code (`tests/test_golden.py`). 11 of 14 figures regenerate byte-identical to the committed
+  code (now archived in `sunsetted_models/golden_snapshot/`). 11 of 14 figures regenerate byte-identical to the committed
   files. The other 3 were made on teammates' machines, and match exactly when the old code
   renders them on the same machine.
 
