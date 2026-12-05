@@ -1,0 +1,24 @@
+AgNP, default settings, 250 paired seeds. 'real' = readings drawn from the recipe's own recorded repeats.
+
+                 gaussian  gaussian_se  real  real_se  real_minus_gaussian     z  rank_gaussian  rank_real  experiments_gaussian  experiments_real  hit_gaussian  hit_real
+agent                                                                                                                                                                     
+learned_batch_q     0.613        0.022 0.732    0.006                0.119 5.395              1          1                15.504            16.756         0.868     1.000
+gate_hard_voi       0.593        0.024 0.730    0.010                0.138 5.363              2          2                14.344            14.552         0.836     0.976
+fs2                 0.545        0.025 0.681    0.015                0.136 5.221              4          3                14.388            15.976         0.784     0.936
+ss2                 0.560        0.023 0.651    0.014                0.092 3.566              3          4                16.264            19.056         0.816     0.936
+mcts                0.542        0.024 0.646    0.017                0.104 3.650              5          5                15.180            15.884         0.784     0.896
+ds3                 0.541        0.024 0.641    0.016                0.100 3.937              6          6                15.640            17.528         0.784     0.908
+voi_rule            0.487        0.028 0.601    0.022                0.114 3.627              8          7                12.420            13.604         0.696     0.820
+learned_bc_mcts     0.513        0.025 0.562    0.019                0.049 1.801              7          8                16.852            20.392         0.772     0.852
+pandora_stop        0.457        0.025 0.499    0.018                0.042 1.484              9          9                19.420            24.960         0.736     0.832
+ei                  0.296        0.019 0.400    0.000                0.104 5.376             10         10                50.000            50.000         0.896     1.000
+
+Spearman rank correlation of agents, Gaussian vs real noise: 0.98
+
+Paired difference vs voi_rule (agent - voi_rule):
+  gaussian ds3 +0.054 (z +1.9)  ei -0.191 (z -6.6)  fs2 +0.058 (z +1.8)  gate_hard_voi +0.106 (z +5.7)  learned_batch_q +0.126 (z +6.4)  learned_bc_mcts +0.026 (z +1.5)  mcts +0.055 (z +1.8)  pandora_stop -0.030 (z -1.8)  ss2 +0.073 (z +2.5)
+  real     ds3 +0.040 (z +2.0)  ei -0.201 (z -9.2)  fs2 +0.080 (z +3.6)  gate_hard_voi +0.130 (z +6.6)  learned_batch_q +0.132 (z +7.1)  learned_bc_mcts -0.038 (z -3.8)  mcts +0.045 (z +2.0)  pandora_stop -0.102 (z -12.4)  ss2 +0.051 (z +2.2)
+
+Paired difference vs mcts (agent - mcts):
+  gaussian ds3 -0.001 (z -0.0)  ei -0.246 (z -8.6)  fs2 +0.002 (z +0.1)  gate_hard_voi +0.050 (z +1.6)  learned_batch_q +0.071 (z +2.4)  learned_bc_mcts -0.029 (z -1.0)  pandora_stop -0.086 (z -2.9)  ss2 +0.018 (z +0.6)  voi_rule -0.055 (z -1.8)
+  real     ds3 -0.005 (z -0.2)  ei -0.246 (z -14.3)  fs2 +0.035 (z +1.7)  gate_hard_voi +0.085 (z +4.4)  learned_batch_q +0.086 (z +5.2)  learned_bc_mcts -0.083 (z -3.9)  pandora_stop -0.147 (z -7.0)  ss2 +0.005 (z +0.3)  voi_rule -0.045 (z -2.0)

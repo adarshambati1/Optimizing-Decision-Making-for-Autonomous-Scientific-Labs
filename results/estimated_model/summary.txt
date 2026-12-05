@@ -1,0 +1,87 @@
+250 paired seeds per (dataset, condition, arm, agent). fixed = assumes the defaults; estimated = estimates noise/failure/outlier rates online from a default prior; known = told the truth.
+
+Mean net utility (average of datasets):
+agent                     ei  voi_rule  pandora_stop    fs2   mcts   gate  bc_mcts
+condition   arm                                                                   
+default     estimated  0.019     0.271         0.241  0.287  0.261  0.210    0.264
+            fixed      0.013     0.277         0.241  0.298  0.262  0.222    0.264
+            known      0.013     0.277         0.241  0.298  0.262  0.222    0.264
+fail_0      estimated  0.031     0.269         0.258  0.311  0.296  0.208    0.280
+            fixed      0.038     0.288         0.255  0.329  0.292  0.255    0.267
+            known      0.038     0.289         0.255  0.310  0.295  0.251    0.265
+fail_0.3    estimated  0.002     0.244         0.187  0.237  0.236  0.184    0.215
+            fixed     -0.020     0.248         0.172  0.234  0.231  0.195    0.199
+            known     -0.020     0.247         0.172  0.231  0.256  0.204    0.194
+noise_x0.5  estimated  0.077     0.347         0.304  0.360  0.350  0.285    0.311
+            fixed      0.071     0.361         0.292  0.374  0.339  0.285    0.305
+            known      0.121     0.387         0.359  0.381  0.382  0.399    0.363
+noise_x2    estimated -0.112     0.165         0.099  0.160  0.141  0.106    0.132
+            fixed     -0.119     0.172         0.125  0.165  0.115  0.147    0.142
+            known     -0.107     0.187         0.040  0.207  0.166  0.064    0.090
+noise_x4    estimated -0.304     0.017        -0.039 -0.009 -0.037 -0.059   -0.020
+            fixed     -0.332     0.010        -0.036 -0.006 -0.008 -0.029   -0.022
+            known     -0.208     0.072        -0.142  0.068  0.037 -0.095   -0.073
+outlier_0   estimated  0.058     0.291         0.282  0.320  0.321  0.230    0.310
+            fixed      0.066     0.309         0.279  0.323  0.310  0.249    0.291
+            known      0.061     0.318         0.267  0.342  0.317  0.295    0.285
+outlier_0.2 estimated -0.118     0.190         0.117  0.205  0.163  0.112    0.153
+            fixed     -0.138     0.198         0.117  0.204  0.186  0.155    0.162
+            known     -0.075     0.202         0.126  0.208  0.184  0.142    0.154
+
+Paired difference estimated-fixed (z), averaged over datasets:
+agent                   ei       voi_rule   pandora_stop            fs2           mcts           gate        bc_mcts
+condition                                                                                                           
+default      +0.006 (+0.4)  -0.007 (-0.6)  +0.001 (+0.1)  -0.011 (-0.9)  -0.001 (-0.0)  -0.012 (-1.0)  -0.000 (-0.0)
+fail_0       -0.008 (-0.6)  -0.018 (-1.7)  +0.003 (+0.2)  -0.018 (-1.5)  +0.004 (+0.3)  -0.048 (-3.5)  +0.014 (+1.1)
+fail_0.3     +0.022 (+1.6)  -0.003 (-0.3)  +0.015 (+1.1)  +0.003 (+0.2)  +0.005 (+0.3)  -0.010 (-0.7)  +0.016 (+1.3)
+noise_x0.5   +0.007 (+0.6)  -0.014 (-1.4)  +0.012 (+1.3)  -0.014 (-1.3)  +0.011 (+0.7)  -0.000 (-0.0)  +0.006 (+0.6)
+noise_x2     +0.007 (+0.4)  -0.007 (-0.6)  -0.026 (-1.8)  -0.005 (-0.3)  +0.026 (+1.5)  -0.041 (-2.8)  -0.009 (-0.7)
+noise_x4     +0.028 (+1.6)  +0.007 (+0.8)  -0.003 (-0.3)  -0.003 (-0.3)  -0.029 (-1.9)  -0.029 (-2.9)  +0.002 (+0.2)
+outlier_0    -0.007 (-0.6)  -0.018 (-1.7)  +0.003 (+0.3)  -0.004 (-0.3)  +0.011 (+0.7)  -0.019 (-1.5)  +0.019 (+1.6)
+outlier_0.2  +0.020 (+1.2)  -0.008 (-0.7)  -0.000 (-0.0)  +0.001 (+0.1)  -0.023 (-1.4)  -0.043 (-3.0)  -0.009 (-0.7)
+
+Paired difference known-estimated (z), averaged over datasets:
+agent                   ei       voi_rule   pandora_stop            fs2           mcts           gate        bc_mcts
+condition                                                                                                           
+default      -0.006 (-0.4)  +0.007 (+0.6)  -0.001 (-0.1)  +0.011 (+0.9)  +0.001 (+0.0)  +0.012 (+1.0)  +0.000 (+0.0)
+fail_0       +0.008 (+0.6)  +0.020 (+1.8)  -0.003 (-0.2)  -0.001 (-0.1)  -0.001 (-0.0)  +0.043 (+3.1)  -0.015 (-1.3)
+fail_0.3     -0.022 (-1.6)  +0.002 (+0.2)  -0.015 (-1.1)  -0.006 (-0.4)  +0.021 (+1.2)  +0.019 (+1.4)  -0.021 (-1.7)
+noise_x0.5   +0.044 (+2.9)  +0.040 (+2.8)  +0.054 (+4.0)  +0.021 (+1.5)  +0.032 (+2.2)  +0.115 (+7.2)  +0.053 (+3.9)
+noise_x2     +0.005 (+0.3)  +0.022 (+1.4)  -0.059 (-3.5)  +0.048 (+3.0)  +0.025 (+1.4)  -0.042 (-2.2)  -0.042 (-2.5)
+noise_x4     +0.096 (+5.6)  +0.055 (+3.5)  -0.103 (-5.7)  +0.077 (+5.1)  +0.074 (+4.7)  -0.037 (-2.0)  -0.053 (-3.2)
+outlier_0    +0.003 (+0.2)  +0.028 (+2.3)  -0.016 (-1.2)  +0.023 (+1.9)  -0.004 (-0.2)  +0.065 (+4.5)  -0.025 (-1.8)
+outlier_0.2  +0.043 (+2.7)  +0.011 (+0.9)  +0.010 (+0.6)  +0.003 (+0.2)  +0.022 (+1.2)  +0.030 (+2.0)  +0.000 (+0.0)
+
+Spearman rank correlation of the agents' mean scores:
+  default      known vs estimated +1.00   known vs fixed +1.00
+  fail_0       known vs estimated +0.96   known vs fixed +0.96
+  fail_0.3     known vs estimated +0.79   known vs fixed +0.86
+  noise_x0.5   known vs estimated +0.32   known vs fixed +0.36
+  noise_x2     known vs estimated +0.96   known vs fixed +0.71
+  noise_x4     known vs estimated +0.93   known vs fixed +1.00
+  outlier_0    known vs estimated +0.68   known vs fixed +0.86
+  outlier_0.2  known vs estimated +0.96   known vs fixed +1.00
+
+Best stopping agent minus never-stop GP-EI (all conditions and datasets):
+  fixed     +0.293 (best: fs2)
+  estimated +0.277 (best: fs2)
+  known     +0.278 (best: fs2)
+
+Estimator at the end of the campaign (median estimated/true noise variance; mean rates):
+             noise_est_over_true  fail_est  outlier_est
+condition                                              
+default                    1.000     0.101        0.047
+fail_0                     1.000     0.041        0.046
+fail_0.3                   1.000     0.220        0.047
+noise_x0.5                 3.339     0.102        0.048
+noise_x2                   0.256     0.102        0.054
+noise_x4                   0.062     0.102        0.098
+outlier_0                  0.969     0.101        0.035
+outlier_0.2                1.000     0.101        0.076
+
+Experiments run, mean:
+agent       ei  voi_rule  pandora_stop  fs2  mcts  gate  bc_mcts
+arm                                                             
+estimated 50.0      12.5          21.4 12.5  14.5  25.1     19.4
+fixed     50.0      12.7          21.8 12.9  14.8  23.6     19.9
+known     50.0      12.7          25.8 12.7  14.8  27.1     22.7

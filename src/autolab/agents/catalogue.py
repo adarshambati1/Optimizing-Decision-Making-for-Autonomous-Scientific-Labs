@@ -46,6 +46,12 @@ def catalogue() -> dict[str, Entry]:
     add("ei", "baseline", LIVE, lambda ds: make_policy("ei"), note=fixed_budget)
     add("mcts", "baseline", LIVE, lambda ds: make_policy("mcts", n_sims=200))
     add("voi_rule", "baseline", LIVE, lambda ds: make_policy("voi_rule"))
+    add("pandora_stop", "baseline", LIVE, lambda ds: make_policy("pandora_stop"),
+        note="Xie et al. 2025 cost-aware stopping (Pandora's Box)")
+    add("kg", "baseline", LIVE, lambda ds: make_policy("kg"), note=fixed_budget + "; knowledge gradient picks")
+    add("kg_voi", "baseline", LIVE, lambda ds: make_policy("kg_voi"), note="knowledge gradient picks, VOI stops")
+    add("kg_stop_1", "baseline", LIVE, lambda ds: make_policy("kg_stop", lam=1.0),
+        note="cost-aware KG stopping; lam = 1 payoff per objective sd, the best of 5 in hindsight (docs/kg.md)")
     for s in STOPS:
         for p in PICKERS:
             add(f"{s}_{p}", "picker x stopper", LIVE, lambda ds, n=f"{s}_{p}": make_policy(n),
