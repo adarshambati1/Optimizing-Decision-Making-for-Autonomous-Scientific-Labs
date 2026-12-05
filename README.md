@@ -59,13 +59,9 @@ data/                     the five dataset CSVs
 | **Baselines**: GP-EI vs. MCTS | `experiments/baselines.py` | MCTS beats GP-EI by stopping early (or giving up on Perovskite); GP-EI always spends the full budget |
 | **Learned stopping gate** and the **one-step value-of-information rule** | `experiments/gate_train.py`, `gate_benchmark.py`, `gate_diagnose.py` | A simple one-step rule ties or beats MCTS. Gates trained on made-up pools beat GP-EI but fail on Perovskite, because the made-up pools lack hopeless campaigns |
 | **No-cost experiments** | `experiments/no_cost.py` | With free experiments, MCTS's advantage disappears: it came from saving experiment costs |
-| **LLM agent** | `experiments/llm.py` | A pilot (5 seeds): Claude learns to stop early; too few seeds to conclude |
-| **Offline POMDP solvers** ([docs](docs/offline_solvers.md)) | `experiments/offline_solvers_solve.py`, `offline_solvers.py` | Valid bounds in seconds, but no solver beats the one-step rule; 8 of 9 fail on P3HT by over-experimenting |
-| **Offline RL** ([docs](docs/offline_rl.md)) | `experiments/offline_rl_log.py`, `offline_rl_train.py`, `offline_rl_benchmark.py` | Cloning MCTS beats MCTS on Crossed barrel; batch Q-learning inherits the gate's Perovskite failure; importance sampling is unreliable over long campaigns |
 | **Online belief planning** ([docs](docs/online_planning.md)) | `experiments/online_planning.py` | Looking further ahead than one step barely helps; sparse sampling over-experiments |
 | **Exploration strategies** ([docs](docs/exploration.md)) | `experiments/exploration.py` | None beats GP-EI as the way to pick the experiment |
 | **Robustness and trade analysis** ([docs](docs/validation.md)) | `experiments/robustness.py`, `trade.py` | The simple planners are the most robust; adaptive stopping beats any fixed budget |
-| **Tuning MCTS** ([docs](docs/tuning.md)) | `experiments/tune_mcts.py` | Tuning does not significantly improve MCTS; its defaults sit on a flat optimum |
 | **Information audit** ([docs](docs/information_audit.md)) | `experiments/information_audit.py` | No agent is held back by information we withhold; the offline solvers and model-based agents have the default costs built in, which matters for a sweep |
 | **Leaderboard** | `experiments/leaderboard.py` | Every active agent (38 from `autolab.agents.catalogue`; the sunsetted offline-solver, offline-RL and tuned-MCTS agents are left out) on the four datasets, default settings, 250 paired seeds. Results in `results/leaderboard/` (`summary.txt`, `ranking.csv`) |
 
