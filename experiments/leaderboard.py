@@ -2,7 +2,8 @@
 
     python experiments/leaderboard.py                       # the full run (about 1.5 hours on 10 cores)
     python experiments/leaderboard.py --resume              # continue an interrupted run
-    python experiments/leaderboard.py --seeds 2 --out /tmp/lb   # quick smoke run
+    python experiments/leaderboard.py --overwrite           # start the full run again from zero
+    python experiments/leaderboard.py --seeds 2 --out /tmp/lb   # quick smoke run (never over the real results)
 
 The rules (docs/information_audit.md):
   * default task settings, the four real datasets, seeds 0-249 paired across all agents;
@@ -73,8 +74,30 @@ def job(args):
                 wall_time=r["wall_time"], sec_per_decision=r["wall_time"] / max(decisions, 1))
 
 
-def preflight(names, datasets) -> None:
-    """Stop before any campaign if a selected agent's saved model is missing."""
+GATES = ("easy", "easy_voi", "hard", "hard_voi")   # the catalogue finds gates by file, so check all four
+
+
+def need(paths, regenerate: str) -> None:
+    missing = [str(p) for p in paths if not os.path.exists(p)]
+    if missing:
+        raise SystemExit("missing " + ", ".join(missing) + f"\n  regenerate with: {regenerate}")
+
+
+def preflight(names, datasets, every_agent: bool = False) -> None:
+    """Stop before any campaign if a selected agent's saved model is missing.
+
+    every_agent: also require all four gates, which would otherwise drop out of the
+    catalogue without a word when their weight file is missing."""
+    if every_agent:
+        missing = [f"gate_{t}" for t in GATES if f"gate_{t}" not in catalogue()]
+        if missing:
+            raise SystemExit(f"the catalogue has no {', '.join(missing)} (its gate_weights_*.json is missing "
+                             f"from {reference('gate', 'gate_weights_easy.json').parent})\n"
+                             f"  regenerate with: python experiments/gate_train.py")
+    learned = [n[len("learned_"):] for n in names if n.startswith("learned_")]
+    if learned:
+        need([reference("offline_rl", f"models/{n}.json") for n in learned],
+             regenerate="python experiments/offline_rl_train.py")
     solvers = [n[len("pomdp_"):] for n in names if n.startswith("pomdp_")]
     if solvers:
         check_models([str(reference("offline_solvers", f"solved/{ds}_{mt}.pkl")) for ds in datasets for mt in solvers],
@@ -83,6 +106,31 @@ def preflight(names, datasets) -> None:
     if kinds:
         check_models([model_path(k, c) for k in kinds for c in band_centers()],
                      regenerate="python experiments/offline_rl_train.py")
+
+
+def repair(path: str) -> pd.DataFrame:
+    """Drop rows a hard kill left unfinished, so --resume reruns those campaigns.
+
+    A crash or kill can cut the file off in the middle of a row. Keep only complete rows
+    (every field present, ending in a newline), rewrite the file, and return them."""
+    with open(path, newline="") as fh:
+        text = fh.read()
+    lines = [ln for ln in text.split("\n") if ln]
+    complete = lines if text.endswith("\n") else lines[:-1]     # a last line with no newline was cut off
+    rows = list(csv.reader(complete))
+    if not rows or rows[0] != FIELDS:
+        raise SystemExit(f"{path} does not start with the expected header; not resuming from it")
+    good = [r for r in rows[1:] if len(r) == len(FIELDS) and all(v != "" for v in r)]
+    dropped = (len(lines) - 1) - len(good)
+    if dropped:
+        tmp = path + ".tmp"
+        with open(tmp, "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(FIELDS)
+            w.writerows(good)
+        os.replace(tmp, path)
+        print(f"dropped {dropped} unfinished row(s) from {path}; those campaigns will rerun", flush=True)
+    return pd.read_csv(path)
 
 
 def oracle(datasets) -> dict:
@@ -150,6 +198,7 @@ if __name__ == "__main__":
     ap.add_argument("--agents", nargs="+", default=None, help="default: every agent in the catalogue")
     ap.add_argument("--out", default=None, help="output folder (default results/leaderboard)")
     ap.add_argument("--resume", action="store_true", help="skip campaigns already in campaigns.csv")
+    ap.add_argument("--overwrite", action="store_true", help="delete an existing campaigns.csv and start again")
     ap.add_argument("--workers", type=int, default=None)
     a = ap.parse_args()
 
@@ -160,13 +209,16 @@ if __name__ == "__main__":
     unknown = set(names) - set(catalogue())
     if unknown:
         raise SystemExit(f"unknown agents: {sorted(unknown)}")
-    preflight(names, a.datasets)
+    preflight(names, a.datasets, every_agent=a.agents is None)
 
     done = set()
     if a.resume and os.path.exists(path):
-        prev = pd.read_csv(path)
+        prev = repair(path)
         done = set(zip(prev.agent, prev.dataset, prev.seed))
     elif os.path.exists(path):
+        if not a.overwrite:
+            raise SystemExit(f"{path} already exists. Pass --resume to continue it, --overwrite to start "
+                             f"it again from zero, or --out <folder> to write a test run somewhere else.")
         os.remove(path)                                   # a fresh run starts a fresh file
     jobs = [(n, ds, s) for n in names for ds in a.datasets for s in range(a.seeds) if (n, ds, s) not in done]
     slow = ("mcts", "ss3", "gs", "ds3", "fs3")
@@ -180,8 +232,8 @@ if __name__ == "__main__":
             w.writeheader()
         for i, r in enumerate(pool.imap_unordered(job, jobs, chunksize=2)):
             w.writerow(r)
+            fh.flush()                                    # every row on disk as soon as it is done
             if (i + 1) % 200 == 0:
-                fh.flush()
                 print(f"{i + 1}/{len(jobs)} campaigns", flush=True)
 
     df = pd.read_csv(path)
