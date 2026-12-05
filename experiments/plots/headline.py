@@ -27,10 +27,10 @@ ROLES = {  # role -> (color, marker, legend label)
     "learned": ("#f2a600", "D", "Learned stopper"),
 }
 SHORT = {"ei": "GP-EI", "kg": "KG", "voi_rule": "One-step VOI (ours)", "kg_stop_1": "Cost-aware KG",
-         "pandora_stop": "Pandora (Xie et al.)", "fs2": "Forward search d2", "ss2": "Sparse sampling d2",
+         "pandora_stop": "Pandora (Xie et al.)", "ucb_lcb_4": "UCB-LCB (Makarova et al.)", "fs2": "Forward search d2", "ss2": "Sparse sampling d2",
          "mcts": "MCTS", "gate_hard_voi": "Learned gate"}
 OFFSET = {"fs2": (7, 6), "voi_rule": (-8, 7), "ss2": (-8, -10), "kg_stop_1": (7, -6),
-          "mcts": (7, -6), "pandora_stop": (7, -3), "gate_hard_voi": (7, -3), "ei": (7, -4), "kg": (7, 4)}
+          "mcts": (7, -6), "pandora_stop": (7, -3), "ucb_lcb_4": (7, -13), "gate_hard_voi": (-8, 8), "ei": (7, -4), "kg": (7, 4)}
 
 
 def main():

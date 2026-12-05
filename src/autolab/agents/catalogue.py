@@ -52,6 +52,9 @@ def catalogue() -> dict[str, Entry]:
     add("kg_voi", "baseline", LIVE, lambda ds: make_policy("kg_voi"), note="knowledge gradient picks, VOI stops")
     add("kg_stop_1", "baseline", LIVE, lambda ds: make_policy("kg_stop", lam=1.0),
         note="cost-aware KG stopping; lam = 1 payoff per objective sd, the best of 5 in hindsight (docs/kg.md)")
+    add("ucb_lcb_4", "baseline", LIVE, lambda ds: make_policy("ucb_lcb", c=4.0),
+        note="regret-bound (UCB-LCB) stopping, Makarova et al. 2022; c = 4 noise sd, the best of 5 in "
+             "hindsight (docs/ucb_lcb.md)")
     for s in STOPS:
         for p in PICKERS:
             add(f"{s}_{p}", "picker x stopper", LIVE, lambda ds, n=f"{s}_{p}": make_policy(n),

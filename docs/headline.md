@@ -1,6 +1,6 @@
 # Headline table for the paper
 
-The leaderboard ranks its agents. The paper's main table uses 9, **fixed in advance by role,
+The leaderboard ranks its agents. The paper's main table uses 10, **fixed in advance by role,
 not picked by score**: one canonical configuration per idea, the same ones the other studies
 use. Every agent is compared with the one-step VOI rule on the same 250 seeds × 4 datasets,
 and p-values are Holm-corrected for multiple comparisons.
@@ -17,10 +17,11 @@ Code: `experiments/headline.py` (table, no new runs: reads `results/leaderboard/
 | MCTS, 200 simulations | planner | 0.259 | −0.018 (−1.1) | n.s. | 15.2 | 56 |
 | Pandora's Box stopping (Xie et al.) | one-step stopping | 0.241 | −0.037 (−2.9) | 0.019 | 22.9 | 5 |
 | Learned stopping gate | learned | 0.222 | −0.055 (−4.9) | < 0.001 | 25.5 | 3 |
+| UCB–LCB regret stopping (Makarova et al.; threshold tuned in hindsight) | one-step stopping | 0.213 | −0.064 (−4.8) | < 0.001 | 10.2 | 4 |
 | Knowledge gradient (never stops) | never stops | 0.017 | −0.260 (−16.0) | < 0.001 | 50 | 24 |
 | GP-EI (Liang et al.; never stops) | never stops | 0.011 | −0.266 (−17.1) | < 0.001 | 50 | 5 |
 
-Standard errors ≈ 0.013. Per-dataset values and Holm-corrected per-dataset tests (32
+Standard errors ≈ 0.013. Per-dataset values and Holm-corrected per-dataset tests (36
 comparisons): `results/headline/summary.txt`.
 
 ## What the table says
@@ -31,7 +32,10 @@ comparisons): `results/headline/summary.txt`.
 2. **The one-step rule is the cheapest agent in the tie:** about 5 ms per decision, against
    10–56 ms for the planners.
 3. **Everything significantly worse either never stops or stops badly.** Never-stopping
-   GP-EI and KG lose about 0.26. Pandora loses 0.04 because it ignores reading noise. The
+   GP-EI and KG lose about 0.26. Pandora loses 0.04 because it ignores reading noise.
+   UCB–LCB loses 0.06: it stops once the best candidate is pinned down, whatever that costs
+   or pays. It stops too early on Crossed barrel (−0.16) and needs its threshold tuned in
+   hindsight to do even this well. The
    learned gate loses 0.06 overall, but it is not uniformly worse: it wins on Crossed barrel
    and AgNP (+0.08, +0.11) and loses heavily on Perovskite (−0.33), where it fails to give up.
 4. **Per dataset, the one-step rule's weak spot is AgNP.** The planners score 0.05–0.07

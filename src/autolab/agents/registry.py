@@ -9,6 +9,8 @@ look names up here, in every worker process, so no script needs to patch anythin
     pandora_stop                  cost-aware stopping from Pandora's Box (Xie et al. 2025), GP-EI picks
     kg, kg_voi, kg_stop           knowledge gradient (Frazier et al. 2009): KG picks; never stops /
                                   one-step VOI stops / stops when lam * KG <= cost (lam=...)
+    ucb_lcb                       regret-bound stopping (Makarova et al. 2022), GP-EI picks; stops when
+                                  max UCB - max tested LCB <= c * noise sd (c=...)
     gate*                         the learned stopping gate (theta=..., e.g. gate_hard_voi)
     fs*, ss*, bb*                 online planners, bb = branch and bound (ONLINE_PLANNERS below; kwargs
                                   override the preset, e.g. make_policy("ss2", n_samples=100))
@@ -75,6 +77,9 @@ def make_policy(name: str, **kw):
     if name == "kg_stop":
         from autolab.agents.kg import KGStopPolicy
         return KGStopPolicy(**kw)
+    if name == "ucb_lcb":
+        from autolab.agents.ucb_lcb import UCBLCBStopPolicy
+        return UCBLCBStopPolicy(**kw)
     if name in ONLINE_PLANNERS:
         kind, base = ONLINE_PLANNERS[name]
         return _online(kind)(**{**base, **kw})          # unknown keys raise TypeError in the constructor

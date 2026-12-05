@@ -20,6 +20,8 @@ BO stoppers do worse:
 - Pandora's-box / Gittins stopping (Xie et al.) is significantly worse.
 - Cost-aware KG stopping only ties, and only with an exchange rate tuned in hindsight that
   changes 10× between datasets.
+- Regret-bound (UCB–LCB) stopping (Makarova et al.) is significantly worse even with its
+  threshold tuned in hindsight; at the paper's default threshold it almost never stops.
 
 The ranking holds when agents must estimate noise, failure and outlier rates online instead of
 being told them.
@@ -29,7 +31,7 @@ being told them.
 | # | Claim | Evidence | Where |
 |---|---|---|---|
 | 1 | When to stop matters far more than what to test | Stopping adds +0.28 in every arm. Picker swap KG vs GP-EI: +0.004 (z 0.3); KG-picks + VOI-stop vs `voi_rule`: −0.005 (z −0.3) | `docs/estimated_model.md`, `docs/kg.md` |
-| 2 | Stopping on the task's commit/abandon reward is what makes the one-step rule work | `voi_rule` 0.277 vs Pandora 0.241 (worse, Holm p 0.019); vs cost-aware KG at its best-in-hindsight λ 0.269 (n.s.), best λ differs 10× by dataset | `docs/headline.md`, `docs/kg.md` |
+| 2 | Stopping on the task's commit/abandon reward is what makes the one-step rule work | `voi_rule` 0.277 vs Pandora 0.241 (worse, Holm p 0.019); vs cost-aware KG at its best-in-hindsight λ 0.269 (n.s.), best λ differs 10× by dataset; vs UCB–LCB at its best-in-hindsight threshold 0.213 (worse, Holm p < 0.001) | `docs/headline.md`, `docs/kg.md`, `docs/ucb_lcb.md` |
 | 3 | Look-ahead buys little over the one-step rule | fs2 0.300, ss2 0.274, MCTS 0.259 vs `voi_rule` 0.277, all n.s. after Holm; branch and bound reproduces fs2 exactly with fewer nodes | `docs/headline.md`, `docs/branch_and_bound.md` |
 | 4 | The result is not an artifact of handing agents the true model | Estimated − fixed within ±0.03 for every non-learned agent; known vs estimated ranking Spearman ≥ 0.79 except at noise × 0.5 | `docs/estimated_model.md`, `results/estimated_model/figures/arms.png` |
 | 5 | It holds across lab settings | 8-setting sweep (cost, cap, commit cost, spec, noise, failure, outliers, initial experiments) × 4 datasets | `docs/sweep.md`, `results/sweep/figures/` |
@@ -65,8 +67,11 @@ being told them.
 - **Regret-based stopping (Makarova, Ishibashi, Wilson).**
   - These rules stop once the optimum is found to a tolerance.
   - They do not trade experiment cost against a payoff, so they answer a different question.
-  - We do not benchmark them. That is a gap a reviewer could raise; adding one (e.g. Wilson's
-    (ε, δ) rule) would close it.
+  - We benchmark Makarova et al.'s UCB–LCB rule (`docs/ucb_lcb.md`). At their default
+    threshold it almost never stops (0.015, the same as never stopping). Even at the best
+    threshold in hindsight it is significantly worse than the one-step rule (0.213 vs 0.277).
+  - Ishibashi's and Wilson's rules are not run. They also stop on regret, not on cost against
+    payoff, so we expect the same picture, but that is untested.
 
 ## Threats to the claim (put in limitations)
 
