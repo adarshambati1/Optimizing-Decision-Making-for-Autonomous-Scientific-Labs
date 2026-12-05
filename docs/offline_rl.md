@@ -1,30 +1,25 @@
 # Offline RL on the autonomous-lab problem
 
 Offline RL means learning a policy **from a fixed log of past campaigns**, with no
-model handed to the learner and no new experiments while it learns.
-*Algorithms for Decision Making* calls this setting "batch reinforcement
-learning" (ch. 15, footnote 2) but has no chapter on it. The five methods
-planned here are the book's methods that work on a fixed dataset:
+model handed to the learner and no new experiments while it learns (also called
+batch reinforcement learning). The five methods here all work on a fixed dataset:
 
-| # | Method | Book section | Status |
-|---|---|---|---|
-| 1 | Off-policy evaluation by importance sampling | A.14, 14.2 | done (`ope.py`) |
-| 2 | Behavioral cloning | 18.1 | done (`methods.py`) |
-| 3 | Batch Q-learning with experience replay | 17.2, 17.6, 17.7, 8.6 | done (`methods.py`) |
-| 4 | Maximum-likelihood model, then plan | 16.1 | done (`methods.py`, `model_based.py`) |
-| 5 | Bayesian model estimation | 16.4 | done (`methods.py`, `model_based.py`) |
-
-The textbook is free online at <https://algorithmsbook.com/files/dm.pdf>.
+| # | Method | Status |
+|---|---|---|
+| 1 | Off-policy evaluation by importance sampling | done (`ope.py`) |
+| 2 | Behavioral cloning | done (`methods.py`) |
+| 3 | Batch Q-learning with experience replay | done (`methods.py`) |
+| 4 | Maximum-likelihood model, then plan | done (`methods.py`, `model_based.py`) |
+| 5 | Bayesian model estimation | done (`methods.py`, `model_based.py`) |
 
 ## The decision being learned
 
 At every step: **continue** (run the experiment GP-EI picks) or **stop** (commit
-to the best candidate, or abandon). This is the same framing as Adarsh's
-stopping gate (`results/gate/`), so results compare directly.
+to the best candidate, or abandon). This is the same framing as the stopping gate (`results/gate/`), so results compare directly.
 
 ## Phase 1: the dataset (done)
 
-`logger.py` runs 3,600 campaigns on **made-up pools** (Adarsh's generator, half
+`logger.py` runs 3,600 campaigns on **made-up pools** (the synthetic-pool generator, half
 "easy", half "hard"), so the three real datasets stay a held-out test. Each
 campaign is driven by a randomized version of one existing agent:
 
@@ -32,8 +27,8 @@ campaign is driven by a randomized version of one existing agent:
 |---|---|---|---|
 | `ei` | never stops | ε = 0.1 | 400 |
 | `voi_rule` | one-step rule | ε = 0.1 | 800 |
-| `gate` | Adarsh's `hard_voi` gate | ε = 0.1 | 800 |
-| `mcts` | Keira's MCTS stop decision (100 simulations) | ε = 0.1 | 400 |
+| `gate` | The `hard_voi` gate | ε = 0.1 | 800 |
+| `mcts` | MCTS's stop decision (100 simulations) | ε = 0.1 | 400 |
 | `hazard_q` | stop with probability q each step, q ∈ {0.02, 0.05, 0.1, 0.2} | none | 4 × 300 |
 
 With ε = 0.1, each step continues with probability (1 − ε)·p_base + ε/2. Both
@@ -58,7 +53,7 @@ command above). The tables are documented at the top of `logger.py`:
 - per-step rewards add up to the simulator's net utility exactly;
 - logged probabilities are consistent;
 - with randomization off, the logger reproduces GP-EI and the one-step rule
-  exactly, as run by Keira's `run_episode`.
+  exactly, as run by `run_episode`.
 
 ### What the log covers
 
@@ -79,7 +74,7 @@ command above). The tables are documented at the top of `logger.py`:
 - **Readings, estimated from the log** (synthetic pools, so not directly comparable
   to any one real dataset): 10% failures; P(high reading | meets spec) = 0.76;
   P(high | near miss) = 0.18. Also, **61% of measured candidates are neither**: they
-  score below the near-miss band. The ch. 21 abstraction ([offline_solvers.md](offline_solvers.md)) assumes every
+  score below the near-miss band. The offline solvers' abstraction ([offline_solvers.md](offline_solvers.md)) assumes every
   shortlisted candidate either meets spec or is a near miss, and this is the kind
   of miscalibration method 4 will estimate and correct.
 
@@ -99,14 +94,14 @@ campaign within each behavior; the other 30% are held out for offline evaluation
   stop decision (95.8%).
 - **Batch Q-learning:** Q(features, continue/stop) is linear in the same quadratic basis,
   learned only from the fixed buffer, two ways:
-  - `batch_q`: gradient Q-learning (eq. 17.21) on minibatches replayed from the buffer
+  - `batch_q`: gradient Q-learning on minibatches replayed from the buffer
   - `fitted_q`: the same Bellman backup, solved by least squares each sweep
   The two agree.
 - **Model estimation:** counts of reading outcomes, split by pool noise level:
-  - `mle`: maximum-likelihood counts (16.1)
-  - `bayes_mean`: a Beta(1, 1) posterior mean (16.4)
-  - `bayes_pess`: the same posterior read pessimistically (16.4)
-  Each model is solved with PBVI on the ch. 21 abstraction and used either to
+  - `mle`: maximum-likelihood counts
+  - `bayes_mean`: a Beta(1, 1) posterior mean
+  - `bayes_pess`: the same posterior read pessimistically
+  Each model is solved with PBVI on the offline solvers' abstraction and used either to
   decide stopping only (`stop_only`) or also to pick the experiment (`full`).
 
 **Tests** (`tests/test_methods.py`, on toy problems with known answers):
@@ -114,16 +109,16 @@ campaign within each behavior; the other 30% are held out for offline evaluation
 - behavioral cloning recovers a known expert;
 - both Q-learners find the optimal stopping rule;
 - the counts and the posterior's pessimism are right;
-- the model-based policy runs in Keira's simulator.
+- the model-based policy runs in the simulator.
 
 ### Results on made-up pools (`results/offline_rl/train_summary.txt`)
 
-True net utility comes from 1,000 fresh campaigns per policy in Keira's simulator. The
+True net utility comes from 1,000 fresh campaigns per policy in the simulator. The
 offline estimate is weighted importance sampling on the held-out log.
 
 | Policy | True net utility | Offline estimate (WIS) | Experiments |
 |---|---|---|---|
-| Adarsh's gate (trained online, ~22k campaigns) | 0.383 ± 0.016 | 0.483 | 24 |
+| Learned gate (trained online, ~22k campaigns) | 0.383 ± 0.016 | 0.483 | 24 |
 | **fitted Q** (offline, 2,520 logged campaigns) | **0.378 ± 0.016** | 0.511 | 24 |
 | **batch Q-learning** (offline) | **0.370 ± 0.016** | 0.475 | 25 |
 | behavioral cloning of MCTS | 0.339 ± 0.015 | 0.288 | 22 |
@@ -136,7 +131,7 @@ offline estimate is weighted importance sampling on the held-out log.
 
 - **Batch Q-learning works as offline RL should: it beats the policies that generated
   its data.** Both Q-learners beat the one-step rule by ~0.08–0.09 (z ≈ 4, unpaired) and
-  tie Adarsh's gate. The gate learned online from ~22k fresh campaigns; the Q-learners
+  tie the learned gate. The gate learned online from ~22k fresh campaigns; the Q-learners
   had 2,520 logged ones and ran no new experiments.
 - **Behavioral cloning matches its expert, as expected.** The MCTS clone scores 0.34,
   above the randomized MCTS that generated its data (0.25 in the log). It is
@@ -174,7 +169,7 @@ Figures: `results/offline_rl/figures/benchmark.png`, `results/offline_rl/figures
 | GP-EI | −0.05 | −0.44 | 0.20 |
 | MCTS | 0.28 | −0.08 | 0.29 |
 | One-step rule | **0.39** | **−0.06** | 0.30 |
-| Adarsh's gate (online RL) | 0.31 | −0.30 | 0.38 |
+| Learned gate (online RL) | 0.31 | −0.30 | 0.38 |
 | Behavioral cloning: one-step rule | **0.38** | **−0.06** | 0.32 |
 | Behavioral cloning: MCTS | 0.35 | −0.08 | **0.39** |
 | Batch Q-learning (replay) | 0.28 | −0.28 | 0.36 |
@@ -190,16 +185,16 @@ Figures: `results/offline_rl/figures/benchmark.png`, `results/offline_rl/figures
   better pick than MCTS's own.
 - **Behavioral cloning of the one-step rule ties the rule on every dataset**
   (|z| < 1.5). It is a faithful, learned stand-in for it.
-- **Batch Q-learning inherits the gate's Perovskite failure.** It tracks Adarsh's gate
+- **Batch Q-learning inherits the gate's Perovskite failure.** It tracks the learned gate
   on every dataset (|z| < 1.7), including Perovskite, where both keep experimenting
   (~41 experiments) and score −0.28 to −0.30, against −0.06 for the one-step rule
   (z = −8.6). Both learned from made-up pools that rarely contain hopeless campaigns
-  like Perovskite (Adarsh's diagnosis, `experiments/gate_diagnose.py`), so learning offline instead of
+  like Perovskite (the gate diagnosis, `experiments/gate_diagnose.py`), so learning offline instead of
   online does not fix that. Imitation of MCTS or of the one-step rule transfers fine,
   because those experts reason about the actual belief instead of learning when to give up.
 - **The learned models still fail on P3HT** (0.02–0.08 vs 0.39, z ≈ −7 to −10). They run
-  35–38 experiments, as the ch. 21 solvers did. This settles the open question
-  from the ch. 21 study: **re-estimating the reading model from data does not fix
+  35–38 experiments, as the offline solvers did. This settles the open question
+  from the offline-solvers study: **re-estimating the reading model from data does not fix
   P3HT**, so a miscalibrated reading model was not the cause. What remains is the
   abstraction itself: independent slots and a shortlist refilled after every reading.
   On Crossed barrel the models tie the one-step rule. On Perovskite they are slightly

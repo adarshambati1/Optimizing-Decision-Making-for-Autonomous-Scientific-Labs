@@ -1,4 +1,4 @@
-"""Tune MCTS with the cross-entropy method (ADM section 10.4, algorithm 10.4).
+"""Tune MCTS with the cross-entropy method.
 
     python experiments/tune_mcts.py --pools real        # tune on the real pools, training seeds
     python experiments/tune_mcts.py --pools synthetic   # tune on made-up pools only
@@ -7,7 +7,7 @@
 The cross-entropy method keeps a Gaussian search distribution over policy
 parameters. Each iteration draws m parameter vectors, scores each by
 simulation, and refits the Gaussian (mean and full covariance, by maximum
-likelihood) to the m_elite best. Here the policy is Keira's MCTS with its
+likelihood) to the m_elite best. Here the policy is MCTS with its
 compute budget fixed at 200 simulations per decision, so tuning cannot win by
 searching more, and six settings are searched (in log space; integers rounded):
 
@@ -24,7 +24,7 @@ and campaigns are redrawn every iteration so the search cannot overfit a fixed s
 
     --pools real        campaigns on the real datasets (P3HT, Perovskite, Crossed barrel,
                         AgNP) with seeds 10,000 and up: never the benchmark seeds 0-249
-    --pools synthetic   campaigns on Adarsh's made-up pools (half easy, half hard)
+    --pools synthetic   campaigns on made-up pools (half easy, half hard)
 
 --test runs MCTS with the default and the two tuned settings on every real
 dataset, seeds 0-249, paired with every other benchmark in the repo.

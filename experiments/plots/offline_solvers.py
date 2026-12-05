@@ -2,7 +2,7 @@
 
     python experiments/plots/offline_solvers.py
 
-  results/figures/benchmark.png  every agent in Keira's simulator (from benchmark.csv)
+  results/figures/benchmark.png  every agent in the simulator (from benchmark.csv)
   results/figures/solvers.png    bounds and policy values on the abstraction (from solver_benchmark.csv)
 
 Same style as the other figures; GP-EI, MCTS and the one-step rule keep their colors.
@@ -67,7 +67,7 @@ def benchmark_figure():
             ax.set_xticks([])
     fig.legend([Patch(color=COLOR[p]) for p in POLICIES], [LABEL[p] for p in POLICIES],
                loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.06))
-    fig.suptitle(f"Offline POMDP solvers in Keira's simulator ({n} seeds; bars on net utility are ±1 standard error)\n"
+    fig.suptitle(f"Offline POMDP solvers in the simulator ({n} seeds; bars on net utility are ±1 standard error)\n"
                  "blues: upper-bound methods · oranges: lower-bound methods", fontsize=10)
     fig.savefig(os.path.join(FIG, "benchmark.png"))
     plt.close(fig)

@@ -1,4 +1,4 @@
-# Tuning MCTS with the cross-entropy method (ADM 10.4)
+# Tuning MCTS with the cross-entropy method
 
 This answers the obvious objection to the project's results, "MCTS just wasn't tuned",
 and the future-work item "play with the parameters of MCTS".
@@ -11,11 +11,11 @@ python experiments/tune_mcts.py --test                # held-out test, about 10 
 python experiments/plots/tuning.py
 ```
 
-**The method (algorithm 10.4):** keep a Gaussian over policy parameters. Each iteration
+**The method:** keep a Gaussian over policy parameters. Each iteration
 draws 16 parameter vectors, scores each by simulation, and refits the Gaussian (mean and
 full covariance) to the 4 best. Six iterations.
 
-**What is tuned:** Keira's MCTS with its compute **fixed at 200 simulations per decision**,
+**What is tuned:** MCTS with its compute **fixed at 200 simulations per decision**,
 so tuning cannot win just by searching more. Six settings are searched in log space:
 
 | Setting | Default | Range | Tuned on real pools | Tuned on made-up pools |
@@ -30,7 +30,7 @@ so tuning cannot win just by searching more. Six settings are searched in log sp
 **Two tunings:**
 - **Real pools:** P3HT, Perovskite and Crossed barrel, with **training seeds 10,000+**
   only, never the benchmark's 0–249.
-- **Made-up pools:** Adarsh's generator only.
+- **Made-up pools:** the synthetic-pool generator only.
 
 Every sample in an iteration plays the same 60 campaigns (common random numbers), and the
 campaigns are redrawn each iteration so the search cannot overfit a fixed set.
@@ -41,7 +41,7 @@ campaigns are redrawn each iteration so the search cannot overfit a fixed set.
 **Tests (`tests/test_cem.py`):**
 - the cross-entropy loop finds the optimum of a toy objective;
 - the parameter mapping round-trips and clips correctly;
-- the default settings reproduce Keira's MCTS exactly;
+- the default settings reproduce MCTS exactly;
 - the training campaigns never touch benchmark seeds.
 
 ## Results

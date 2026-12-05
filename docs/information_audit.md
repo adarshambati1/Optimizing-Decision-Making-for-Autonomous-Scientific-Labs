@@ -77,7 +77,7 @@ No agent lacks a piece of information that the others get.
 
 | Agents | Fixed at fitting | Evidence |
 |---|---|---|
-| 9 offline solvers (ch. 21) | cost, commit cost, payoff, noise, outlier and failure rates. Solved once per dataset at the default settings (`experiments/offline_solvers_solve.py:44`) | they read `cost` and `commit_cost` but neither changes a single decision (0–5% of campaigns, no change in experiments); they never read the noise |
+| 9 offline solvers | cost, commit cost, payoff, noise, outlier and failure rates. Solved once per dataset at the default settings (`experiments/offline_solvers_solve.py:44`) | they read `cost` and `commit_cost` but neither changes a single decision (0–5% of campaigns, no change in experiments); they never read the noise |
 | 6 model-based offline-RL agents | cost, commit cost, payoff: from the default settings (`model_based.py:53`) | cost and commit cost change 0–3% of campaigns. They do pick a model by the told noise level |
 | 4 gates, 4 learned stoppers | trained at the default settings, so their response to any other setting is extrapolation | they respond to costs, but with a fitted rule; told a higher commit cost, every gate and two of the learned stoppers (batch Q-learning, cloning MCTS) run **more** experiments (+0.3 to +6.7), the opposite direction from the planners (−0.3 to −4.6; MCTS tuned on real pools is unchanged, +0.03) |
 | MCTS tuned by CEM (real and made-up pools) | its search settings, tuned at the default costs | responds like MCTS |
@@ -157,7 +157,7 @@ The sensitivity test changes only what an agent is *told*. A sweep changes the w
 Sorting agents by who can follow a sweep over each setting:
 
 - **Follow every setting** (they read it during the campaign and are not fitted): MCTS and
-  its pickers, the one-step rule and its pickers, and the ch. 22 planners (forward search,
+  its pickers, the one-step rule and its pickers, and the online planners (forward search,
   sparse sampling, DESPOT, gap search). Fair at every sweep point.
 - **Respond, but with a rule fitted at the default:** the 4 gates and 4 learned stoppers.
   `gate_easy` and `gate_hard` ignore the experiment cost entirely. Off the default, either

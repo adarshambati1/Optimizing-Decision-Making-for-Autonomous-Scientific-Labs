@@ -14,7 +14,7 @@ from autolab.agents.voi import VOIRulePolicy
 
 
 def test_depth_one_with_ei_picker_is_the_one_step_rule():
-    """Same decisions, so the same campaigns, as Adarsh's VOIRulePolicy (n_top = 8)."""
+    """Same decisions, so the same campaigns, as VOIRulePolicy (n_top = 8)."""
     for ds in ("p3ht", "perovskite"):
         pool = load_pool(ds)
         for seed in range(4):

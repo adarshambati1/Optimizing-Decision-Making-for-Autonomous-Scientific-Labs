@@ -3,7 +3,7 @@
 Every agent here makes the same single decision at each step: continue (run
 the experiment GP-EI picks) or stop (take the shared terminal action: commit
 to the best candidate, or abandon). That is the decision the offline methods
-learn, framed as in Adarsh's stopping gate (autolab/agents/gate.py), so the
+learn, framed as in the stopping gate (autolab/agents/gate.py), so the
 results compare directly.
 
 Each behavior policy gives a base probability of continuing, then mixes in
@@ -17,10 +17,10 @@ take has a nonzero logged probability), and it spreads the stopping times so
 the log covers stopping early, late and in between.
 
     name        p_base(s)                                         source
-    ei          1 (never stops; GP-EI runs the full budget)       Keira's baseline
-    voi_rule    1 if one-step value of information > cost, else 0 Adarsh's one-step rule
-    gate        sigmoid(theta . features), his hard_voi weights   Adarsh's learned gate
-    mcts        1 if MCTS would measure, 0 if it would stop       Keira's MCTS (stop decision only)
+    ei          1 (never stops; GP-EI runs the full budget)       the baseline
+    voi_rule    1 if one-step value of information > cost, else 0 the one-step rule
+    gate        sigmoid(theta . features), the hard_voi weights   the learned gate
+    mcts        1 if MCTS would measure, 0 if it would stop       MCTS (stop decision only)
     hazard_q    1 - q: stop with fixed probability q each step    pure coverage, no belief used
 
 For `mcts`, only its stop-or-continue decision is used; when it continues, the
@@ -102,7 +102,7 @@ class HazardBehavior(Behavior):
 
 
 class GreedyGateBehavior(GateBehavior):
-    """Adarsh's gate exactly as deployed (continue iff P(continue) > 0.5)."""
+    """The learned gate exactly as deployed (continue iff P(continue) > 0.5)."""
     name = "gate_greedy"
 
     def p_base(self, state, phi):

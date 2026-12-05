@@ -8,7 +8,7 @@ runs on it, so a change here can shift everyone's results. Newest first.
 ## 2026-11-24: outlier check now runs before the GP hyperparameter refit
 
 **Commit:** `9517532` · **File:** `src/autolab/sim/pomdp.py` (then `keira tests/autolab/pomdp.py`), `AgentState.observe()` ·
-**Author:** Antonio · **Found by:** an external code review
+**Found by:** an external code review
 
 ### What was wrong
 
@@ -94,4 +94,4 @@ datasets, and compared seed by seed with the old code:
 `test_rejected_reading_never_enters_the_hyperparameter_fit`. It feeds four ordinary
 readings and then an absurd fifth one, which triggers the first refit, and checks that the
 fifth is rejected and the hyperparameters were not fitted on it. The test fails on the old
-code and passes on the new. All of Keira's other tests still pass.
+code and passes on the new. All the other tests still pass.

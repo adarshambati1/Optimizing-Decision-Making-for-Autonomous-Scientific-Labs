@@ -5,6 +5,8 @@ Run:  python tests/test_information_audit.py
 import importlib.util
 from pathlib import Path
 
+import numpy as np
+
 from autolab.sim.datasets import load_pool
 from autolab.sim.pomdp import TaskConfig
 from autolab.sim.runner import run_episode
@@ -17,11 +19,28 @@ CAT = audit.catalogue()  # autolab.agents.catalogue
 KEEP = ("dataset", "seed", "net_utility", "n_measure", "committed", "hit_target")
 
 
+class _Recorder(audit.Policy):
+    """Keeps an agent's decisions without wrapping its state (the plain run to compare against)."""
+
+    def __init__(self, inner):
+        self.inner, self.name, self.trace = inner, getattr(inner, "name", "policy"), []
+
+    def reset(self, rng):
+        self.inner.reset(rng)
+
+    def act(self, state):
+        a = self.inner.act(state)
+        self.trace.append(tuple(int(x) if isinstance(x, (np.integer, int)) else x for x in a))
+        return a
+
+
 def _same_with_and_without_proxy(name, ds="p3ht", seed=0):
     pool, cfg = load_pool(ds), TaskConfig()
-    plain = run_episode(pool, cfg, CAT[name].build(ds), seed)
+    recorder = _Recorder(CAT[name].build(ds))
+    plain = run_episode(pool, cfg, recorder, seed)
     wrapped = audit.Audited(CAT[name].build(ds))
     logged = run_episode(pool, cfg, wrapped, seed)
+    assert recorder.trace == wrapped.trace, name                      # the same decision at every step
     assert {k: plain[k] for k in KEEP} == {k: logged[k] for k in KEEP}, name
     return wrapped
 

@@ -34,7 +34,6 @@ import json
 import multiprocessing as mp
 import os
 import sys
-from dataclasses import asdict
 
 import numpy as np
 import pandas as pd
@@ -143,9 +142,6 @@ def job(args):
 
 
 # ------------------------------------------------------------------ summaries --
-MODEL_FIELDS = list(asdict(DEFAULT.__class__()).keys())
-
-
 def summarize(df: pd.DataFrame, cat: dict) -> tuple[pd.DataFrame, pd.DataFrame, str]:
     base = df[df.setting == "default"].set_index(["agent", "dataset", "seed"])
     sens = []

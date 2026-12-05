@@ -1,4 +1,4 @@
-"""Gap heuristic search (ADM section 22.7, algorithm 22.4) on Keira's GP belief.
+"""Gap heuristic search on the GP belief.
 
 Repeated searches from the current belief (up to k_max of them). Each one:
   * expands the node: every action's successor beliefs get initial bounds;
@@ -6,7 +6,7 @@ Repeated searches from the current belief (up to k_max of them). Each one:
   * otherwise follows the action with the best upper-bound lookahead and, under it,
     the observation whose successor has the largest gap, and recurses;
   * on the way back, sets U_lo(b) and U_hi(b) to the best lower / upper lookahead.
-The real action is the best under the LOWER-bound lookahead (algorithm 22.4),
+The real action is the best under the LOWER-bound lookahead,
 so the planner only experiments when it can show experimenting beats stopping.
 
 Bounds on the value of a GP belief b (net utility from here on, gamma = 1):
@@ -132,7 +132,7 @@ class GapSearch(ForwardSearch):
         k = max(qs, key=qs.get)
         if qs[k] > v_stop:                                      # stop has no successor to explore
             probs, kids = nd.kids[k]
-            child = max(kids, key=lambda c: c.hi - c.lo)        # largest gap (algorithm 22.4)
+            child = max(kids, key=lambda c: c.hi - c.lo)        # largest gap
             self.search(child, d - 1)
         nd.lo = max(v_stop, max(self.q(nd, j, "lo") for j in nd.kids))
         nd.hi = max(v_stop, max(self.q(nd, j, "hi") for j in nd.kids))

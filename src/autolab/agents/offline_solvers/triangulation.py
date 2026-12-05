@@ -1,4 +1,4 @@
-"""Freudenthal triangulation of the belief simplex (Lovejoy 1991; ADM section 21.8).
+"""Freudenthal triangulation of the belief simplex (Lovejoy 1991).
 
 A belief b over d states maps to x in R^d with x_i = m * sum_{j >= i} b_j, so
 m = x_1 >= x_2 >= ... >= x_d >= 0. The lattice points of this region (integer

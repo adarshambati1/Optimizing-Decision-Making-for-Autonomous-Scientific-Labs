@@ -1,8 +1,8 @@
-"""A small discrete POMDP that abstracts Keira's lab problem.
+"""A small discrete POMDP that abstracts the lab problem.
 
-Keira's POMDP (src/autolab/sim/pomdp.py) has a continuous hidden state, the
-true score of every one of up to 600 candidates. The offline solvers in
-Algorithms for Decision Making ch. 21 need a discrete state space they can
+The POMDP (src/autolab/sim/pomdp.py) has a continuous hidden state, the
+true score of every one of up to 600 candidates. The offline POMDP
+solvers need a discrete state space they can
 write down as matrices, so they cannot solve it directly. This module builds a
 discrete version that keeps the decision that matters (keep measuring, commit,
 or give up) and that every solver can handle:
@@ -17,7 +17,7 @@ or give up) and that every solver can handle:
   observations none/fail | low reading | high reading      (y below / above the spec)
   rewards      measure: -cost ; commit(i): V * g_i - C_commit ; abandon: 0
 
-The observation model uses only what Keira's agent knows (AgentModel): the
+The observation model uses only what the agent knows (AgentModel): the
 failure rate, the noise and outlier levels, and the spec threshold tau. A
 candidate that meets spec has a score drawn from N(0, 1) above tau; a "near
 miss" has a score drawn from N(0, 1) between the `contender_q` quantile and
@@ -80,7 +80,7 @@ def reading_probs(tau: float, noise_sd: float, outlier_prob: float, outlier_sd: 
 
 
 def params_from_model(m, n_slots: int = 4, horizon: int = 10, contender_q: float = 0.75) -> AbstractParams:
-    """Build the abstraction from Keira's AgentModel (only agent-known quantities)."""
+    """Build the abstraction from the AgentModel (only agent-known quantities)."""
     hg, hb = reading_probs(m.tau, np.sqrt(m.noise_var), m.outlier_prob, np.sqrt(m.outlier_var), contender_q)
     return AbstractParams(n_slots=n_slots, horizon=horizon, cost=m.cost, payoff=m.payoff,
                           commit_cost=m.commit_cost, fail_prob=m.fail_prob, p_high_good=hg, p_high_bad=hb)

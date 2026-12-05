@@ -1,4 +1,4 @@
-"""Off-policy evaluation by importance sampling (ADM appendix A.14, used in section 14.2).
+"""Off-policy evaluation by importance sampling.
 
 Estimate how a NEW stopping policy pi would score, using only campaigns logged
 under OTHER (behavior) policies mu. Importance sampling reweights each logged
@@ -10,7 +10,7 @@ campaign by how much more (or less) likely pi was to make the same decisions:
 action probabilities are needed, and the log stores mu(a_t | s_t) as p_action).
 
 Three estimators:
-  * ordinary IS          mean_i  w_i G_i                         (unbiased, high variance; A.14)
+  * ordinary IS          mean_i  w_i G_i                         (unbiased, high variance)
   * weighted IS          sum_i w_i G_i / sum_i w_i               (self-normalized: small bias, much lower variance)
   * per-decision IS      mean_i sum_t (prod_{t' <= t} rho_t') r_t
                          (a reward only depends on the decisions before it, so it is weighted by those alone)
@@ -83,7 +83,7 @@ def always_continue(Phi):
 
 
 def voi_rule(Phi):
-    """Adarsh's one-step rule, unrandomized: continue while VOI / cost > 1."""
+    """The one-step rule, unrandomized: continue while VOI / cost > 1."""
     return (Phi[:, 7] > 1.0).astype(float)
 
 

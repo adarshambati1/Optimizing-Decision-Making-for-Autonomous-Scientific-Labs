@@ -64,7 +64,7 @@ def benchmark_figure():
                 ax.set_ylabel(ylab)
     fig.legend([Patch(color=COLOR[p]) for p in PICKERS], [LABEL[p] for p in PICKERS],
                loc="lower center", ncol=6, frameon=False, bbox_to_anchor=(0.5, -0.03))
-    fig.suptitle(f"Which experiment to run: exploration strategies (ADM 15.4) under three stopping rules "
+    fig.suptitle(f"Which experiment to run: exploration strategies under three stopping rules "
                  f"({n} paired seeds; ±1 SE)", fontsize=10)
     fig.savefig(os.path.join(FIG, "benchmark.png"))
     plt.close(fig)

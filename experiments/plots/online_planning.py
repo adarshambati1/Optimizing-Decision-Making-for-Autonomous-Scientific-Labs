@@ -77,7 +77,7 @@ def benchmark_figure():
             ax.set_xticks([])
     fig.legend([Patch(color=COLOR.get(p, "#999999")) for p in pols], [LABEL.get(p, p) for p in pols],
                loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.05))
-    fig.suptitle(f"Online belief-state planning (ADM ch. 22) on the real datasets "
+    fig.suptitle(f"Online belief-state planning on the real datasets "
                  f"({n} paired seeds; bars on net utility are ±1 standard error)", fontsize=10)
     fig.savefig(os.path.join(FIG, "benchmark.png"))
     plt.close(fig)

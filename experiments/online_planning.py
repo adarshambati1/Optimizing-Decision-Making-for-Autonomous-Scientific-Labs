@@ -1,4 +1,4 @@
-"""Online belief-state planners (ADM ch. 22) vs. GP-EI, MCTS and the one-step rule.
+"""Online belief-state planners vs. GP-EI, MCTS and the one-step rule.
 
     python experiments/online_planning.py --seeds 250
     python experiments/online_planning.py --seeds 250 --policies fs2 fs3   # a subset

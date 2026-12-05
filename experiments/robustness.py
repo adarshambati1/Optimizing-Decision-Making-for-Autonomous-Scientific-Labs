@@ -1,11 +1,11 @@
-"""Robustness analysis (ADM section 14.3): agents in worlds that differ from the model they assume.
+"""Robustness analysis: agents in worlds that differ from the model they assume.
 
     python experiments/robustness.py --seeds 100
 
-Section 14.3: keep the policy's planning model fixed, and evaluate it in
-environments that deviate from that model (its Figure 14.4 plots performance
-as one true parameter moves away from the assumed value). Here the agent's
-model (AgentModel) is always built from Keira's default TaskConfig:
+Keep the policy's planning model fixed, and evaluate it in environments that
+deviate from that model, moving one true parameter away from the assumed value.
+Here the agent's
+model (AgentModel) is always built from the default TaskConfig:
 noise = 1 x replicate noise, 5% outliers, 10% failed experiments. The
 simulated world (LabTask) varies one thing at a time:
 
@@ -18,7 +18,7 @@ simulated world (LabTask) varies one thing at a time:
                                      separates "the world got harder" from "the model is wrong"
     default                          no change (the benchmark every other folder runs)
 
-Everything else follows Keira's run_episode exactly (same seeds, same initial
+Everything else follows run_episode exactly (same seeds, same initial
 design, same scoring); with no mismatch it reproduces run_episode, which the
 tests check.
 
@@ -81,7 +81,7 @@ if __name__ == "__main__":
     fmt = lambda v: f"{v:.3f}"
     tab = df.groupby(["dataset", "condition", "agent"]).net_utility.mean().unstack("agent")[a.agents]
     exp = df.groupby(["dataset", "condition", "agent"]).n_measure.mean().unstack("agent")[a.agents]
-    text = (f"{a.seeds} paired seeds per (dataset, condition, agent). Agent's model: Keira's defaults unless the\n"
+    text = (f"{a.seeds} paired seeds per (dataset, condition, agent). Agent's model: the defaults unless the\n"
             "condition says otherwise (see robustness.py). Mean net utility:\n\n"
             + tab.to_string(float_format=fmt) + "\n\nMean experiments run:\n\n" + exp.to_string(float_format=fmt) + "\n")
     rows = []

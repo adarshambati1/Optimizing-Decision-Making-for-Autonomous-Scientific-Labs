@@ -3,10 +3,9 @@
     python experiments/offline_rl_log.py                  # full dataset (about 30 s)
     python experiments/offline_rl_log.py --scale 0.05     # quick smoke run
 
-Campaigns run on made-up pools from Adarsh's generator (autolab/agents/gate.py,
+Campaigns run on made-up pools from the synthetic-pool generator (autolab/agents/gate.py,
 half "easy", half "hard"), never on the three real datasets, so the real pools
-stay a held-out test, as in his gate experiments. Task settings are Keira's
-defaults (TaskConfig()).
+stay a held-out test, as in the gate experiments. Task settings are the defaults (TaskConfig()).
 
 Three tables are written to results/offline_rl/data/ (git-ignored;
 regenerate with this script):
@@ -73,7 +72,7 @@ PLAN = {
     "hazard_0.1": (300, 0.0),
     "hazard_0.2": (300, 0.0),
 }
-SEED0 = 70_000_000          # far from Adarsh's training (1e6+) and diagnostic (5e7+) seeds
+SEED0 = 70_000_000          # far from the gate's training (1e6+) and diagnostic (5e7+) seeds
 CONTENDER_Q = 0.75          # "near miss": score between this pool quantile and the spec
 
 

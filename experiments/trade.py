@@ -1,8 +1,8 @@
-"""Trade analysis (ADM section 14.4): experiment spend vs. success, and the Pareto frontier.
+"""Trade analysis: experiment spend vs. success, and the Pareto frontier.
 
     python experiments/trade.py --seeds 100
 
-Section 14.4: vary one parameter of a policy at a time to trace a trade-off curve
+Vary one parameter of a policy at a time to trace a trade-off curve
 between two competing metrics, then keep the policies no other policy beats on
 both (Pareto optimal). The two metrics here:
 
@@ -16,7 +16,7 @@ One knob per agent family:
     voi_L{x}      the one-step rule, planning as if each experiment cost x times its real cost
     fs2_L{x}      depth-2 forward search (GP-EI picks), same planning-cost multiplier
     mcts_L{x}     MCTS, same planning-cost multiplier
-    gate_T{t}     Adarsh's gate (hard_voi), continue iff P(continue) > t (t = 0.5 as deployed)
+    gate_T{t}     the learned gate (hard_voi), continue iff P(continue) > t (t = 0.5 as deployed)
 
 The planning-cost multiplier changes only what the planner believes: it sees cost
 x c and a budget rescaled so it can still afford exactly the experiments the real

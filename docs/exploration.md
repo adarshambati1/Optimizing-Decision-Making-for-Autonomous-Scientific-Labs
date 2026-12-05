@@ -1,18 +1,18 @@
-# Which experiment to run: exploration strategies (ADM 15.4)
+# Which experiment to run: exploration strategies
 
 Every agent in the project makes two decisions each step: **whether** to keep
 experimenting, and **which** candidate to measure. Everything so far has tested the
 first. Most agents just use GP-EI for the second. This folder tests the second: it swaps
-GP-EI for the book's directed-exploration strategies, adapted from bandits (pull arms
+GP-EI for directed-exploration strategies, adapted from bandits (pull arms
 repeatedly) to this problem (measure each candidate at most once, under a GP belief):
 
-| Picker | Rule | Book |
-|---|---|---|
-| GP-EI | expected improvement over the best tested mean | Keira's baseline |
-| Greedy | highest posterior mean (no exploration) | 15.3 |
-| Quantile | highest 95th percentile, μ + 1.645σ | 15.4, alg. 15.6 |
-| UCB1 | μ + c·√(log N / N(k)), with the book's Bayesian count adaptation N(k) = σ²_noise / σ_k², so the bonus is c·(σ_k/σ_noise)·√(log N); c = 1, not tuned | 15.4, eq. 15.3, alg. 15.7 |
-| Thompson sampling | one joint draw of all scores from the GP posterior; measure the highest | 15.4, alg. 15.8 |
+| Picker | Rule |
+|---|---|
+| GP-EI | expected improvement over the best tested mean (the baseline) |
+| Greedy | highest posterior mean (no exploration) |
+| Quantile | highest 95th percentile, μ + 1.645σ |
+| UCB1 | μ + c·√(log N / N(k)), with a Bayesian count adaptation N(k) = σ²_noise / σ_k², so the bonus is c·(σ_k/σ_noise)·√(log N); c = 1, not tuned |
+| Thompson sampling | one joint draw of all scores from the GP posterior; measure the highest |
 
 Each picker runs under three stopping rules:
 - **never stop** (the full budget, like GP-EI)
@@ -64,7 +64,7 @@ Net utility (± ≈ 0.03):
   significantly (P3HT +0.07, z = 1.8; Crossed barrel +0.05, z = 1.1). It points the same
   way as two related results: the behavioral clone of MCTS's stop decision
   (`offline_rl/`; significant on Crossed barrel only), which imitates this same policy
-  and scores the same on P3HT (0.350 and 0.350), and the chapter 22 planners, which are
+  and scores the same on P3HT (0.350 and 0.350), and the online planners, which are
   never significantly worse with GP-EI picking (`online_planning/`).
 
 **Bottom line:** for this problem, which experiment to run is a solved part. GP-EI is

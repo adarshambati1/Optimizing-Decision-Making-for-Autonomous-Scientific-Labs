@@ -7,13 +7,13 @@
 Each iteration:
   1. play `batch` campaigns on fresh synthetic pools with the current stochastic gate;
   2. estimate the policy gradient with the likelihood-ratio trick, reward-to-go
-     and baseline subtraction (book sections 11.3-11.5):
+     and baseline subtraction:
 
          g = mean over campaigns of  sum_t  grad log pi(a_t | s_t) * (R_t - b(s_t))
 
      where R_t is the reward-to-go and b(s) is the value of stopping now;
   3. take a fixed-length step in the gradient direction (restricted gradient
-     update, section 12.2), with the step length decaying over training.
+     update), with the step length decaying over training.
 
 Add --voi to give the gate the value-of-information input.
 Writes results/gate_weights_<tag>.json and results/training_curve_<tag>.csv.

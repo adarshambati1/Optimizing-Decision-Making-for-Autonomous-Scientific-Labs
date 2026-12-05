@@ -1,14 +1,14 @@
-# Online belief-state planning (ADM ch. 22)
+# Online belief-state planning
 
-Planners that search from the current GP belief at every decision, on Keira's
-simulator. All four of the chapter's search methods beyond MCTS are here:
+Planners that search from the current GP belief at every decision, on the
+simulator. Four search methods beyond MCTS are here:
 
-| Method | Book section | Status |
-|---|---|---|
-| Forward search, depth 1–3 | 22.2 | done (`forward_search.py`) |
-| Sparse sampling | 22.4 | done (`sparse_sampling.py`) |
-| Determinized sparse tree search | 22.6 | done (`despot.py`) |
-| Gap heuristic search | 22.7 | done (`gap_search.py`) |
+| Method | Status |
+|---|---|
+| Forward search, depth 1–3 | done (`forward_search.py`) |
+| Sparse sampling | done (`sparse_sampling.py`) |
+| Determinized sparse tree search | done (`despot.py`) |
+| Gap heuristic search | done (`gap_search.py`) |
 
 ```bash
 python tests/test_forward_search.py
@@ -19,9 +19,9 @@ python experiments/online_planning.py --seeds 250     # about 10 min on 10 cores
 python experiments/plots/online_planning.py
 ```
 
-## Forward search (22.2)
+## Forward search
 
-Equation 22.1, on the GP belief:
+Exhaustive lookahead on the GP belief:
 
 - **Leaf value:** the exact value of stopping now, U₀(b) = V_stop(b).
 - **Actions at each node:** stop, or measure one of the 5 untested candidates with the
@@ -33,9 +33,9 @@ Equation 22.1, on the GP belief:
 - **Working set:** search runs on an exact marginal of the GP over about 40–48
   candidates, as MCTS does.
 
-**Depth 1 is exactly Adarsh's one-step rule.** "Measure k if Q₁(b, k) > V_stop(b)" is
+**Depth 1 is exactly the one-step rule.** "Measure k if Q₁(b, k) > V_stop(b)" is
 the same as "VOI(k) > cost". The tests check that depth 1, with GP-EI picking the
-experiment, reproduces his `VOIRulePolicy` campaign for campaign. So depth 2 and 3
+experiment, reproduces `VOIRulePolicy` campaign for campaign. So depth 2 and 3
 answer the open question: **does looking further ahead than one step help?**
 
 Two ways to use the search:
@@ -70,9 +70,9 @@ Two ways to use the search:
   that a clone of MCTS's *stopping* decision, paired with GP-EI's pick, did better than
   MCTS on Crossed barrel.
 
-## Sparse sampling (22.4)
+## Sparse sampling
 
-Equation 22.2: forward search with the sum over observations replaced by an average
+Forward search with the sum over observations replaced by an average
 over m sampled ones. Sampling only needs to *simulate* an experiment, so each sample
 uses the agent's full model, the same one MCTS simulates: failures, outlier readings,
 and the agent's outlier filter. Everything else (actions, working set, leaf value,
@@ -105,7 +105,7 @@ Variants:
 - **That extra experimenting helps on Crossed barrel and hurts elsewhere.** Sparse depth
   3 with GP-EI picking scores **0.41 on Crossed barrel, the best of any planner here**
   (vs the one-step rule +0.11, z = 3.6; vs MCTS +0.12, z = 2.8). Only one agent in the
-  repo does better there: Adarsh's easy-pools gate with the value-of-information input
+  repo does better there: the easy-pools gate with the value-of-information input
   (0.43, `results/gate/`), which also runs many experiments on this dataset (28). The same planners
   lose 0.04–0.14 to the one-step rule on P3HT and Perovskite (z = −2 to −4).
 - **This doesn't make sparse sampling the better planner. Crossed barrel rewards more
@@ -117,9 +117,9 @@ Variants:
   sampling models outliers while forward search does not. A version that leaves outliers
   out of the samples would separate them; that is not run yet.
 
-## Determinized sparse tree search (22.6)
+## Determinized sparse tree search
 
-The book's method, from DESPOT (Ye et al., 2017):
+The method, from DESPOT (Ye et al., 2017):
 - **m scenarios, fixed up front.** Each has a sampled hidden state (here, an exact
   draw of the true scores from the GP posterior) and a row of random numbers that
   decides every outcome it will see: fail?, outlier?, noise.
@@ -133,7 +133,7 @@ Two adaptations, both documented in `despot.py`:
    hold one scenario with a fixed future, and the search would choose experiments
    already knowing their results.
 2. **Nodes with fewer than 4 scenarios are leaves.** This is a simple version of the
-   regularization the book notes DESPOT uses.
+   regularization DESPOT uses.
 
 On a fixed belief, the estimated gap between two actions' values is **4× less noisy**
 than sparse sampling's (s.d. 0.020 vs 0.086 over 60 re-plans, `tests/test_despot.py`
@@ -172,9 +172,9 @@ Variants:
 - **100 scenarios instead of 30** helps a little on P3HT (+0.06, z = 1.5), with no
   change elsewhere.
 
-## Gap heuristic search (22.7)
+## Gap heuristic search
 
-Algorithm 22.4 on the GP belief:
+On the GP belief:
 - **Repeated searches from the root** (30 per decision). Each follows the action with
   the best upper-bound lookahead, then the observation whose successor has the largest
   gap between the bounds. On the way back it replaces both bounds at every visited node
@@ -225,13 +225,13 @@ check. So everything beyond the one-step rule comes from searching.
   threshold never ends a search early and every decision uses all 30 searches. The upper bound
   assumes free, perfect information, which is far from what a few noisy experiments
   can deliver, so it stays loose and the searches mostly lift the lower bound along
-  the most optimistic path. The book notes that the bounds drive this method's
+  the most optimistic path. The bounds drive this method's
   performance, and a tighter upper bound (e.g. one that charges for the experiments
   needed to learn the scores) is the obvious improvement.
 - **Deeper is not better:** depth 6 with 60 searches is no better than depth 3
   (Crossed barrel −0.06, z = −1.5) and 4–5× slower.
 
-## What chapter 22 shows for this project
+## What online planning shows for this project
 
 1. **Looking further ahead than one step does not pay here.** Forward search, sparse
    sampling, determinized search and gap search all tie the one-step rule on P3HT and

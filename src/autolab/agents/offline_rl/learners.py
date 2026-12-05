@@ -3,15 +3,15 @@
 All of them learn from the fixed log written by logger.py and never run a new
 experiment while learning. The two model-free learners produce a stopping
 policy phi -> P(continue | phi) over the 8 belief features; the model
-estimators produce the parameters of the ch. 21 abstraction, which a
+estimators produce the parameters of the offline solvers' abstraction, which a
 planner then solves.
 
-    BehavioralCloning     ADM 18.1   maximize the likelihood of an expert's logged decisions
-    BatchQLearning        ADM 17.2 + 17.6 + 17.7: gradient Q-learning on a linear basis
-                          (8.6), replaying minibatches from the fixed buffer
+    BehavioralCloning     maximize the likelihood of an expert's logged decisions
+    BatchQLearning        gradient Q-learning on a linear basis, replaying minibatches
+                          from the fixed buffer (experience replay)
     FittedQ               the same Bellman backup, solved by least squares on the whole
-                          buffer each sweep (a stable batch variant of 17.2 with 8.6)
-    estimate_reading_model    ADM 16.1 maximum-likelihood counts, and 16.4 Beta posteriors
+                          buffer each sweep (a stable batch variant of Q-learning)
+    estimate_reading_model    maximum-likelihood counts, and Beta posteriors
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from autolab.agents.offline_rl.logger import FEAT_COLS, NEXT_COLS
 class QuadraticBasis:
     """beta(phi): standardized features, their squares and pairwise products, and a bias.
 
-    A linear model in beta is a quadratic in the features (ADM 8.6, polynomial basis).
+    A linear model in beta is a quadratic in the features (a polynomial basis).
     Standardization statistics are fitted once, on the training rows.
     """
 
@@ -58,7 +58,7 @@ class QuadraticBasis:
 
 # ------------------------------------------------------- behavioral cloning --
 class BehavioralCloning:
-    """pi_theta(continue | phi) = sigmoid(theta . beta(phi)), fit by maximum likelihood (18.1),
+    """pi_theta(continue | phi) = sigmoid(theta . beta(phi)), fit by maximum likelihood,
     with a small L2 penalty. Labels are the expert's own (unrandomized) decisions."""
 
     def __init__(self, l2: float = 1e-3, degree: int = 2):
@@ -123,11 +123,11 @@ class _LinearQ:
 
 
 class BatchQLearning(_LinearQ):
-    """Gradient Q-learning (ADM 17.6, eq. 17.21) with experience replay (17.7).
+    """Gradient Q-learning with experience replay.
 
     For each minibatch drawn uniformly from the FIXED buffer:
         theta_a += alpha * mean[(r + max_a' Q(s', a') - Q(s, a)) * beta(s)]  over rows with action a
-    The book's update scales the gradient to unit norm at most; the same is done here.
+    The gradient is scaled to unit norm at most.
     """
 
     def __init__(self, alpha: float = 0.05, batch: int = 256, n_updates: int = 40_000, degree: int = 2,
@@ -204,8 +204,8 @@ def reading_counts(me: pd.DataFrame, ca: pd.DataFrame, noise_lo: float, noise_hi
 def estimate_reading_model(me, ca, noise_sd: float, kind: str = "mle", q: float = 0.05) -> dict:
     """Parameters of the abstraction's observation model for a pool with this noise level.
 
-    mle          ADM 16.1: N(high | class) / N(class), N(fail) / N
-    bayes_mean   ADM 16.4: Beta(1, 1) prior, posterior mean (N_high + 1) / (N + 2)
+    mle          N(high | class) / N(class), N(fail) / N
+    bayes_mean   Beta(1, 1) prior, posterior mean (N_high + 1) / (N + 2)
     bayes_pess   the same posterior, read pessimistically about how informative a
                  reading is: P(high | good) at its q-quantile, P(high | not good) at
                  its (1 - q)-quantile, P(fail) at its (1 - q)-quantile

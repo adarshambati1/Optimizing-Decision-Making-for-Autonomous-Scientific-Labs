@@ -1,4 +1,4 @@
-"""Run a learned stopping policy (behavioral cloning or batch Q-learning) in Keira's simulator.
+"""Run a learned stopping policy (behavioral cloning or batch Q-learning) in the simulator.
 
 A learned model is saved as JSON: its basis (degree, standardization) and weights.
 At each decision the policy computes the same 8 belief features the log uses,
