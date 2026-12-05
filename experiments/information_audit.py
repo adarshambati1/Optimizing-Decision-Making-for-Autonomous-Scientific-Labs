@@ -30,7 +30,6 @@ Writes results/information_audit/{access.csv, sensitivity.csv, campaigns.csv, su
 from __future__ import annotations
 
 import argparse
-import glob
 import json
 import multiprocessing as mp
 import os
@@ -41,17 +40,13 @@ import numpy as np
 import pandas as pd
 
 from autolab.agents.baselines import Policy
-from autolab.agents.exploration import PICKERS, STOPS
-from autolab.agents.offline_rl.model_based import KINDS
-from autolab.agents.offline_solvers.solvers import ALL_METHODS
-from autolab.agents.registry import ONLINE_PLANNERS, make_policy
-from autolab.paths import reference, results
+from autolab.agents.catalogue import catalogue
+from autolab.paths import results
 from autolab.sim.datasets import DATASETS, load_pool
 from autolab.sim.pomdp import TaskConfig
 from autolab.sim.runner import run_episode
 
 RESULTS = str(results("information_audit"))
-LEARNED = ["bc_voi", "bc_mcts", "batch_q", "fitted_q"]
 
 DEFAULT = TaskConfig()
 SETTINGS = {
@@ -62,46 +57,6 @@ SETTINGS = {
     "noise": DEFAULT.with_(noise_scale=2.0),
     "budget": DEFAULT.with_(budget=0.25),
 }
-
-
-# ------------------------------------------------------------------ the agents --
-def catalogue() -> dict:
-    """name -> (family, how it decides, builder(dataset) -> policy). Every agent in every study."""
-    cat = {}
-
-    def add(name, family, kind, build):
-        cat[name] = (family, kind, build)
-
-    live, fitted = "plans while it runs", "fitted ahead of time"
-    add("ei", "baseline", live, lambda ds: make_policy("ei"))
-    add("mcts", "baseline", live, lambda ds: make_policy("mcts", n_sims=200))
-    add("voi_rule", "baseline", live, lambda ds: make_policy("voi_rule"))
-    for s in STOPS:
-        for p in PICKERS:
-            add(f"{s}_{p}", "picker x stopper", live, lambda ds, n=f"{s}_{p}": make_policy(n))
-    add("mcts_mcts", "picker x stopper", live, lambda ds: make_policy("mcts_mcts"))
-    for n in ONLINE_PLANNERS:
-        add(n, "online planner (ch. 22)", live, lambda ds, n=n: make_policy(n))
-    for mt in ALL_METHODS:
-        add(f"pomdp_{mt}", "offline solver (ch. 21)", fitted, lambda ds, mt=mt: make_policy(
-            f"pomdp_{mt}", path=str(reference("offline_solvers", f"solved/{ds}_{mt}.pkl"))))
-    for n in LEARNED:
-        add(f"learned_{n}", "offline RL, learned stopper", fitted, lambda ds, n=n: make_policy(
-            f"learned_{n}", path=str(reference("offline_rl", f"models/{n}.json"))))
-    for k in KINDS:
-        for mode in ("stop_only", "full"):
-            add(f"model_{k}_{mode}", "offline RL, model-based", fitted,
-                lambda ds, k=k, mode=mode: make_policy(f"model_{k}_{mode}", kind=k, mode=mode))
-    for path in sorted(glob.glob(str(reference("gate", "gate_weights_easy.json").parent / "gate_weights_*.json"))):
-        w = json.load(open(path))
-        add(f"gate_{w.get('tag', w['pools'])}", "learned gate", fitted,
-            lambda ds, th=w["theta"]: make_policy("gate", theta=th))
-    from autolab import tuning
-    add("mcts_cem_default", "tuned MCTS", live, lambda ds: tuning.make_policy(tuning.DEFAULT))
-    for k in ("real", "synthetic"):
-        params = json.load(open(reference("tuning", f"cem_best_{k}.json")))["params"]
-        add(f"mcts_cem_{k}", "tuned MCTS", fitted, lambda ds, pr=params: tuning.make_policy(pr))
-    return cat
 
 
 # ------------------------------------------------------------------ the access log --
@@ -178,7 +133,7 @@ def job(args):
         _CAT = catalogue()
     if ds not in _POOLS:
         _POOLS[ds] = load_pool(ds)
-    pol = Audited(_CAT[name][2](ds))
+    pol = Audited(_CAT[name].build(ds))
     r = run_episode(_POOLS[ds], DEFAULT, pol, seed, assumed_cfg=SETTINGS[setting])
     reward = r["net_utility"] + r["spend"]                # spend was counted at the told cost
     return dict(agent=name, dataset=ds, seed=seed, setting=setting, trace=json.dumps(pol.trace),
@@ -206,8 +161,8 @@ def summarize(df: pd.DataFrame, cat: dict) -> tuple[pd.DataFrame, pd.DataFrame, 
 
     reads = df.groupby("agent").reads.apply(lambda x: sorted(set().union(*[json.loads(v) for v in x])))
     acc = pd.DataFrame({
-        "family": [cat[a][0] for a in reads.index],
-        "decides": [cat[a][1] for a in reads.index],
+        "family": [cat[a].family for a in reads.index],
+        "decides": [cat[a].decides for a in reads.index],
         "model_fields": [", ".join(r.split(".", 1)[1] for r in rs if r.startswith("model.")) for rs in reads],
         "state_fields": [", ".join(r.split(".", 1)[1] for r in rs if r.startswith("state.")) for rs in reads],
         "belief_fields": [", ".join(r.split(".", 1)[1] for r in rs if r.startswith("belief.")) for rs in reads],

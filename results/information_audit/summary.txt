@@ -6,20 +6,20 @@ agent
 voi_rule                      0.07         0.33  0.51   0.91    0.00                     baseline
 mcts                          0.97         0.96  0.95   1.00    0.00                     baseline
 ei                            1.00         0.03  0.00   1.00    0.00                     baseline
-gate_hard_voi                 0.49         0.24  0.40   0.99    0.00                 learned gate
-gate_hard                     0.45         0.35  0.00   0.99    0.00                 learned gate
-gate_easy_voi                 0.57         0.16  0.17   1.00    0.00                 learned gate
-gate_easy                     0.81         0.55  0.00   1.00    0.00                 learned gate
-learned_fitted_q              0.51         0.60  0.36   0.97    0.00  offline RL, learned stopper
-learned_bc_voi                0.12         0.28  0.49   0.90    0.00  offline RL, learned stopper
-learned_bc_mcts               0.54         0.61  0.38   0.94    0.00  offline RL, learned stopper
-learned_batch_q               0.56         0.70  0.33   0.97    0.00  offline RL, learned stopper
-model_bayes_pess_stop_only    0.46         0.03  0.00   0.93    0.00      offline RL, model-based
-model_bayes_mean_stop_only    0.47         0.03  0.00   0.94    0.00      offline RL, model-based
-model_bayes_pess_full         0.44         0.00  0.00   0.94    0.00      offline RL, model-based
-model_bayes_mean_full         0.46         0.00  0.00   0.94    0.00      offline RL, model-based
-model_mle_full                0.56         0.00  0.00   0.94    0.00      offline RL, model-based
-model_mle_stop_only           0.47         0.03  0.00   0.94    0.00      offline RL, model-based
+gate_hard_voi                 0.47         0.19  0.41   0.97    0.00                 learned gate
+gate_hard                     0.41         0.30  0.00   0.99    0.00                 learned gate
+gate_easy_voi                 0.60         0.20  0.21   1.00    0.00                 learned gate
+gate_easy                     0.80         0.54  0.00   1.00    0.00                 learned gate
+learned_fitted_q              0.54         0.62  0.45   1.00    0.00  offline RL, learned stopper
+learned_bc_voi                0.11         0.26  0.47   0.90    0.00  offline RL, learned stopper
+learned_bc_mcts               0.53         0.66  0.35   0.94    0.00  offline RL, learned stopper
+learned_batch_q               0.54         0.69  0.44   0.99    0.00  offline RL, learned stopper
+model_bayes_pess_stop_only    0.46         0.03  0.00   0.94    0.00      offline RL, model-based
+model_bayes_mean_stop_only    0.46         0.03  0.00   0.93    0.00      offline RL, model-based
+model_bayes_pess_full         0.53         0.00  0.00   0.94    0.00      offline RL, model-based
+model_bayes_mean_full         0.44         0.00  0.00   0.90    0.00      offline RL, model-based
+model_mle_full                0.57         0.00  0.00   0.93    0.00      offline RL, model-based
+model_mle_stop_only           0.46         0.03  0.00   0.94    0.00      offline RL, model-based
 pomdp_sawtooth                0.70         0.05  0.00   0.99    0.00      offline solver (ch. 21)
 pomdp_fast_lower              0.01         0.00  0.00   0.85    0.00      offline solver (ch. 21)
 pomdp_point_selection         0.46         0.00  0.00   0.93    0.00      offline solver (ch. 21)
@@ -63,13 +63,12 @@ mcts_greedy                   0.76         0.61  0.72   1.00    0.00            
 mcts_ei                       0.65         0.61  0.71   0.97    0.00             picker x stopper
 never_ucb1                    1.00         0.04  0.00   1.00    0.00             picker x stopper
 voi_ucb1                      0.17         0.41  0.59   0.93    0.00             picker x stopper
-mcts_cem_synthetic            0.97         0.96  0.96   1.00    0.00                   tuned MCTS
-mcts_cem_real                 0.97         0.96  0.97   0.99    0.00                   tuned MCTS
+mcts_cem_synthetic            0.96         0.95  0.95   0.99    0.00                   tuned MCTS
+mcts_cem_real                 0.97         0.96  0.96   0.99    0.00                   tuned MCTS
 mcts_cem_default              0.97         0.96  0.95   1.00    0.00                   tuned MCTS
 
 Agents with identical decisions on every campaign:
   ei = never_ei
   mcts = mcts_cem_default = mcts_mcts
-  model_bayes_mean_stop_only = model_mle_stop_only
   pomdp_fib = pomdp_qmdp
   voi_ei = voi_rule

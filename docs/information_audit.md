@@ -14,7 +14,9 @@ settings) but does matter for a sweep over those settings.
 
 Code: `experiments/information_audit.py`. Results: `results/information_audit/`
 (`access.csv`, `sensitivity.csv`, `summary.txt`, `campaigns.csv.gz`). 63 agents, 4
-datasets, 20 paired seeds each, 6 settings: 30,240 campaigns.
+datasets, 20 paired seeds each, 6 settings: 30,240 campaigns. The models are the ones the
+leaderboard uses: the default runs match the leaderboard campaign for campaign (4,720 shared
+campaigns, same net utility, experiments, commit or abandon, and target hit).
 
 ## What every agent is given
 
@@ -65,8 +67,8 @@ No agent lacks a piece of information that the others get.
 
 | Agents | What they leave out | Evidence |
 |---|---|---|
-| GP-EI and every never-stop picker | the experiment and commit costs: no stopping rule, always spends the full budget | cost changes 0% of campaigns; a 25-experiment cap changes 100% (−25 experiments) |
-| `gate_easy`, `gate_hard` | the experiment cost. Their 7 features have none; the variants with the value-of-information input (`_voi`) do | never read `cost`; cost changes 0% of campaigns, vs. 17–40% for the `_voi` gates |
+| GP-EI and every never-stop picker | the costs when choosing experiments and how many to run: no stopping rule, always spends the full budget. Only the final commit-or-abandon uses the commit cost (`baselines.py:20`) | cost changes 0% of campaigns; a 25-experiment cap changes 100% (−25 experiments); a higher commit cost turns a few final commits into abandons with the same 50 experiments (GP-EI 2 of 80 campaigns, the never-stop pickers 1–7) |
+| `gate_easy`, `gate_hard` | the experiment cost. Their 7 features have none; the variants with the value-of-information input (`_voi`) do | never read `cost`; cost changes 0% of campaigns, vs. 21–41% for the `_voi` gates |
 | Forward search, gap search, the one-step rule and its pickers, the gates, the learned stoppers, the offline solvers, the model-based agents | outliers in their lookahead (they rely on the belief's outlier filter). MCTS, sparse sampling and DESPOT model outliers | never read `outlier_prob` / `outlier_var` |
 | Gates and learned stoppers | the full belief: they see 8 summary features | by design |
 | Offline solvers and model-based agents | the full belief: they plan on a 4-candidate shortlist abstraction | by design |
@@ -76,16 +78,15 @@ No agent lacks a piece of information that the others get.
 | Agents | Fixed at fitting | Evidence |
 |---|---|---|
 | 9 offline solvers (ch. 21) | cost, commit cost, payoff, noise, outlier and failure rates. Solved once per dataset at the default settings (`experiments/offline_solvers_solve.py:44`) | they read `cost` and `commit_cost` but neither changes a single decision (0–5% of campaigns, no change in experiments); they never read the noise |
-| 6 model-based offline-RL agents | cost, commit cost, payoff: from the default settings (`model_based.py:53`) | cost and commit cost change ≤3% of campaigns. They do pick a model by the told noise level |
-| 4 gates, 4 learned stoppers | trained at the default settings, so their response to any other setting is extrapolation | they respond to costs, but with a fitted rule; told a higher commit cost, gates and three of the learned stoppers run **more** experiments (+0.6 to +6.8), the opposite direction from every planner (−0.3 to −4.6) |
+| 6 model-based offline-RL agents | cost, commit cost, payoff: from the default settings (`model_based.py:53`) | cost and commit cost change 0–3% of campaigns. They do pick a model by the told noise level |
+| 4 gates, 4 learned stoppers | trained at the default settings, so their response to any other setting is extrapolation | they respond to costs, but with a fitted rule; told a higher commit cost, every gate and two of the learned stoppers (batch Q-learning, cloning MCTS) run **more** experiments (+0.3 to +6.7), the opposite direction from the planners (−0.3 to −4.6; MCTS tuned on real pools is unchanged, +0.03) |
 | MCTS tuned by CEM (real and made-up pools) | its search settings, tuned at the default costs | responds like MCTS |
 
 ### 4. Extra information the others don't get (marked in the ranking)
 
 - **MCTS tuned on real pools** (`mcts_cem_real`) was tuned on campaigns from the real
   datasets, on seeds 10,000 and up, never the benchmark seeds 0–249. So it saw the test
-  pools, though not the test campaigns. The saved tuning predates AgNP and covers only
-  P3HT, Perovskite and Crossed barrel; the rerun retunes it on all four. The version tuned
+  pools, though not the test campaigns. It was retuned on all four datasets, AgNP included. The version tuned
   on made-up pools (`mcts_cem_synthetic`) saw no real pool and is the main tuned entry.
 - **Model-based offline-RL agents** estimate their reading model ("how often does a good
   candidate give a high reading?") from logged experiments labeled with whether each
@@ -117,7 +118,9 @@ Identical decisions on all 80 campaigns:
   - `mcts_mcts` = `mcts_cem_default` = `mcts`
 - **Different methods that happen to choose the same (keep both, note it):**
   - `pomdp_fib` = `pomdp_qmdp`
-  - `model_mle_stop_only` = `model_bayes_mean_stop_only`
+
+  Before the refit, `model_mle_stop_only` and `model_bayes_mean_stop_only` also matched on
+  every campaign; with the refit models they no longer do.
 
 ## Compute per decision
 
@@ -132,7 +135,7 @@ comparing agents:
 | MCTS and its pickers, tuned MCTS | 0.07–0.10 |
 | DESPOT (100 particles), gap search (depth 3) | 0.14–0.18 |
 | Forward search, sparse sampling (depth 3) | 0.25–0.26 |
-| Gap search (depth 6) | 0.8 |
+| Gap search (depth 6) | 0.9 |
 
 ## The leaderboard this supports
 
@@ -163,8 +166,9 @@ Sorting agents by who can follow a sweep over each setting:
   solvers also noise). Off the default they are held back by settings we built in, which
   is exactly the unfairness this audit is meant to prevent. Either re-solve them at each
   sweep point (about 20 s per dataset for the solvers) or leave them out of the sweep.
-- **GP-EI and the never-stop pickers** ignore costs by design at every point. That is a
-  finding, not a handicap.
+- **GP-EI and the never-stop pickers** ignore costs by design when choosing and counting
+  experiments at every point; only their final commit-or-abandon follows the commit cost.
+  That is a finding, not a handicap.
 
 ## Limits
 
