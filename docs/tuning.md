@@ -8,7 +8,7 @@ python tests/test_tuning.py
 python experiments/tune_mcts.py --pools real          # about 20 min on 10 cores
 python experiments/tune_mcts.py --pools synthetic     # about 20 min
 python experiments/tune_mcts.py --test                # held-out test, about 10 min
-python experiments/plots/tuning.py
+python sunsetted_models/plots/tuning.py
 ```
 
 **The method:** keep a Gaussian over policy parameters. Each iteration

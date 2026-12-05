@@ -1,6 +1,6 @@
 """Figures for the offline-solver experiments.
 
-    python experiments/plots/offline_solvers.py
+    python sunsetted_models/plots/offline_solvers.py
 
   results/figures/benchmark.png  every agent in the simulator (from benchmark.csv)
   results/figures/solvers.png    bounds and policy values on the abstraction (from solver_benchmark.csv)

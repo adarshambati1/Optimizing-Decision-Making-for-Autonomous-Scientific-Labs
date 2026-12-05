@@ -1,7 +1,7 @@
 """Results figure for the LLM comparison: results/figures/results.png
 
-    python experiments/plots/llm.py
-    python experiments/plots/llm.py --csv results/llm/<another run>.csv
+    python sunsetted_models/plots/llm.py
+    python sunsetted_models/plots/llm.py --csv results/llm/<another run>.csv
 
 Same layout and style as experiments/plots/baselines.py, with the LLM agent
 added. GP-EI and MCTS keep the colors they have in the baselines figure.

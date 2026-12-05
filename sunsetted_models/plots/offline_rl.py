@@ -1,6 +1,6 @@
 """Figures for the offline RL experiments.
 
-    python experiments/plots/offline_rl.py
+    python sunsetted_models/plots/offline_rl.py
 
   results/figures/benchmark.png  every policy on the three real datasets (benchmark.csv)
   results/figures/ope.png        offline (importance-sampling) estimates vs. true values
