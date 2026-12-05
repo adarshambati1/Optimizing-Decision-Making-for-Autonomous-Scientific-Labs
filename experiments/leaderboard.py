@@ -4,17 +4,20 @@
     python experiments/leaderboard.py --resume              # continue an interrupted run
     python experiments/leaderboard.py --overwrite           # start the full run again from zero
     python experiments/leaderboard.py --seeds 2 --out /tmp/lb   # quick smoke run (never over the real results)
+    python experiments/leaderboard.py --tables-only         # rebuild the tables from campaigns.csv, no new runs
 
 The rules (docs/information_audit.md):
   * default task settings, the four real datasets, seeds 0-249 paired across all agents;
   * every agent in autolab.agents.catalogue except the second names of duplicate agents
-    (never_ei = ei, voi_ei = voi_rule, mcts_mcts = mcts_cem_default = mcts); no LLM agent;
+    (never_ei = ei, voi_ei = voi_rule, mcts_mcts = mcts_cem_default = mcts) and the
+    sunsetted families (SUNSETTED below: offline solvers, offline RL, tuned MCTS; their
+    scripts are in sunsetted_models/); no LLM agent;
   * ranked by net utility averaged over the four datasets, each dataset weighted equally;
   * the all-knowing agent (knows every true score, commits to the best at no experiment
     cost) is a reference row, not ranked.
 
-Needs the fitted agents' models (gates, offline-RL models, solved offline-solver models, tuned
-MCTS); missing ones stop the run before it starts, with the command that rebuilds them.
+Needs the learned gates' weights; missing ones stop the run before it starts, with the
+command that rebuilds them.
 
 Writes to results/leaderboard/ (or --out):
   campaigns.csv        one row per campaign (appended as the run goes, so --resume can continue)
@@ -40,8 +43,6 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from autolab.agents.catalogue import ALIASES, catalogue  # noqa: E402
-from autolab.agents.offline_rl.model_based import band_centers, model_path, KINDS  # noqa: E402
-from autolab.agents.offline_solvers.storage import check_models  # noqa: E402
 from autolab.analysis.stats import paired_difference  # noqa: E402
 from autolab.paths import reference, results  # noqa: E402
 from autolab.sim.datasets import DATASETS, load_pool  # noqa: E402
@@ -53,8 +54,12 @@ FIELDS = ["agent", "dataset", "seed", "net_utility", "hit_target", "committed", 
           "n_fail", "regret", "wall_time", "sec_per_decision"]
 
 
+# families no longer part of the project (scripts moved to sunsetted_models/); not ranked
+SUNSETTED = {"offline solver", "offline RL, learned stopper", "offline RL, model-based", "tuned MCTS"}
+
+
 def agents() -> list[str]:
-    return [n for n in catalogue() if n not in ALIASES]
+    return [n for n, e in catalogue().items() if n not in ALIASES and e.family not in SUNSETTED]
 
 
 _POOLS, _CAT = {}, None
@@ -77,12 +82,6 @@ def job(args):
 GATES = ("easy", "easy_voi", "hard", "hard_voi")   # the catalogue finds gates by file, so check all four
 
 
-def need(paths, regenerate: str) -> None:
-    missing = [str(p) for p in paths if not os.path.exists(p)]
-    if missing:
-        raise SystemExit("missing " + ", ".join(missing) + f"\n  regenerate with: {regenerate}")
-
-
 def preflight(names, datasets, every_agent: bool = False) -> None:
     """Stop before any campaign if a selected agent's saved model is missing.
 
@@ -94,18 +93,6 @@ def preflight(names, datasets, every_agent: bool = False) -> None:
             raise SystemExit(f"the catalogue has no {', '.join(missing)} (its gate_weights_*.json is missing "
                              f"from {reference('gate', 'gate_weights_easy.json').parent})\n"
                              f"  regenerate with: python experiments/gate_train.py")
-    learned = [n[len("learned_"):] for n in names if n.startswith("learned_")]
-    if learned:
-        need([reference("offline_rl", f"models/{n}.json") for n in learned],
-             regenerate="python experiments/offline_rl_train.py")
-    solvers = [n[len("pomdp_"):] for n in names if n.startswith("pomdp_")]
-    if solvers:
-        check_models([str(reference("offline_solvers", f"solved/{ds}_{mt}.pkl")) for ds in datasets for mt in solvers],
-                     regenerate="python experiments/offline_solvers_solve.py")
-    kinds = [k for k in KINDS if any(n.startswith(f"model_{k}_") for n in names)]
-    if kinds:
-        check_models([model_path(k, c) for k in kinds for c in band_centers()],
-                     regenerate="python experiments/offline_rl_train.py")
 
 
 def repair(path: str) -> pd.DataFrame:
@@ -153,8 +140,8 @@ def tables(df: pd.DataFrame, datasets) -> tuple[pd.DataFrame, pd.DataFrame, str]
     # the standard error across seeds (keeps any correlation between datasets on the same seed)
     per_seed = df.groupby(["agent", "seed"]).net_utility.mean().unstack()
     rank = pd.DataFrame({
-        "overall": wide.mean(1),                                     # each dataset weighted equally
-        "overall_se": per_seed.std(1, ddof=1) / np.sqrt(per_seed.count(1)),
+        "overall": wide.mean(axis=1),                                   # each dataset weighted equally
+        "overall_se": per_seed.std(axis=1, ddof=1) / np.sqrt(per_seed.count(axis=1)),
     }).join(wide)
     rank["experiments"] = by.groupby("agent").experiments.mean()
     rank["sec_per_decision"] = by.groupby("agent").sec_per_decision.median()
@@ -191,26 +178,8 @@ def tables(df: pd.DataFrame, datasets) -> tuple[pd.DataFrame, pd.DataFrame, str]
     return by, rank.reset_index(), text
 
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--seeds", type=int, default=250)
-    ap.add_argument("--datasets", nargs="+", default=list(DATASETS))
-    ap.add_argument("--agents", nargs="+", default=None, help="default: every agent in the catalogue")
-    ap.add_argument("--out", default=None, help="output folder (default results/leaderboard)")
-    ap.add_argument("--resume", action="store_true", help="skip campaigns already in campaigns.csv")
-    ap.add_argument("--overwrite", action="store_true", help="delete an existing campaigns.csv and start again")
-    ap.add_argument("--workers", type=int, default=None)
-    a = ap.parse_args()
-
-    out = a.out or str(results("leaderboard"))
-    os.makedirs(out, exist_ok=True)
-    path = os.path.join(out, "campaigns.csv")
-    names = a.agents or agents()
-    unknown = set(names) - set(catalogue())
-    if unknown:
-        raise SystemExit(f"unknown agents: {sorted(unknown)}")
-    preflight(names, a.datasets, every_agent=a.agents is None)
-
+def run(path: str, names: list[str], a) -> None:
+    """Run every campaign not yet in campaigns.csv, appending each row as it finishes."""
     done = set()
     if a.resume and os.path.exists(path):
         prev = repair(path)
@@ -218,7 +187,8 @@ if __name__ == "__main__":
     elif os.path.exists(path):
         if not a.overwrite:
             raise SystemExit(f"{path} already exists. Pass --resume to continue it, --overwrite to start "
-                             f"it again from zero, or --out <folder> to write a test run somewhere else.")
+                             f"it again from zero, or --tables-only to rebuild the tables from it, or "
+                             f"--out <folder> to write a test run somewhere else.")
         os.remove(path)                                   # a fresh run starts a fresh file
     jobs = [(n, ds, s) for n in names for ds in a.datasets for s in range(a.seeds) if (n, ds, s) not in done]
     slow = ("mcts", "ss3", "gs", "ds3", "fs3")
@@ -235,6 +205,38 @@ if __name__ == "__main__":
             fh.flush()                                    # every row on disk as soon as it is done
             if (i + 1) % 200 == 0:
                 print(f"{i + 1}/{len(jobs)} campaigns", flush=True)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seeds", type=int, default=250)
+    ap.add_argument("--datasets", nargs="+", default=list(DATASETS))
+    ap.add_argument("--agents", nargs="+", default=None, help="default: every agent in the catalogue")
+    ap.add_argument("--out", default=None, help="output folder (default results/leaderboard)")
+    ap.add_argument("--resume", action="store_true", help="skip campaigns already in campaigns.csv")
+    ap.add_argument("--overwrite", action="store_true", help="delete an existing campaigns.csv and start again")
+    ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--tables-only", action="store_true",
+                    help="run nothing; rebuild by_dataset.csv, ranking.csv and summary.txt from campaigns.csv")
+    a = ap.parse_args()
+
+    out = a.out or str(results("leaderboard"))
+    os.makedirs(out, exist_ok=True)
+    path = os.path.join(out, "campaigns.csv")
+    names = a.agents or agents()
+    unknown = set(names) - set(catalogue())
+    if unknown:
+        raise SystemExit(f"unknown agents: {sorted(unknown)}")
+    sunset = sorted(n for n in names if catalogue()[n].family in SUNSETTED)
+    if sunset:
+        raise SystemExit(f"sunsetted agents, not on the leaderboard: {sunset}")
+
+    if a.tables_only:
+        if not os.path.exists(path):
+            raise SystemExit(f"{path} does not exist; run the leaderboard first")
+    else:
+        preflight(names, a.datasets, every_agent=a.agents is None)
+        run(path, names, a)
 
     df = pd.read_csv(path)
     df = df[df.agent.isin(names) & df.dataset.isin(a.datasets) & (df.seed < a.seeds)]
