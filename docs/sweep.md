@@ -26,10 +26,11 @@ every agent is told the true value. Fitted agents are **not** refit at each sett
 | outlier rate | 0, **0.05**, 0.1, 0.2, 0.3 |
 | initial random experiments | 1, **3**, 5, 10 |
 
-Agents: GP-EI, MCTS, the one-step rule, forward search (d=2), sparse sampling (d=2), the
+Agents: GP-EI, MCTS, the one-step rule, Pandora's Box stopping (Xie et al. 2025; GP-EI picks,
+see `src/autolab/agents/pandora.py`), forward search (d=2), sparse sampling (d=2), the
 hard-pool gates with and without the cost/VOI input, and two learned stoppers (BC of MCTS,
-batch Q). The ch. 21 offline solvers and the model-based offline-RL agents are left out: their
-solved policies (`.pkl`) are not committed.
+batch Q). The ch. 21 offline solvers (archived) and the model-based offline-RL agents are left
+out: their solved policies (`.pkl`) are not committed.
 
 ## Figures (`results/sweep/figures/`)
 
@@ -64,6 +65,19 @@ solved policies (`.pkl`) are not committed.
 5. **Modeling outliers did not pay off here.** MCTS and sparse sampling (which model outliers)
    do not pull away from forward search and the one-step rule (which rely on the belief's
    outlier filter) as the outlier rate rises to 0.3.
+
+6. **A stopping rule that ignores reading noise breaks as noise grows.** Pandora's Box
+   stopping treats one reading as revealing a candidate's value exactly. Against the one-step
+   rule (same GP-EI picks, noise-aware stopping) it ties at low noise and falls behind as noise
+   grows, because it keeps experimenting:
+
+   | Reading noise (× replicate sd) | 0.25 | 0.5 | 1 | 2 | 4 |
+   |---|---|---|---|---|---|
+   | Pandora − one-step rule | −0.01 (z −0.7) | −0.01 (z −0.2) | −0.03 (z −1.0) | **−0.16 (z −4.3)** | **−0.23 (z −7.4)** |
+   | Experiments run, Pandora / one-step rule | 12.7 / 10.9 | 15.9 / 12.0 | 22.8 / 12.7 | 31.2 / 13.3 | 38.9 / 9.8 |
+
+   Averaged over the whole sweep: forward search 0.240, one-step rule 0.234, MCTS 0.228,
+   sparse sampling 0.215, Pandora 0.187, GP-EI −0.086.
 
 Caveats: one setting moves at a time (no interactions); frozen agents are not refit, so
 finding 3 measures what happens when a fitted policy is deployed off its training settings,
