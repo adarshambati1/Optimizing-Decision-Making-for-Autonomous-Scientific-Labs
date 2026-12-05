@@ -124,7 +124,6 @@ and has a matching `experiments/plots/<study>.py`.
 
 - **P3HT abstraction failure:** count re-shortlisted candidates as already tested.
 - **Sparse sampling:** separate small-sample optimism from modeling outliers.
-- **Gap search:** an upper bound that charges for the experiments needed to learn the scores.
 - **Bad pickers make the stopping rule run longer**; why is untested.
 - **Learned stopping on Perovskite:** train on made-up pools that include hopeless campaigns.
 - **Tuning MCTS:** a budget about 10× larger.
