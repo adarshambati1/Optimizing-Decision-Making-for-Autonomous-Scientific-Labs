@@ -73,6 +73,7 @@ AGENTS = {
     "ei": ("GP-EI baseline", False, lambda: make_policy("ei")),
     "mcts": ("MCTS", False, lambda: make_policy("mcts", n_sims=200)),
     "voi_rule": ("One-step VOI rule", False, lambda: make_policy("voi_rule")),
+    "pandora_stop": ("Pandora's Box stopping (Xie et al.)", False, lambda: make_policy("pandora_stop")),
     "fs2": ("Forward search d=2", False, lambda: make_policy("fs2")),
     "ss2": ("Sparse sampling d=2", False, lambda: make_policy("ss2")),
     "gate_hard_voi": ("Learned gate (+VOI)", True,
@@ -86,6 +87,10 @@ AGENTS = {
 }
 
 
+# agents added after the information audit ran: (model fields, state fields) read from their code
+NOT_AUDITED = {"pandora_stop": ("commit_cost, cost, payoff, tau", "belief, measurable, model, tested")}
+
+
 def tier(agent: str, setting: str, access: pd.DataFrame) -> str:
     """'reads' (its own code reads the setting live), 'ignores' (it doesn't), or 'belief'
     (n_init: no agent reads it directly). Agents fitted at the default settings get a
@@ -93,9 +98,10 @@ def tier(agent: str, setting: str, access: pd.DataFrame) -> str:
     pre = "frozen_" if AGENTS[agent][1] else ""
     if not FIELD[setting]:
         return pre + "belief"
-    fields = set(f.strip() for f in str(access.loc[agent, "model_fields"]).split(","))
+    model_f, state_f = NOT_AUDITED.get(agent) or (access.loc[agent, "model_fields"], access.loc[agent, "state_fields"])
+    fields = set(f.strip() for f in str(model_f).split(","))
     # state.remaining / state.measurable are derived from the budget (see the audit)
-    state = set(f.strip() for f in str(access.loc[agent, "state_fields"]).split(","))
+    state = set(f.strip() for f in str(state_f).split(","))
     if setting == "max_experiments" and state & {"remaining", "measurable"}:
         return pre + "reads"
     return pre + ("reads" if fields & set(FIELD[setting]) else "ignores")

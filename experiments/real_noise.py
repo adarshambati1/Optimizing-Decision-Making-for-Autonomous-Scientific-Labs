@@ -39,7 +39,7 @@ from autolab.sim.pomdp import LabTask, TaskConfig  # noqa: E402
 RESULTS = results("real_noise")
 DS = "agnp"
 CFG = TaskConfig()
-AGENTS = ["ei", "mcts", "voi_rule", "fs2", "ss2", "ds3", "gate_hard_voi", "learned_bc_mcts",
+AGENTS = ["ei", "mcts", "voi_rule", "pandora_stop", "fs2", "ss2", "ds3", "gate_hard_voi", "learned_bc_mcts",
           "learned_batch_q"]
 
 

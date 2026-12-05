@@ -36,12 +36,13 @@ RESULTS = results("sweep")
 FIG = RESULTS / "figures"
 os.makedirs(FIG, exist_ok=True)
 
-AGENTS = ["ei", "mcts", "voi_rule", "fs2", "ss2", "gate_hard_voi", "gate_hard", "learned_bc_mcts",
+AGENTS = ["ei", "mcts", "voi_rule", "pandora_stop", "fs2", "ss2", "gate_hard_voi", "gate_hard", "learned_bc_mcts",
           "learned_batch_q"]
-COLOR = {"ei": "#2a78d6", "mcts": "#eb6834", "voi_rule": "#1baf7a", "fs2": "#eda100",
+COLOR = {"ei": "#2a78d6", "mcts": "#eb6834", "voi_rule": "#1baf7a", "pandora_stop": "#c2185b", "fs2": "#eda100",
          "ss2": "#e87ba4", "gate_hard_voi": "#6250d6", "gate_hard": "#008300",
          "learned_bc_mcts": "#8a5a2b", "learned_batch_q": "#8c8c8c", "tie": "#d6d5d0"}
 LABEL = {"ei": "GP-EI baseline", "mcts": "MCTS", "voi_rule": "One-step VOI rule",
+         "pandora_stop": "Pandora's Box stopping (Xie et al.)",
          "fs2": "Forward search (d=2)", "ss2": "Sparse sampling (d=2)",
          "gate_hard_voi": "Learned gate (+VOI input)", "gate_hard": "Learned gate (no cost input)",
          "learned_bc_mcts": "Learned stopper (BC of MCTS)", "learned_batch_q": "Learned stopper (batch Q)",
@@ -221,7 +222,7 @@ def fig_winner_map(df):
     plt.close(fig)
 
 
-LIVE = ["mcts", "voi_rule", "fs2", "ss2"]
+LIVE = ["mcts", "voi_rule", "fs2", "ss2"]       # pandora_stop is shown on its own, not in the group
 FROZEN = ["gate_hard_voi", "gate_hard", "learned_bc_mcts", "learned_batch_q"]
 
 
