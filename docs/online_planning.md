@@ -1,20 +1,20 @@
 # Online belief-state planning
 
 Planners that search from the current GP belief at every decision, on the
-simulator. Four search methods beyond MCTS are here:
+simulator. Search methods beyond MCTS (the sunsetted ones keep their results below):
 
 | Method | Status |
 |---|---|
 | Forward search, depth 1–3 | done (`forward_search.py`) |
 | Sparse sampling | done (`sparse_sampling.py`) |
-| Determinized sparse tree search | done (`despot.py`) |
-| Gap heuristic search | done (`gap_search.py`) |
+| Determinized sparse tree search | sunsetted (`sunsetted_models/despot.py`) |
+| Gap heuristic search | sunsetted (`sunsetted_models/gap_search.py`) |
+| Branch and bound | done (`branch_and_bound.py`, see [branch_and_bound.md](branch_and_bound.md)) |
 
 ```bash
 python tests/test_forward_search.py
 python tests/test_sparse_sampling.py
-python tests/test_despot.py
-python tests/test_gap_search.py
+python tests/test_branch_and_bound.py
 python experiments/online_planning.py --seeds 250     # about 10 min on 10 cores
 python experiments/plots/online_planning.py
 ```
