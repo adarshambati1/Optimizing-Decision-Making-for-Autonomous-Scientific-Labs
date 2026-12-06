@@ -25,7 +25,7 @@ from dataclasses import replace
 import numpy as np
 from scipy.optimize import minimize
 
-from .gp import GaussianBelief, GPHyper, matern52
+from .gp import GaussianBelief, GPHyper, gaussian_kernel
 from .pomdp import AgentState
 
 FAIL_PRIOR_N = 10.0
@@ -43,7 +43,7 @@ def fit_hyper_noise(X: np.ndarray, y: np.ndarray, noise0: float, rng: np.random.
 
     def neg_log_post(theta):
         ls, sf2, nv = np.exp(theta[:d]), np.exp(theta[d]), np.exp(theta[d + 1])
-        Kxx = matern52(X, X, ls, sf2) + (nv + 1e-6) * eye
+        Kxx = gaussian_kernel(X, X, ls, sf2) + (nv + 1e-6) * eye
         try:
             L = np.linalg.cholesky(Kxx)
         except np.linalg.LinAlgError:

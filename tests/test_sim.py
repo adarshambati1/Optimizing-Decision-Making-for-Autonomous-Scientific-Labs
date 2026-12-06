@@ -6,7 +6,7 @@ import numpy as np
 
 
 from autolab.sim.datasets import DATASETS, load_pool
-from autolab.sim.gp import GaussianBelief, GPHyper, is_good_reading, matern52
+from autolab.sim.gp import GaussianBelief, GPHyper, is_good_reading, gaussian_kernel
 from autolab.sim.pomdp import TaskConfig
 from autolab.sim.runner import run_episode
 
@@ -23,10 +23,10 @@ def test_sequential_update_matches_batch_gp():
     b = GaussianBelief.prior(X, hp)
     for k, yk in zip(idx, y):
         b.update(k, yk, nv)
-    Kxx = matern52(X[idx], X[idx], hp.ls, hp.sf2) + nv * np.eye(len(idx))
-    Kpx = matern52(X, X[idx], hp.ls, hp.sf2)
+    Kxx = gaussian_kernel(X[idx], X[idx], hp.ls, hp.sf2) + nv * np.eye(len(idx))
+    Kpx = gaussian_kernel(X, X[idx], hp.ls, hp.sf2)
     assert np.allclose(b.mu, Kpx @ np.linalg.solve(Kxx, y), atol=1e-6)
-    assert np.allclose(b.Sigma, matern52(X, X, hp.ls, hp.sf2) - Kpx @ np.linalg.solve(Kxx, Kpx.T),
+    assert np.allclose(b.Sigma, gaussian_kernel(X, X, hp.ls, hp.sf2) - Kpx @ np.linalg.solve(Kxx, Kpx.T),
                        atol=1e-6)
 
 
