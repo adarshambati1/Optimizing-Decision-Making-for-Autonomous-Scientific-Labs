@@ -49,23 +49,35 @@ def main():
         x += 1.0
 
     plt = apply_style()
-    fig, axes = plt.subplots(1, len(DATASETS), figsize=(13, 3.9), sharey=True)
-    for ax, ds in zip(axes, DATASETS):
-        m, se = t[f"{DS_LABEL[ds]} Mean Experiments"], t[f"{DS_LABEL[ds]} SE"]
-        ax.bar(xs, m, width=0.8, color=[COLOR[a] for a in order], zorder=2)
-        ax.errorbar(xs, m, yerr=1.96 * se, fmt="none", ecolor=INK, elinewidth=0.8, capsize=2, zorder=3)
-        ax.set_title(DS_LABEL[ds], color=INK)
-        ax.set_xticks(xs)
-        ax.set_xticklabels([SHORT[a] for a in order], rotation=55, ha="right", rotation_mode="anchor",
-                           fontsize=7.5)
-        ax.grid(axis="x", visible=False)
-        ax.set_ylim(0, 52)
-    axes[0].set_ylabel("Mean experiments until\ncommit or abandon")
     handles = [plt.Rectangle((0, 0), 1, 1, color=FAMILY_STYLE[f][0], label=f) for f in FAMILIES]
-    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.1),
-               title="Family", title_fontsize=8)
-    fig.tight_layout()
-    fig.savefig(HERE / "experiments_to_termination.png")
+    for vertical in (False, True):
+        if vertical:   # panels stacked top to bottom; agent names only under the bottom panel
+            fig, axes = plt.subplots(len(DATASETS), 1, figsize=(5.6, 11), sharex=True, sharey=True)
+        else:
+            fig, axes = plt.subplots(1, len(DATASETS), figsize=(13, 3.9), sharey=True)
+        for ax, ds in zip(axes, DATASETS):
+            m, se = t[f"{DS_LABEL[ds]} Mean Experiments"], t[f"{DS_LABEL[ds]} SE"]
+            ax.bar(xs, m, width=0.8, color=[COLOR[a] for a in order], zorder=2)
+            ax.errorbar(xs, m, yerr=1.96 * se, fmt="none", ecolor=INK, elinewidth=0.8, capsize=2, zorder=3)
+            ax.set_title(DS_LABEL[ds], color=INK)
+            ax.set_xticks(xs)
+            ax.set_xticklabels([SHORT[a] for a in order], rotation=55, ha="right", rotation_mode="anchor",
+                               fontsize=7.5)
+            ax.grid(axis="x", visible=False)
+            ax.set_ylim(0, 52)
+        if vertical:
+            fig.supylabel("Mean experiments until commit or abandon", fontsize=9, color=INK)
+            fig.tight_layout()
+            fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.0),
+                       title="Family", title_fontsize=8)
+            fig.savefig(HERE / "experiments_to_termination_vertical.png")
+        else:
+            axes[0].set_ylabel("Mean experiments until\ncommit or abandon")
+            fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.1),
+                       title="Family", title_fontsize=8)
+            fig.tight_layout()
+            fig.savefig(HERE / "experiments_to_termination.png")
+        plt.close(fig)
     print(t.round(1).to_string(index=False))
 
 
