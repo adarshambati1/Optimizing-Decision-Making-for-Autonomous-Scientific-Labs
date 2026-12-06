@@ -54,7 +54,7 @@ def test_rates_come_only_from_the_agents_own_readings():
     for k in np.random.default_rng([1, 2]).choice(POOL.K, size=WORLD.n_init, replace=False):
         st.observe(int(k), *task.measure(int(k), rng))
     n, q = st.n_attempts, st.n_fail
-    assert np.isclose(st.model.fail_prob, (q + estimate.FAIL_PRIOR_N * 0.10) / (n + estimate.FAIL_PRIOR_N))
+    assert np.isclose(st.model.fail_prob, (q + estimate.FAIL_PRIOR_N * TaskConfig().fail_prob) / (n + estimate.FAIL_PRIOR_N))
 
 
 def test_same_estimator_for_every_agent():

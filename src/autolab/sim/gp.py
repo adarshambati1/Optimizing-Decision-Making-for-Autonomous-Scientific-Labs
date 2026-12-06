@@ -3,8 +3,7 @@
 The belief b = (mu, Sigma) is a multivariate Gaussian over the K hidden
 objective values f. Because the pool is finite, the GP posterior *is* this
 K-dimensional Gaussian, and conditioning on one measurement is a rank-1
-Kalman update (ADM 19.3; Gaussian conditioning, 3.9). The prior covariance between
-two candidates is the Gaussian kernel (ADM eq. 8.6) of the distance between their recipes:
+Kalman update:
 
     s  = Sigma[:, k]
     v  = Sigma[k, k] + sigma^2
@@ -22,17 +21,16 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.optimize import minimize
 
-def gaussian_kernel(A: np.ndarray, B: np.ndarray, ls: np.ndarray, sf2: float) -> np.ndarray:
-    """Gaussian kernel (ADM eq. 8.6), scaled by the signal variance sf2:
+SQRT5 = np.sqrt(5.0)
 
-        k(a, b) = sf2 * exp(-d(a, b)^2 / 2),   d(a, b) = || (a - b) / ls ||
 
-    The distance scales each feature by its own lengthscale, so sigma in eq. 8.6 is
-    absorbed into ls (one smoothing width per feature)."""
+def matern52(A: np.ndarray, B: np.ndarray, ls: np.ndarray, sf2: float) -> np.ndarray:
+    """ARD Matern-5/2 kernel (the kernel Liang et al. found most robust)."""
     A = A / ls
     B = B / ls
     d2 = (A * A).sum(1)[:, None] + (B * B).sum(1)[None, :] - 2.0 * A @ B.T
-    return sf2 * np.exp(-0.5 * np.maximum(d2, 0.0))
+    r = SQRT5 * np.sqrt(np.maximum(d2, 0.0))
+    return sf2 * (1.0 + r + r * r / 3.0) * np.exp(-r)
 
 
 @dataclass
@@ -62,7 +60,7 @@ def fit_hyper(X: np.ndarray, y: np.ndarray, noise_var: float, rng: np.random.Gen
 
     def neg_log_post(theta):
         ls, sf2 = np.exp(theta[:d]), np.exp(theta[d])
-        Kxx = gaussian_kernel(X, X, ls, sf2) + (noise_var + 1e-6) * eye
+        Kxx = matern52(X, X, ls, sf2) + (noise_var + 1e-6) * eye
         try:
             L = np.linalg.cholesky(Kxx)
         except np.linalg.LinAlgError:
@@ -95,7 +93,7 @@ class GaussianBelief:
 
     @classmethod
     def prior(cls, X: np.ndarray, hp: GPHyper) -> "GaussianBelief":
-        K = gaussian_kernel(X, X, hp.ls, hp.sf2)
+        K = matern52(X, X, hp.ls, hp.sf2)
         K[np.diag_indices_from(K)] += 1e-8
         return cls(np.zeros(len(X)), K)
 

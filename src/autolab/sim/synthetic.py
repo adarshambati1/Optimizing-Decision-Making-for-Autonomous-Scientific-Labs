@@ -7,7 +7,7 @@ from __future__ import annotations
 import numpy as np
 
 from autolab.sim.datasets import Pool
-from autolab.sim.gp import gaussian_kernel
+from autolab.sim.gp import matern52
 
 
 def synthetic_pool(rng: np.random.Generator, hard: bool = False) -> Pool:
@@ -23,7 +23,7 @@ def synthetic_pool(rng: np.random.Generator, hard: bool = False) -> Pool:
     d = int(rng.integers(3, 6))
     X = rng.random((K, d))
     ls = np.exp(rng.uniform(np.log(0.08 if hard else 0.15), np.log(0.8), d))
-    C = gaussian_kernel(X, X, ls, 1.0)
+    C = matern52(X, X, ls, 1.0)
     C[np.diag_indices_from(C)] += 1e-6
     f = np.linalg.cholesky(C) @ rng.standard_normal(K)
     if hard:   # fraction of the objective's variance that has no structure in X

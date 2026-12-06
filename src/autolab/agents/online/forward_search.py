@@ -113,6 +113,8 @@ class ForwardSearchPolicy(Policy):
 
     def working_set(self, state):
         m, b = state.model, state.belief
+        if self.M >= len(b.mu):          # working set covers the pool: keep tested candidates too
+            return np.arange(len(b.mu))
         meas = state.measurable()
         ucb = np.where(meas, b.mu + 2.0 * np.sqrt(b.var), -np.inf)
         top_ucb = [i for i in np.argsort(-ucb)[: self.M] if np.isfinite(ucb[i])]

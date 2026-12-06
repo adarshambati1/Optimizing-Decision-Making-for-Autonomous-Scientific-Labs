@@ -34,7 +34,7 @@ def test_many_samples_converge_to_forward_search():
         ss = SparseSampling(m, np.random.default_rng(seed), n_samples=40_000, n_actions=3)
         for k in fs.actions(mu, Sig, av):
             a, b = fs.q(mu, Sig, av, int(k), 1), ss.q(mu, Sig, av, int(k), 1)
-            assert abs(a - b) < 3e-3, (seed, k, a, b)
+            assert abs(a - b) < 5e-3, (seed, k, a, b)   # Monte Carlo error; 3e-3 was ~2 SE
 
 
 def test_same_seed_same_campaign():
