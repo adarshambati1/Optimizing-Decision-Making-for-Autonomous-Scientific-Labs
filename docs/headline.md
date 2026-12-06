@@ -11,13 +11,13 @@ Code: `experiments/headline.py` (table, no new runs: reads `results/leaderboard/
 | Agent | Role | Net utility | vs one-step rule (z) | Holm p | Experiments | ms / decision |
 |---|---|---|---|---|---|---|
 | Forward search, depth 2 | planner | 0.300 | +0.022 (+1.3) | n.s. | 13.0 | 10 |
-| **One-step VOI rule (ours)** | one-step stopping | **0.277** | reference | | 13.0 | 5 |
+| **One-step VOI rule (ours)** | stopping rule | **0.277** | reference | | 13.0 | 5 |
 | Sparse sampling, depth 2 | planner | 0.274 | −0.003 (−0.2) | n.s. | 18.5 | 22 |
-| Cost-aware KG (rate tuned in hindsight) | one-step stopping | 0.269 | −0.009 (−0.5) | n.s. | 16.1 | 23 |
+| Cost-aware KG (rate tuned in hindsight) | stopping rule | 0.269 | −0.009 (−0.5) | n.s. | 16.1 | 23 |
 | MCTS, 200 simulations | planner | 0.259 | −0.018 (−1.1) | n.s. | 15.2 | 56 |
-| Pandora's Box stopping (Xie et al.) | one-step stopping | 0.241 | −0.037 (−2.9) | 0.019 | 22.9 | 5 |
+| Pandora's Box stopping (Xie et al.) | stopping rule | 0.241 | −0.037 (−2.9) | 0.019 | 22.9 | 5 |
 | Learned stopping gate | learned | 0.222 | −0.055 (−4.9) | < 0.001 | 25.5 | 3 |
-| UCB–LCB regret stopping (Makarova et al.; threshold tuned in hindsight) | one-step stopping | 0.213 | −0.064 (−4.8) | < 0.001 | 10.2 | 4 |
+| UCB–LCB regret stopping (Makarova et al.; threshold tuned in hindsight) | stopping rule | 0.213 | −0.064 (−4.8) | < 0.001 | 10.2 | 4 |
 | Knowledge gradient (never stops) | never stops | 0.017 | −0.260 (−16.0) | < 0.001 | 50 | 24 |
 | GP-EI (Liang et al.; never stops) | never stops | 0.011 | −0.266 (−17.1) | < 0.001 | 50 | 5 |
 

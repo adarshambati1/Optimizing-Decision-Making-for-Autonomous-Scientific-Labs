@@ -22,7 +22,7 @@ from autolab.paths import results  # noqa: E402
 RESULTS = results("headline")
 ROLES = {  # role -> (color, marker, legend label)
     "never stops": ("#257de0", "s", "Never stops (spends the budget)"),
-    "one-step stopping": ("#f47230", "o", "One-step stopping rule"),
+    "stopping rule": ("#f47230", "o", "Stopping rule"),
     "planner": ("#00b894", "^", "Look-ahead planner"),
     "learned": ("#f2a600", "D", "Learned stopper"),
 }

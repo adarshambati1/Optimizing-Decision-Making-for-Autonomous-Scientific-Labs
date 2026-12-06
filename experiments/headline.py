@@ -6,10 +6,10 @@ Agents are fixed in advance by role, not picked by score: one canonical configur
 idea, the same configurations the other studies use (sweep, robustness, estimated model).
 
     never stops        ei (Liang et al.'s method), kg (knowledge gradient picks)
-    one-step stopping  voi_rule (ours: one-step KG under the task reward), kg_stop_1 (cost-aware
+    stopping rule      voi_rule (ours: one-step KG under the task reward), kg_stop_1 (cost-aware
                        KG, exchange rate chosen in hindsight), pandora_stop (Xie et al. 2025),
-                       ucb_lcb_4 (regret-bound stopping, Makarova et al. 2022, threshold chosen in
-                       hindsight)
+                       ucb_lcb_4 (UCB-LCB regret bound, Makarova et al. 2022, threshold chosen in
+                       hindsight). All four pick with GP-EI or KG; only the stopping test differs.
     planners           fs2 (forward search), ss2 (sparse sampling), mcts
     learned            gate_hard_voi (the learned stopping gate)
 
@@ -36,10 +36,10 @@ REF = "voi_rule"
 AGENTS = {  # agent -> (role, label)
     "ei": ("never stops", "GP-EI (Liang et al.)"),
     "kg": ("never stops", "Knowledge gradient"),
-    "voi_rule": ("one-step stopping", "One-step VOI rule (ours)"),
-    "kg_stop_1": ("one-step stopping", "Cost-aware KG (lam tuned in hindsight)"),
-    "pandora_stop": ("one-step stopping", "Pandora's Box stopping (Xie et al.)"),
-    "ucb_lcb_4": ("one-step stopping", "UCB-LCB stopping (c in hindsight)"),
+    "voi_rule": ("stopping rule", "One-step VOI rule (ours)"),
+    "kg_stop_1": ("stopping rule", "Cost-aware KG (lam tuned in hindsight)"),
+    "pandora_stop": ("stopping rule", "Pandora's Box stopping (Xie et al.)"),
+    "ucb_lcb_4": ("stopping rule", "UCB-LCB stopping (c in hindsight)"),
     "fs2": ("planner", "Forward search, depth 2"),
     "ss2": ("planner", "Sparse sampling, depth 2"),
     "mcts": ("planner", "MCTS, 200 simulations"),
