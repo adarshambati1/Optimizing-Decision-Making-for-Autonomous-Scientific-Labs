@@ -19,9 +19,9 @@ DATASETS = ["p3ht", "perovskite", "crossed_barrel", "agnp"]
 DS_LABEL = {"p3ht": "P3HT/CNT", "perovskite": "Perovskite", "crossed_barrel": "Crossed Barrel", "agnp": "AgNP"}
 
 # family order used by every table and figure
-FAMILIES = ["One-Step Rule", "Planner", "Learned", "Never Stops"]
+FAMILIES = ["Stopping Rule", "Planner", "Learned", "Never Stops"]
 FAMILY_STYLE = {  # family -> (color, marker); the headline figure's palette
-    "One-Step Rule": ("#f47230", "o"),
+    "Stopping Rule": ("#f47230", "o"),
     "Planner": ("#00b894", "^"),
     "Learned": ("#f2a600", "D"),
     "Never Stops": ("#257de0", "s"),
@@ -29,10 +29,10 @@ FAMILY_STYLE = {  # family -> (color, marker); the headline figure's palette
 
 # agent -> (family, table name, short plot label), in display order within each family
 AGENTS = {
-    "voi_rule": ("One-Step Rule", "One-Step VOI Rule", "One-Step VOI"),
-    "kg_stop_1": ("One-Step Rule", "Cost-Aware Knowledge Gradient", "Cost-Aware KG"),
-    "pandora_stop": ("One-Step Rule", "Pandora's Box Stopping", "Pandora's Box"),
-    "ucb_lcb_4": ("One-Step Rule", "UCB-LCB Regret Stopping", "UCB-LCB"),
+    "voi_rule": ("Stopping Rule", "One-Step VOI Rule", "One-Step VOI"),
+    "kg_stop_1": ("Stopping Rule", "Cost-Aware Knowledge Gradient", "Cost-Aware KG"),
+    "pandora_stop": ("Stopping Rule", "Pandora's Box Stopping", "Pandora's Box"),
+    "ucb_lcb_4": ("Stopping Rule", "UCB-LCB Regret Stopping", "UCB-LCB"),
     "fs2": ("Planner", "Forward Search", "Forward Search"),
     "bb2": ("Planner", "Branch and Bound", "Branch and Bound"),
     "ss2": ("Planner", "Sparse Sampling", "Sparse Sampling"),
