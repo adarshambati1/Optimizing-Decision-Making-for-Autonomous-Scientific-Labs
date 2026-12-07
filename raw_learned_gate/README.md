@@ -4,7 +4,7 @@
 task's payoff model, and one version even reads our VOI ratio. Can a learner find good stopping
 from the GP belief alone?
 
-This is a side experiment. It changes nothing in the main experiment (`results_fail05/`,
+This is a side experiment, not part of the main results. It changes nothing in the main experiment (`results_fail05/`,
 `paper_figures/`, the catalogue, the leaderboard or the headline).
 
 ## The agent
