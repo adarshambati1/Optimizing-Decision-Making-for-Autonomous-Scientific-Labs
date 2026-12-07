@@ -1,4 +1,4 @@
-"""Shared setup for the Results and Analysis figures: the 9 main-table agents, their families, names, colors.
+"""Shared setup for the Results and Analysis figures: the 8 main-table agents, their families, names, colors.
 
 Every figure script in figure_*/ imports this. Sources (read only, never written):
     results_fail05/leaderboard/campaigns.csv   the 5% failure-rate rerun on current code (Figures 1, 2, 4)
@@ -20,11 +20,10 @@ DATASETS = ["p3ht", "perovskite", "crossed_barrel", "agnp"]
 DS_LABEL = {"p3ht": "P3HT/CNT", "perovskite": "Perovskite", "crossed_barrel": "Crossed Barrel", "agnp": "AgNP"}
 
 # family order used by every table and figure
-FAMILIES = ["GP-EI with Stopping Rule", "Planners", "Learned"]
-FAMILY_STYLE = {  # family -> (color, marker); the headline figure's palette
-    "GP-EI with Stopping Rule": ("#f47230", "o"),   # GP-EI picks; only the stopping rule differs
-    "Planners": ("#00b894", "^"),                   # lookahead search picks and stops
-    "Learned": ("#f2a600", "D"),                    # GP-EI picks; a trained gate stops
+FAMILIES = ["GP-EI with Stopping Rule", "Planners"]
+FAMILY_STYLE = {  # family -> (color, marker); Stanford cardinal red and Stanford green
+    "GP-EI with Stopping Rule": ("#B1040E", "o"),   # GP-EI picks; only the stopping rule differs
+    "Planners": ("#008566", "^"),                   # lookahead search picks and stops
 }
 
 # agent -> (family, table name, short plot label), in display order within each family.
@@ -39,7 +38,6 @@ AGENTS = {
     "bb2": ("Planners", "Branch and Bound", "Branch and Bound"),
     "ss2": ("Planners", "Sparse Sampling", "Sparse Sampling"),
     "mcts": ("Planners", "MCTS", "MCTS"),
-    "gate_hard_voi": ("Learned", "Learned Stopping Gate", "Learned Gate"),
 }
 FAMILY = {a: v[0] for a, v in AGENTS.items()}
 NAME = {a: v[1] for a, v in AGENTS.items()}
