@@ -1,0 +1,12 @@
+Agent,Family,P3HT/CNT,P3HT/CNT SE,Perovskite,Perovskite SE,Crossed Barrel,Crossed Barrel SE,AgNP,AgNP SE,Overall,Overall SE,Hit Rate (%)
+Branch and Bound,Planner,0.37,0.031,-0.058,0.01,0.318,0.032,0.588,0.023,0.304,0.013,50.5
+Forward Search,Planner,0.37,0.031,-0.058,0.01,0.318,0.032,0.588,0.023,0.304,0.013,50.5
+Cost-Aware Knowledge Gradient,Stopping Rule,0.329,0.031,-0.073,0.017,0.347,0.031,0.535,0.024,0.285,0.014,51.9
+Sparse Sampling,Planner,0.3,0.031,-0.115,0.008,0.321,0.031,0.614,0.02,0.28,0.013,53.5
+One-Step VOI Rule,Stopping Rule,0.372,0.031,-0.033,0.015,0.265,0.032,0.505,0.028,0.277,0.014,47.2
+MCTS,Planner,0.304,0.031,-0.065,0.009,0.309,0.032,0.528,0.025,0.269,0.014,48.6
+Learned Stopping Gate,Learned,0.359,0.034,-0.338,0.025,0.349,0.031,0.624,0.022,0.249,0.014,57.1
+Pandora's Box Stopping,Stopping Rule,0.316,0.03,-0.123,0.011,0.305,0.029,0.462,0.025,0.24,0.013,53.3
+UCB-LCB Regret Stopping,Stopping Rule,0.358,0.031,-0.032,0.013,0.113,0.027,0.436,0.029,0.219,0.013,38.0
+Knowledge Gradient,Never Stops,-0.006,0.031,-0.413,0.018,0.196,0.026,0.328,0.016,0.026,0.012,60.7
+GP-EI,Never Stops,0.005,0.031,-0.464,0.014,0.208,0.025,0.292,0.02,0.01,0.012,59.0

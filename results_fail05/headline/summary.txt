@@ -1,0 +1,22 @@
+Headline agents, default settings, 250 paired seeds x 4 datasets (from results/leaderboard/campaigns.csv).
+Differences are agent - voi_rule; p two-sided, Holm-corrected over the 9 overall comparisons (per-dataset columns: over all 36).
+
+agent                                  role                  net    ±se   vs one-step     Holm p        P3HT/CNT      Perovskite      Crossed ba            AgNP   exps  s/dec
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Forward search, depth 2                planner             0.304  0.013  +0.027 (+1.6) 0.417 n.s.   0.370 -0.00   -0.058 -0.02    0.318 +0.05    0.588 +0.08    12.8  0.012
+Cost-aware KG (lam tuned in hindsight) stopping rule       0.285  0.014  +0.007 (+0.5) 1.000 n.s.   0.329 -0.04   -0.073 -0.04    0.347 +0.08    0.535 +0.03    15.8  0.018
+Sparse sampling, depth 2               planner             0.280  0.013  +0.003 (+0.2) 1.000 n.s.   0.300 -0.07   -0.115 -0.08*   0.321 +0.06    0.614 +0.11*   18.2  0.024
+One-step VOI rule (ours)               stopping rule       0.277  0.014   (reference)                    0.372          -0.033           0.265           0.505   12.6  0.005
+MCTS, 200 simulations                  planner             0.269  0.014  -0.008 (-0.5) 1.000 n.s.   0.304 -0.07   -0.065 -0.03    0.309 +0.04    0.528 +0.02    14.8  0.073
+Learned stopping gate                  learned             0.249  0.014  -0.028 (-2.4) 0.072 n.s.   0.359 -0.01   -0.338 -0.31*   0.349 +0.08*   0.624 +0.12*   24.1  0.005
+Pandora's Box stopping (Xie et al.)    stopping rule       0.240  0.013  -0.037 (-3.0) 0.015    *   0.316 -0.06   -0.123 -0.09*   0.305 +0.04    0.462 -0.04    22.2  0.004
+UCB-LCB stopping (c in hindsight)      stopping rule       0.219  0.013  -0.058 (-4.4) <.001  ***   0.358 -0.01   -0.032 +0.00    0.113 -0.15*   0.436 -0.07*    9.3  0.004
+Knowledge gradient                     never stops         0.026  0.012  -0.251 (-16.0) <.001  ***  -0.006 -0.38*  -0.413 -0.38*   0.196 -0.07    0.328 -0.18*   50.0  0.019
+GP-EI (Liang et al.)                   never stops         0.010  0.012  -0.267 (-17.5) <.001  ***   0.005 -0.37*  -0.464 -0.43*   0.208 -0.06    0.292 -0.21*   50.0  0.006
+
+Per-dataset cells: mean net utility, then the difference vs the one-step rule (* = Holm p < 0.05).
+Stars in 'Holm p': * < 0.05, ** < 0.01, *** < 0.001, n.s. = not significant.
+
+Not significantly different from the one-step rule: Forward search, depth 2, Cost-aware KG (lam tuned in hindsight), Sparse sampling, depth 2, MCTS, 200 simulations, Learned stopping gate.
+Significantly worse: Pandora's Box stopping (Xie et al.), UCB-LCB stopping (c in hindsight), Knowledge gradient, GP-EI (Liang et al.).
+Significantly better: none.

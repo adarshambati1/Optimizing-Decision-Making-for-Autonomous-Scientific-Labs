@@ -1,0 +1,26 @@
+Held-out SYNTHETIC pools, 1000 seeds each
+
+pools        policy  net_utility  net_se  hit_target  abandon  n_measure    n
+ easy            ei        0.235   0.012       0.835    0.005     50.000 1000
+ easy     gate_easy        0.482   0.013       0.850    0.005     26.826 1000
+ easy gate_easy_voi        0.521   0.013       0.840    0.005     21.963 1000
+ easy     gate_hard        0.532   0.014       0.801    0.005     16.945 1000
+ easy gate_hard_voi        0.537   0.013       0.813    0.005     17.649 1000
+ easy      voi_rule        0.434   0.015       0.644    0.169     12.698 1000
+ hard            ei        0.051   0.015       0.649    0.022     50.000 1000
+ hard     gate_easy        0.168   0.017       0.657    0.021     39.091 1000
+ hard gate_easy_voi        0.230   0.017       0.655    0.021     32.671 1000
+ hard     gate_hard        0.278   0.017       0.640    0.021     26.367 1000
+ hard gate_hard_voi        0.282   0.017       0.642    0.020     26.154 1000
+ hard      voi_rule        0.251   0.015       0.468    0.246     14.191 1000
+
+Paired difference in net utility, gate - voi_rule (same synthetic pools):
+pools          gate   diff    se      z
+ easy     gate_easy  0.048 0.014  3.354
+ easy gate_easy_voi  0.087 0.013  6.530
+ easy     gate_hard  0.098 0.013  7.648
+ easy gate_hard_voi  0.103 0.012  8.665
+ hard     gate_easy -0.083 0.016 -5.067
+ hard gate_easy_voi -0.020 0.015 -1.324
+ hard     gate_hard  0.028 0.015  1.847
+ hard gate_hard_voi  0.032 0.014  2.239

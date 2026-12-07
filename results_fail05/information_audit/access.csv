@@ -1,0 +1,44 @@
+agent,family,decides,model_fields,state_fields,belief_fields,sec_per_decision,net_utility
+bb2,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, remaining","Sigma, mu, var",0.013472802109188504,0.32425000000000004
+bb3,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, remaining","Sigma, mu, var",0.25366489092508954,0.322625
+ei,baseline,plans while it runs,"commit_cost, payoff, tau","belief, measurable, model, tested","mu, var",0.00605825831492742,-0.031249999999999983
+fs1,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, remaining","Sigma, mu, var",0.004751443862915039,0.286125
+fs2,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, remaining","Sigma, mu, var",0.01675127347310384,0.32425000000000004
+fs2_ei,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, remaining, tested","Sigma, mu, var",0.014444338647942794,0.22137500000000002
+fs3,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, remaining","Sigma, mu, var",0.3257695958018303,0.322625
+fs3_ei,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, remaining, tested","Sigma, mu, var",0.31853673560767654,0.257125
+gate_easy,learned gate,fitted ahead of time,"budget, commit_cost, payoff, tau","belief, measurable, model, remaining, tested","mu, var",0.003784220843088059,0.13524999999999998
+gate_easy_voi,learned gate,fitted ahead of time,"budget, commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, remaining, tested","Sigma, mu, var",0.004623677432537079,0.192
+gate_hard,learned gate,fitted ahead of time,"budget, commit_cost, payoff, tau","belief, measurable, model, remaining, tested","mu, var",0.0029361488090621102,0.21625
+gate_hard_voi,learned gate,fitted ahead of time,"budget, commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, remaining, tested","Sigma, mu, var",0.004355420668919882,0.233
+kg,baseline,plans while it runs,"commit_cost, noise_var, payoff, tau","belief, measurable, model","Sigma, mu, var",0.008618220686912537,-0.0074999999999999815
+kg_stop_1,baseline,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model","Sigma, mu, var",0.00772448720779011,0.28112499999999996
+kg_voi,baseline,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model","Sigma, mu, var",0.010145222147305805,0.2745
+mcts,baseline,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining","mu, subset, var",0.11235424754215262,0.1635
+mcts_cem_default,tuned MCTS,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining","mu, subset, var",0.10893569673810687,0.1635
+mcts_cem_real,tuned MCTS,fitted ahead of time,"budget, commit_cost, cost, fail_prob, min_fit_points, noise_var, outlier_prob, outlier_var, payoff, refit_every, tau","belief, measurable, model, remaining, spent","mu, subset, var",0.10356675386428833,0.23712499999999997
+mcts_cem_synthetic,tuned MCTS,fitted ahead of time,"budget, commit_cost, cost, fail_prob, min_fit_points, noise_var, outlier_prob, outlier_var, payoff, refit_every, tau","belief, measurable, model, remaining, spent","mu, subset, var",0.1357816117150443,0.262125
+mcts_ei,picker x stopper,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining, tested","mu, subset, var",0.11540334671735764,0.21025
+mcts_greedy,picker x stopper,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining","mu, subset, var",0.12731739643848305,0.178
+mcts_mcts,picker x stopper,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining","mu, subset, var",0.11143678426742554,0.1635
+mcts_quantile,picker x stopper,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining","mu, subset, var",0.1140894333521525,0.26912499999999995
+mcts_thompson,picker x stopper,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining","Sigma, mu, subset, var",0.10894234162388426,0.193125
+mcts_ucb1,picker x stopper,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, obs, remaining","mu, subset, var",0.0965685745080312,0.00649999999999999
+never_ei,picker x stopper,plans while it runs,"commit_cost, payoff, tau","belief, measurable, model, tested","mu, var",0.005737769107023875,-0.031249999999999983
+never_greedy,picker x stopper,plans while it runs,"commit_cost, payoff, tau","belief, measurable, model","mu, var",0.0054601480563481655,-0.02124999999999998
+never_quantile,picker x stopper,plans while it runs,"commit_cost, payoff, tau","belief, measurable, model","mu, var",0.00500906507174174,-0.05124999999999998
+never_thompson,picker x stopper,plans while it runs,"commit_cost, payoff, tau","belief, measurable, model","Sigma, mu, var",0.006094031035900116,-0.10624999999999998
+never_ucb1,picker x stopper,plans while it runs,"commit_cost, noise_var, payoff, tau","belief, measurable, model, obs","mu, var",0.00566689670085907,-0.11999999999999997
+pandora_stop,baseline,plans while it runs,"commit_cost, cost, payoff, tau","belief, measurable, model, tested","mu, var",0.004091142188935052,0.23199999999999998
+ss2,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining","Sigma, mu, var",0.035916740244085144,0.24362499999999998
+ss2_ei,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining, tested","Sigma, mu, var",0.03611951404147678,0.25149999999999995
+ss2_m3,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining","Sigma, mu, var",0.01089706804071154,0.305125
+ss3,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining","Sigma, mu, var",0.33363238247958094,0.26549999999999996
+ss3_ei,online planner,plans while it runs,"commit_cost, cost, fail_prob, noise_var, outlier_prob, outlier_var, payoff, tau","belief, measurable, model, remaining, tested","Sigma, mu, var",0.3380780085921288,0.27362499999999995
+ucb_lcb_4,baseline,plans while it runs,"commit_cost, noise_var, payoff, tau","belief, measurable, model, tested","mu, var",0.004236926635106405,0.19825
+voi_ei,picker x stopper,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, tested","Sigma, mu, var",0.004197947562686981,0.22137500000000002
+voi_greedy,picker x stopper,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model","Sigma, mu, var",0.004725115639822823,0.202625
+voi_quantile,picker x stopper,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model","Sigma, mu, var",0.004606353385107858,0.230375
+voi_rule,baseline,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, tested","Sigma, mu, var",0.004442200064659119,0.22137500000000002
+voi_thompson,picker x stopper,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model","Sigma, mu, var",0.004827566821165759,0.11549999999999998
+voi_ucb1,picker x stopper,plans while it runs,"commit_cost, cost, fail_prob, noise_var, payoff, tau","belief, measurable, model, obs","Sigma, mu, var",0.004755908886093331,0.072125

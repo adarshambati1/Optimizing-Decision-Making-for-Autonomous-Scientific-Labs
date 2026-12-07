@@ -1,0 +1,21 @@
+AgNP, default settings, 250 paired seeds. 'real' = readings drawn from the recipe's own recorded repeats.
+
+               gaussian  gaussian_se  real  real_se  real_minus_gaussian     z  rank_gaussian  rank_real  experiments_gaussian  experiments_real  hit_gaussian  hit_real
+agent                                                                                                                                                                   
+gate_hard_voi     0.624        0.022 0.747    0.010                0.122 4.973              1          1                13.156            12.920         0.856     0.976
+fs2               0.588        0.023 0.709    0.011                0.121 5.013              3          2                13.980            15.496         0.824     0.960
+ss2               0.614        0.020 0.678    0.012                0.064 2.826              2          3                16.120            18.204         0.872     0.956
+mcts              0.528        0.025 0.649    0.017                0.121 3.984              4          4                15.000            15.840         0.768     0.900
+voi_rule          0.505        0.028 0.618    0.021                0.113 3.641              5          5                11.724            12.976         0.708     0.832
+pandora_stop      0.462        0.025 0.521    0.018                0.060 2.102              6          6                18.780            24.180         0.736     0.848
+ei                0.292        0.020 0.400    0.000                0.108 5.491              7          7                50.000            50.000         0.892     1.000
+
+Spearman rank correlation of agents, Gaussian vs real noise: 0.96
+
+Paired difference vs voi_rule (agent - voi_rule):
+  gaussian ei -0.213 (z -7.7)  fs2 +0.083 (z +2.6)  gate_hard_voi +0.119 (z +6.1)  mcts +0.023 (z +0.7)  pandora_stop -0.043 (z -2.8)  ss2 +0.109 (z +3.5)
+  real     ei -0.218 (z -10.2)  fs2 +0.091 (z +4.4)  gate_hard_voi +0.129 (z +6.7)  mcts +0.031 (z +1.4)  pandora_stop -0.096 (z -11.1)  ss2 +0.061 (z +2.8)
+
+Paired difference vs mcts (agent - mcts):
+  gaussian ei -0.236 (z -8.1)  fs2 +0.060 (z +2.0)  gate_hard_voi +0.096 (z +3.2)  pandora_stop -0.066 (z -2.2)  ss2 +0.086 (z +3.1)  voi_rule -0.023 (z -0.7)
+  real     ei -0.249 (z -14.4)  fs2 +0.060 (z +3.1)  gate_hard_voi +0.098 (z +5.0)  pandora_stop -0.127 (z -6.5)  ss2 +0.030 (z +1.5)  voi_rule -0.031 (z -1.4)

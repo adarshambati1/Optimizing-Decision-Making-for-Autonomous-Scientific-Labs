@@ -103,9 +103,17 @@ and has a matching `experiments/plots/<study>.py`.
 
 ## Results status
 
-- **The saved results in `results/` predate three code fixes.** An outside review found five
-  issues, all confirmed and fixed (details: [docs/simulator_changes.md](docs/simulator_changes.md)
-  for the simulator):
+- **Main results: Matern-5/2 kernel, 10% failure rate.** Matern-5/2 with one lengthscale per
+  feature is the kernel the project has used from the start, following Liang et al. (2021).
+- **Kernel robustness.** A 250-seed check with the Gaussian kernel (ADM eq. 8.6) at 10%
+  failures gave the same conclusions. Stopping gain of the one-step rule over GP-EI: +0.27
+  (Matern) vs +0.29 (Gaussian). Picker effect (KG − EI): +0.006 vs +0.005, not significant.
+- **Failure-rate check.** None of the datasets record failed runs, so the failure rate is an
+  assumption. A full rerun at 5% failures (Matern) is in `results_fail05/`. Conclusions are
+  unchanged: stopping gain +0.27 at both rates, picker effect not significant at both. The
+  sweep covers 0–40%.
+- **The saved results in `results/` predate three code fixes.** An outside review found five issues, all confirmed and fixed
+  (details: [docs/simulator_changes.md](docs/simulator_changes.md) for the simulator):
   1. the GP refit order in the simulator. Measured impact on GP-EI, MCTS and the one-step
      rule: every change within noise (|z| ≤ 1.8).
   2. tie-breaking between equivalent offline solvers
@@ -113,7 +121,7 @@ and has a matching `experiments/plots/<study>.py`.
   4. a leaky train/test split, which was never used and is now disabled in
      `experiments/explore_data.py`
   5. overstated write-up claims
-- **A full rerun is pending.** Rankings and conclusions are not expected to change.
+- **A full rerun of `results/` is pending.** Rankings and conclusions are not expected to change.
 - **The repo was reorganized by function** (from per-person folders). A golden snapshot of
   about 580 exact outputs, recorded with the old code, is reproduced bit for bit by the new
   code (now archived in `sunsetted_models/golden_snapshot/`). 11 of 14 figures regenerate byte-identical to the committed

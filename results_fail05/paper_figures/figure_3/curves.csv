@@ -1,0 +1,2201 @@
+Agent,Family,Dataset,Experiments,Best Guess Top 5% (%)
+Branch and Bound,Planner,AgNP,1,0.0
+Branch and Bound,Planner,AgNP,2,0.0
+Branch and Bound,Planner,AgNP,3,10.8
+Branch and Bound,Planner,AgNP,4,13.2
+Branch and Bound,Planner,AgNP,5,16.0
+Branch and Bound,Planner,AgNP,6,19.2
+Branch and Bound,Planner,AgNP,7,25.6
+Branch and Bound,Planner,AgNP,8,30.0
+Branch and Bound,Planner,AgNP,9,32.4
+Branch and Bound,Planner,AgNP,10,36.8
+Branch and Bound,Planner,AgNP,11,41.2
+Branch and Bound,Planner,AgNP,12,47.6
+Branch and Bound,Planner,AgNP,13,51.6
+Branch and Bound,Planner,AgNP,14,56.0
+Branch and Bound,Planner,AgNP,15,60.8
+Branch and Bound,Planner,AgNP,16,64.4
+Branch and Bound,Planner,AgNP,17,67.2
+Branch and Bound,Planner,AgNP,18,69.2
+Branch and Bound,Planner,AgNP,19,71.2
+Branch and Bound,Planner,AgNP,20,73.6
+Branch and Bound,Planner,AgNP,21,76.0
+Branch and Bound,Planner,AgNP,22,77.2
+Branch and Bound,Planner,AgNP,23,77.2
+Branch and Bound,Planner,AgNP,24,78.0
+Branch and Bound,Planner,AgNP,25,79.2
+Branch and Bound,Planner,AgNP,26,79.6
+Branch and Bound,Planner,AgNP,27,79.6
+Branch and Bound,Planner,AgNP,28,81.6
+Branch and Bound,Planner,AgNP,29,82.4
+Branch and Bound,Planner,AgNP,30,84.4
+Branch and Bound,Planner,AgNP,31,84.8
+Branch and Bound,Planner,AgNP,32,85.6
+Branch and Bound,Planner,AgNP,33,85.6
+Branch and Bound,Planner,AgNP,34,85.6
+Branch and Bound,Planner,AgNP,35,86.0
+Branch and Bound,Planner,AgNP,36,86.0
+Branch and Bound,Planner,AgNP,37,86.4
+Branch and Bound,Planner,AgNP,38,86.4
+Branch and Bound,Planner,AgNP,39,86.8
+Branch and Bound,Planner,AgNP,40,87.2
+Branch and Bound,Planner,AgNP,41,87.6
+Branch and Bound,Planner,AgNP,42,87.6
+Branch and Bound,Planner,AgNP,43,88.0
+Branch and Bound,Planner,AgNP,44,88.4
+Branch and Bound,Planner,AgNP,45,88.4
+Branch and Bound,Planner,AgNP,46,88.4
+Branch and Bound,Planner,AgNP,47,88.8
+Branch and Bound,Planner,AgNP,48,88.8
+Branch and Bound,Planner,AgNP,49,88.8
+Branch and Bound,Planner,AgNP,50,89.2
+Branch and Bound,Planner,Crossed Barrel,1,0.0
+Branch and Bound,Planner,Crossed Barrel,2,0.0
+Branch and Bound,Planner,Crossed Barrel,3,2.8
+Branch and Bound,Planner,Crossed Barrel,4,4.4
+Branch and Bound,Planner,Crossed Barrel,5,8.0
+Branch and Bound,Planner,Crossed Barrel,6,11.2
+Branch and Bound,Planner,Crossed Barrel,7,12.8
+Branch and Bound,Planner,Crossed Barrel,8,14.0
+Branch and Bound,Planner,Crossed Barrel,9,15.2
+Branch and Bound,Planner,Crossed Barrel,10,17.6
+Branch and Bound,Planner,Crossed Barrel,11,19.2
+Branch and Bound,Planner,Crossed Barrel,12,22.0
+Branch and Bound,Planner,Crossed Barrel,13,26.0
+Branch and Bound,Planner,Crossed Barrel,14,28.0
+Branch and Bound,Planner,Crossed Barrel,15,29.6
+Branch and Bound,Planner,Crossed Barrel,16,31.6
+Branch and Bound,Planner,Crossed Barrel,17,33.2
+Branch and Bound,Planner,Crossed Barrel,18,34.4
+Branch and Bound,Planner,Crossed Barrel,19,35.6
+Branch and Bound,Planner,Crossed Barrel,20,37.6
+Branch and Bound,Planner,Crossed Barrel,21,39.2
+Branch and Bound,Planner,Crossed Barrel,22,42.0
+Branch and Bound,Planner,Crossed Barrel,23,43.6
+Branch and Bound,Planner,Crossed Barrel,24,44.4
+Branch and Bound,Planner,Crossed Barrel,25,47.2
+Branch and Bound,Planner,Crossed Barrel,26,50.0
+Branch and Bound,Planner,Crossed Barrel,27,51.6
+Branch and Bound,Planner,Crossed Barrel,28,53.6
+Branch and Bound,Planner,Crossed Barrel,29,55.2
+Branch and Bound,Planner,Crossed Barrel,30,55.6
+Branch and Bound,Planner,Crossed Barrel,31,58.4
+Branch and Bound,Planner,Crossed Barrel,32,59.6
+Branch and Bound,Planner,Crossed Barrel,33,62.4
+Branch and Bound,Planner,Crossed Barrel,34,62.8
+Branch and Bound,Planner,Crossed Barrel,35,64.0
+Branch and Bound,Planner,Crossed Barrel,36,65.2
+Branch and Bound,Planner,Crossed Barrel,37,66.0
+Branch and Bound,Planner,Crossed Barrel,38,66.8
+Branch and Bound,Planner,Crossed Barrel,39,66.8
+Branch and Bound,Planner,Crossed Barrel,40,68.0
+Branch and Bound,Planner,Crossed Barrel,41,68.8
+Branch and Bound,Planner,Crossed Barrel,42,68.8
+Branch and Bound,Planner,Crossed Barrel,43,70.0
+Branch and Bound,Planner,Crossed Barrel,44,70.8
+Branch and Bound,Planner,Crossed Barrel,45,72.0
+Branch and Bound,Planner,Crossed Barrel,46,74.0
+Branch and Bound,Planner,Crossed Barrel,47,74.4
+Branch and Bound,Planner,Crossed Barrel,48,76.0
+Branch and Bound,Planner,Crossed Barrel,49,77.2
+Branch and Bound,Planner,Crossed Barrel,50,78.0
+Branch and Bound,Planner,P3HT/CNT,1,0.0
+Branch and Bound,Planner,P3HT/CNT,2,0.0
+Branch and Bound,Planner,P3HT/CNT,3,8.8
+Branch and Bound,Planner,P3HT/CNT,4,10.0
+Branch and Bound,Planner,P3HT/CNT,5,12.4
+Branch and Bound,Planner,P3HT/CNT,6,15.6
+Branch and Bound,Planner,P3HT/CNT,7,17.2
+Branch and Bound,Planner,P3HT/CNT,8,19.6
+Branch and Bound,Planner,P3HT/CNT,9,21.6
+Branch and Bound,Planner,P3HT/CNT,10,23.2
+Branch and Bound,Planner,P3HT/CNT,11,24.4
+Branch and Bound,Planner,P3HT/CNT,12,27.2
+Branch and Bound,Planner,P3HT/CNT,13,28.4
+Branch and Bound,Planner,P3HT/CNT,14,30.4
+Branch and Bound,Planner,P3HT/CNT,15,33.2
+Branch and Bound,Planner,P3HT/CNT,16,34.4
+Branch and Bound,Planner,P3HT/CNT,17,35.2
+Branch and Bound,Planner,P3HT/CNT,18,38.4
+Branch and Bound,Planner,P3HT/CNT,19,38.4
+Branch and Bound,Planner,P3HT/CNT,20,39.2
+Branch and Bound,Planner,P3HT/CNT,21,39.6
+Branch and Bound,Planner,P3HT/CNT,22,41.2
+Branch and Bound,Planner,P3HT/CNT,23,42.4
+Branch and Bound,Planner,P3HT/CNT,24,42.4
+Branch and Bound,Planner,P3HT/CNT,25,43.2
+Branch and Bound,Planner,P3HT/CNT,26,43.6
+Branch and Bound,Planner,P3HT/CNT,27,44.4
+Branch and Bound,Planner,P3HT/CNT,28,45.6
+Branch and Bound,Planner,P3HT/CNT,29,45.6
+Branch and Bound,Planner,P3HT/CNT,30,46.4
+Branch and Bound,Planner,P3HT/CNT,31,46.4
+Branch and Bound,Planner,P3HT/CNT,32,46.8
+Branch and Bound,Planner,P3HT/CNT,33,46.8
+Branch and Bound,Planner,P3HT/CNT,34,46.8
+Branch and Bound,Planner,P3HT/CNT,35,47.2
+Branch and Bound,Planner,P3HT/CNT,36,47.2
+Branch and Bound,Planner,P3HT/CNT,37,48.4
+Branch and Bound,Planner,P3HT/CNT,38,48.8
+Branch and Bound,Planner,P3HT/CNT,39,48.8
+Branch and Bound,Planner,P3HT/CNT,40,49.2
+Branch and Bound,Planner,P3HT/CNT,41,49.6
+Branch and Bound,Planner,P3HT/CNT,42,49.6
+Branch and Bound,Planner,P3HT/CNT,43,49.6
+Branch and Bound,Planner,P3HT/CNT,44,50.8
+Branch and Bound,Planner,P3HT/CNT,45,51.2
+Branch and Bound,Planner,P3HT/CNT,46,51.6
+Branch and Bound,Planner,P3HT/CNT,47,52.4
+Branch and Bound,Planner,P3HT/CNT,48,53.2
+Branch and Bound,Planner,P3HT/CNT,49,53.6
+Branch and Bound,Planner,P3HT/CNT,50,54.8
+Branch and Bound,Planner,Perovskite,1,0.0
+Branch and Bound,Planner,Perovskite,2,0.0
+Branch and Bound,Planner,Perovskite,3,0.0
+Branch and Bound,Planner,Perovskite,4,0.0
+Branch and Bound,Planner,Perovskite,5,0.0
+Branch and Bound,Planner,Perovskite,6,0.0
+Branch and Bound,Planner,Perovskite,7,0.0
+Branch and Bound,Planner,Perovskite,8,0.0
+Branch and Bound,Planner,Perovskite,9,0.0
+Branch and Bound,Planner,Perovskite,10,0.0
+Branch and Bound,Planner,Perovskite,11,0.0
+Branch and Bound,Planner,Perovskite,12,0.0
+Branch and Bound,Planner,Perovskite,13,0.0
+Branch and Bound,Planner,Perovskite,14,0.0
+Branch and Bound,Planner,Perovskite,15,0.0
+Branch and Bound,Planner,Perovskite,16,0.0
+Branch and Bound,Planner,Perovskite,17,0.0
+Branch and Bound,Planner,Perovskite,18,0.0
+Branch and Bound,Planner,Perovskite,19,0.0
+Branch and Bound,Planner,Perovskite,20,0.4
+Branch and Bound,Planner,Perovskite,21,0.4
+Branch and Bound,Planner,Perovskite,22,0.4
+Branch and Bound,Planner,Perovskite,23,0.4
+Branch and Bound,Planner,Perovskite,24,0.8
+Branch and Bound,Planner,Perovskite,25,0.8
+Branch and Bound,Planner,Perovskite,26,0.8
+Branch and Bound,Planner,Perovskite,27,0.8
+Branch and Bound,Planner,Perovskite,28,0.8
+Branch and Bound,Planner,Perovskite,29,0.8
+Branch and Bound,Planner,Perovskite,30,0.8
+Branch and Bound,Planner,Perovskite,31,1.2
+Branch and Bound,Planner,Perovskite,32,1.2
+Branch and Bound,Planner,Perovskite,33,1.2
+Branch and Bound,Planner,Perovskite,34,1.2
+Branch and Bound,Planner,Perovskite,35,1.2
+Branch and Bound,Planner,Perovskite,36,1.6
+Branch and Bound,Planner,Perovskite,37,1.6
+Branch and Bound,Planner,Perovskite,38,2.0
+Branch and Bound,Planner,Perovskite,39,2.0
+Branch and Bound,Planner,Perovskite,40,2.0
+Branch and Bound,Planner,Perovskite,41,2.0
+Branch and Bound,Planner,Perovskite,42,2.0
+Branch and Bound,Planner,Perovskite,43,2.0
+Branch and Bound,Planner,Perovskite,44,2.8
+Branch and Bound,Planner,Perovskite,45,3.2
+Branch and Bound,Planner,Perovskite,46,3.2
+Branch and Bound,Planner,Perovskite,47,3.6
+Branch and Bound,Planner,Perovskite,48,4.0
+Branch and Bound,Planner,Perovskite,49,4.0
+Branch and Bound,Planner,Perovskite,50,4.0
+GP-EI,Never Stops,AgNP,1,0.0
+GP-EI,Never Stops,AgNP,2,0.0
+GP-EI,Never Stops,AgNP,3,15.6
+GP-EI,Never Stops,AgNP,4,19.6
+GP-EI,Never Stops,AgNP,5,23.2
+GP-EI,Never Stops,AgNP,6,28.0
+GP-EI,Never Stops,AgNP,7,31.2
+GP-EI,Never Stops,AgNP,8,34.0
+GP-EI,Never Stops,AgNP,9,38.0
+GP-EI,Never Stops,AgNP,10,41.2
+GP-EI,Never Stops,AgNP,11,47.2
+GP-EI,Never Stops,AgNP,12,50.4
+GP-EI,Never Stops,AgNP,13,53.2
+GP-EI,Never Stops,AgNP,14,55.6
+GP-EI,Never Stops,AgNP,15,59.2
+GP-EI,Never Stops,AgNP,16,62.0
+GP-EI,Never Stops,AgNP,17,64.0
+GP-EI,Never Stops,AgNP,18,66.4
+GP-EI,Never Stops,AgNP,19,67.2
+GP-EI,Never Stops,AgNP,20,68.8
+GP-EI,Never Stops,AgNP,21,70.8
+GP-EI,Never Stops,AgNP,22,72.4
+GP-EI,Never Stops,AgNP,23,73.2
+GP-EI,Never Stops,AgNP,24,74.8
+GP-EI,Never Stops,AgNP,25,75.2
+GP-EI,Never Stops,AgNP,26,76.4
+GP-EI,Never Stops,AgNP,27,76.8
+GP-EI,Never Stops,AgNP,28,77.6
+GP-EI,Never Stops,AgNP,29,78.0
+GP-EI,Never Stops,AgNP,30,78.0
+GP-EI,Never Stops,AgNP,31,79.2
+GP-EI,Never Stops,AgNP,32,81.6
+GP-EI,Never Stops,AgNP,33,82.4
+GP-EI,Never Stops,AgNP,34,82.8
+GP-EI,Never Stops,AgNP,35,83.6
+GP-EI,Never Stops,AgNP,36,83.6
+GP-EI,Never Stops,AgNP,37,84.4
+GP-EI,Never Stops,AgNP,38,84.8
+GP-EI,Never Stops,AgNP,39,85.6
+GP-EI,Never Stops,AgNP,40,85.6
+GP-EI,Never Stops,AgNP,41,86.0
+GP-EI,Never Stops,AgNP,42,86.4
+GP-EI,Never Stops,AgNP,43,86.8
+GP-EI,Never Stops,AgNP,44,86.8
+GP-EI,Never Stops,AgNP,45,87.2
+GP-EI,Never Stops,AgNP,46,87.6
+GP-EI,Never Stops,AgNP,47,88.0
+GP-EI,Never Stops,AgNP,48,88.4
+GP-EI,Never Stops,AgNP,49,88.4
+GP-EI,Never Stops,AgNP,50,89.2
+GP-EI,Never Stops,Crossed Barrel,1,0.0
+GP-EI,Never Stops,Crossed Barrel,2,0.0
+GP-EI,Never Stops,Crossed Barrel,3,1.6
+GP-EI,Never Stops,Crossed Barrel,4,3.6
+GP-EI,Never Stops,Crossed Barrel,5,6.0
+GP-EI,Never Stops,Crossed Barrel,6,8.8
+GP-EI,Never Stops,Crossed Barrel,7,10.8
+GP-EI,Never Stops,Crossed Barrel,8,12.4
+GP-EI,Never Stops,Crossed Barrel,9,14.0
+GP-EI,Never Stops,Crossed Barrel,10,16.0
+GP-EI,Never Stops,Crossed Barrel,11,17.6
+GP-EI,Never Stops,Crossed Barrel,12,19.6
+GP-EI,Never Stops,Crossed Barrel,13,22.4
+GP-EI,Never Stops,Crossed Barrel,14,22.4
+GP-EI,Never Stops,Crossed Barrel,15,25.2
+GP-EI,Never Stops,Crossed Barrel,16,29.2
+GP-EI,Never Stops,Crossed Barrel,17,30.8
+GP-EI,Never Stops,Crossed Barrel,18,32.0
+GP-EI,Never Stops,Crossed Barrel,19,32.8
+GP-EI,Never Stops,Crossed Barrel,20,34.8
+GP-EI,Never Stops,Crossed Barrel,21,37.6
+GP-EI,Never Stops,Crossed Barrel,22,38.0
+GP-EI,Never Stops,Crossed Barrel,23,39.6
+GP-EI,Never Stops,Crossed Barrel,24,42.0
+GP-EI,Never Stops,Crossed Barrel,25,43.2
+GP-EI,Never Stops,Crossed Barrel,26,45.2
+GP-EI,Never Stops,Crossed Barrel,27,47.6
+GP-EI,Never Stops,Crossed Barrel,28,49.2
+GP-EI,Never Stops,Crossed Barrel,29,51.6
+GP-EI,Never Stops,Crossed Barrel,30,52.4
+GP-EI,Never Stops,Crossed Barrel,31,53.6
+GP-EI,Never Stops,Crossed Barrel,32,54.8
+GP-EI,Never Stops,Crossed Barrel,33,56.0
+GP-EI,Never Stops,Crossed Barrel,34,57.2
+GP-EI,Never Stops,Crossed Barrel,35,58.8
+GP-EI,Never Stops,Crossed Barrel,36,59.2
+GP-EI,Never Stops,Crossed Barrel,37,59.6
+GP-EI,Never Stops,Crossed Barrel,38,61.2
+GP-EI,Never Stops,Crossed Barrel,39,61.6
+GP-EI,Never Stops,Crossed Barrel,40,62.4
+GP-EI,Never Stops,Crossed Barrel,41,66.0
+GP-EI,Never Stops,Crossed Barrel,42,67.6
+GP-EI,Never Stops,Crossed Barrel,43,68.8
+GP-EI,Never Stops,Crossed Barrel,44,70.8
+GP-EI,Never Stops,Crossed Barrel,45,71.6
+GP-EI,Never Stops,Crossed Barrel,46,74.0
+GP-EI,Never Stops,Crossed Barrel,47,75.2
+GP-EI,Never Stops,Crossed Barrel,48,76.8
+GP-EI,Never Stops,Crossed Barrel,49,79.2
+GP-EI,Never Stops,Crossed Barrel,50,80.8
+GP-EI,Never Stops,P3HT/CNT,1,0.0
+GP-EI,Never Stops,P3HT/CNT,2,0.0
+GP-EI,Never Stops,P3HT/CNT,3,10.0
+GP-EI,Never Stops,P3HT/CNT,4,13.2
+GP-EI,Never Stops,P3HT/CNT,5,16.8
+GP-EI,Never Stops,P3HT/CNT,6,19.6
+GP-EI,Never Stops,P3HT/CNT,7,22.8
+GP-EI,Never Stops,P3HT/CNT,8,24.0
+GP-EI,Never Stops,P3HT/CNT,9,25.6
+GP-EI,Never Stops,P3HT/CNT,10,26.8
+GP-EI,Never Stops,P3HT/CNT,11,28.8
+GP-EI,Never Stops,P3HT/CNT,12,29.6
+GP-EI,Never Stops,P3HT/CNT,13,32.0
+GP-EI,Never Stops,P3HT/CNT,14,33.2
+GP-EI,Never Stops,P3HT/CNT,15,33.6
+GP-EI,Never Stops,P3HT/CNT,16,34.8
+GP-EI,Never Stops,P3HT/CNT,17,36.0
+GP-EI,Never Stops,P3HT/CNT,18,36.4
+GP-EI,Never Stops,P3HT/CNT,19,37.2
+GP-EI,Never Stops,P3HT/CNT,20,39.2
+GP-EI,Never Stops,P3HT/CNT,21,39.6
+GP-EI,Never Stops,P3HT/CNT,22,40.4
+GP-EI,Never Stops,P3HT/CNT,23,40.8
+GP-EI,Never Stops,P3HT/CNT,24,41.2
+GP-EI,Never Stops,P3HT/CNT,25,42.4
+GP-EI,Never Stops,P3HT/CNT,26,43.6
+GP-EI,Never Stops,P3HT/CNT,27,44.4
+GP-EI,Never Stops,P3HT/CNT,28,45.2
+GP-EI,Never Stops,P3HT/CNT,29,45.6
+GP-EI,Never Stops,P3HT/CNT,30,46.8
+GP-EI,Never Stops,P3HT/CNT,31,48.0
+GP-EI,Never Stops,P3HT/CNT,32,48.8
+GP-EI,Never Stops,P3HT/CNT,33,48.8
+GP-EI,Never Stops,P3HT/CNT,34,49.2
+GP-EI,Never Stops,P3HT/CNT,35,50.0
+GP-EI,Never Stops,P3HT/CNT,36,50.8
+GP-EI,Never Stops,P3HT/CNT,37,51.2
+GP-EI,Never Stops,P3HT/CNT,38,51.6
+GP-EI,Never Stops,P3HT/CNT,39,52.4
+GP-EI,Never Stops,P3HT/CNT,40,53.2
+GP-EI,Never Stops,P3HT/CNT,41,53.6
+GP-EI,Never Stops,P3HT/CNT,42,54.0
+GP-EI,Never Stops,P3HT/CNT,43,54.8
+GP-EI,Never Stops,P3HT/CNT,44,56.0
+GP-EI,Never Stops,P3HT/CNT,45,57.2
+GP-EI,Never Stops,P3HT/CNT,46,58.0
+GP-EI,Never Stops,P3HT/CNT,47,59.2
+GP-EI,Never Stops,P3HT/CNT,48,59.6
+GP-EI,Never Stops,P3HT/CNT,49,60.0
+GP-EI,Never Stops,P3HT/CNT,50,60.4
+GP-EI,Never Stops,Perovskite,1,0.0
+GP-EI,Never Stops,Perovskite,2,0.0
+GP-EI,Never Stops,Perovskite,3,0.0
+GP-EI,Never Stops,Perovskite,4,0.0
+GP-EI,Never Stops,Perovskite,5,0.0
+GP-EI,Never Stops,Perovskite,6,0.0
+GP-EI,Never Stops,Perovskite,7,0.0
+GP-EI,Never Stops,Perovskite,8,0.0
+GP-EI,Never Stops,Perovskite,9,0.0
+GP-EI,Never Stops,Perovskite,10,0.0
+GP-EI,Never Stops,Perovskite,11,0.0
+GP-EI,Never Stops,Perovskite,12,0.0
+GP-EI,Never Stops,Perovskite,13,0.0
+GP-EI,Never Stops,Perovskite,14,0.4
+GP-EI,Never Stops,Perovskite,15,0.4
+GP-EI,Never Stops,Perovskite,16,0.8
+GP-EI,Never Stops,Perovskite,17,0.8
+GP-EI,Never Stops,Perovskite,18,0.8
+GP-EI,Never Stops,Perovskite,19,0.8
+GP-EI,Never Stops,Perovskite,20,0.8
+GP-EI,Never Stops,Perovskite,21,1.2
+GP-EI,Never Stops,Perovskite,22,1.6
+GP-EI,Never Stops,Perovskite,23,1.6
+GP-EI,Never Stops,Perovskite,24,1.6
+GP-EI,Never Stops,Perovskite,25,2.0
+GP-EI,Never Stops,Perovskite,26,2.0
+GP-EI,Never Stops,Perovskite,27,2.0
+GP-EI,Never Stops,Perovskite,28,2.0
+GP-EI,Never Stops,Perovskite,29,2.0
+GP-EI,Never Stops,Perovskite,30,2.0
+GP-EI,Never Stops,Perovskite,31,2.0
+GP-EI,Never Stops,Perovskite,32,2.0
+GP-EI,Never Stops,Perovskite,33,2.0
+GP-EI,Never Stops,Perovskite,34,2.0
+GP-EI,Never Stops,Perovskite,35,2.4
+GP-EI,Never Stops,Perovskite,36,2.4
+GP-EI,Never Stops,Perovskite,37,2.8
+GP-EI,Never Stops,Perovskite,38,2.8
+GP-EI,Never Stops,Perovskite,39,3.2
+GP-EI,Never Stops,Perovskite,40,4.0
+GP-EI,Never Stops,Perovskite,41,4.0
+GP-EI,Never Stops,Perovskite,42,4.0
+GP-EI,Never Stops,Perovskite,43,4.0
+GP-EI,Never Stops,Perovskite,44,4.0
+GP-EI,Never Stops,Perovskite,45,4.0
+GP-EI,Never Stops,Perovskite,46,4.4
+GP-EI,Never Stops,Perovskite,47,4.4
+GP-EI,Never Stops,Perovskite,48,4.8
+GP-EI,Never Stops,Perovskite,49,4.8
+GP-EI,Never Stops,Perovskite,50,5.6
+Forward Search,Planner,AgNP,1,0.0
+Forward Search,Planner,AgNP,2,0.0
+Forward Search,Planner,AgNP,3,10.8
+Forward Search,Planner,AgNP,4,13.2
+Forward Search,Planner,AgNP,5,16.0
+Forward Search,Planner,AgNP,6,19.2
+Forward Search,Planner,AgNP,7,25.6
+Forward Search,Planner,AgNP,8,30.0
+Forward Search,Planner,AgNP,9,32.4
+Forward Search,Planner,AgNP,10,36.8
+Forward Search,Planner,AgNP,11,41.2
+Forward Search,Planner,AgNP,12,47.6
+Forward Search,Planner,AgNP,13,51.6
+Forward Search,Planner,AgNP,14,56.0
+Forward Search,Planner,AgNP,15,60.8
+Forward Search,Planner,AgNP,16,64.4
+Forward Search,Planner,AgNP,17,67.2
+Forward Search,Planner,AgNP,18,69.2
+Forward Search,Planner,AgNP,19,71.2
+Forward Search,Planner,AgNP,20,73.6
+Forward Search,Planner,AgNP,21,76.0
+Forward Search,Planner,AgNP,22,77.2
+Forward Search,Planner,AgNP,23,77.2
+Forward Search,Planner,AgNP,24,78.0
+Forward Search,Planner,AgNP,25,79.2
+Forward Search,Planner,AgNP,26,79.6
+Forward Search,Planner,AgNP,27,79.6
+Forward Search,Planner,AgNP,28,81.6
+Forward Search,Planner,AgNP,29,82.4
+Forward Search,Planner,AgNP,30,84.4
+Forward Search,Planner,AgNP,31,84.8
+Forward Search,Planner,AgNP,32,85.6
+Forward Search,Planner,AgNP,33,85.6
+Forward Search,Planner,AgNP,34,85.6
+Forward Search,Planner,AgNP,35,86.0
+Forward Search,Planner,AgNP,36,86.0
+Forward Search,Planner,AgNP,37,86.4
+Forward Search,Planner,AgNP,38,86.4
+Forward Search,Planner,AgNP,39,86.8
+Forward Search,Planner,AgNP,40,87.2
+Forward Search,Planner,AgNP,41,87.6
+Forward Search,Planner,AgNP,42,87.6
+Forward Search,Planner,AgNP,43,88.0
+Forward Search,Planner,AgNP,44,88.4
+Forward Search,Planner,AgNP,45,88.4
+Forward Search,Planner,AgNP,46,88.4
+Forward Search,Planner,AgNP,47,88.8
+Forward Search,Planner,AgNP,48,88.8
+Forward Search,Planner,AgNP,49,88.8
+Forward Search,Planner,AgNP,50,89.2
+Forward Search,Planner,Crossed Barrel,1,0.0
+Forward Search,Planner,Crossed Barrel,2,0.0
+Forward Search,Planner,Crossed Barrel,3,2.8
+Forward Search,Planner,Crossed Barrel,4,4.4
+Forward Search,Planner,Crossed Barrel,5,8.0
+Forward Search,Planner,Crossed Barrel,6,11.2
+Forward Search,Planner,Crossed Barrel,7,12.8
+Forward Search,Planner,Crossed Barrel,8,14.0
+Forward Search,Planner,Crossed Barrel,9,15.2
+Forward Search,Planner,Crossed Barrel,10,17.6
+Forward Search,Planner,Crossed Barrel,11,19.2
+Forward Search,Planner,Crossed Barrel,12,22.0
+Forward Search,Planner,Crossed Barrel,13,26.0
+Forward Search,Planner,Crossed Barrel,14,28.0
+Forward Search,Planner,Crossed Barrel,15,29.6
+Forward Search,Planner,Crossed Barrel,16,31.6
+Forward Search,Planner,Crossed Barrel,17,33.2
+Forward Search,Planner,Crossed Barrel,18,34.4
+Forward Search,Planner,Crossed Barrel,19,35.6
+Forward Search,Planner,Crossed Barrel,20,37.6
+Forward Search,Planner,Crossed Barrel,21,39.2
+Forward Search,Planner,Crossed Barrel,22,42.0
+Forward Search,Planner,Crossed Barrel,23,43.6
+Forward Search,Planner,Crossed Barrel,24,44.4
+Forward Search,Planner,Crossed Barrel,25,47.2
+Forward Search,Planner,Crossed Barrel,26,50.0
+Forward Search,Planner,Crossed Barrel,27,51.6
+Forward Search,Planner,Crossed Barrel,28,53.6
+Forward Search,Planner,Crossed Barrel,29,55.2
+Forward Search,Planner,Crossed Barrel,30,55.6
+Forward Search,Planner,Crossed Barrel,31,58.4
+Forward Search,Planner,Crossed Barrel,32,59.6
+Forward Search,Planner,Crossed Barrel,33,62.4
+Forward Search,Planner,Crossed Barrel,34,62.8
+Forward Search,Planner,Crossed Barrel,35,64.0
+Forward Search,Planner,Crossed Barrel,36,65.2
+Forward Search,Planner,Crossed Barrel,37,66.0
+Forward Search,Planner,Crossed Barrel,38,66.8
+Forward Search,Planner,Crossed Barrel,39,66.8
+Forward Search,Planner,Crossed Barrel,40,68.0
+Forward Search,Planner,Crossed Barrel,41,68.8
+Forward Search,Planner,Crossed Barrel,42,68.8
+Forward Search,Planner,Crossed Barrel,43,70.0
+Forward Search,Planner,Crossed Barrel,44,70.8
+Forward Search,Planner,Crossed Barrel,45,72.0
+Forward Search,Planner,Crossed Barrel,46,74.0
+Forward Search,Planner,Crossed Barrel,47,74.4
+Forward Search,Planner,Crossed Barrel,48,76.0
+Forward Search,Planner,Crossed Barrel,49,77.2
+Forward Search,Planner,Crossed Barrel,50,78.0
+Forward Search,Planner,P3HT/CNT,1,0.0
+Forward Search,Planner,P3HT/CNT,2,0.0
+Forward Search,Planner,P3HT/CNT,3,8.8
+Forward Search,Planner,P3HT/CNT,4,10.0
+Forward Search,Planner,P3HT/CNT,5,12.4
+Forward Search,Planner,P3HT/CNT,6,15.6
+Forward Search,Planner,P3HT/CNT,7,17.2
+Forward Search,Planner,P3HT/CNT,8,19.6
+Forward Search,Planner,P3HT/CNT,9,21.6
+Forward Search,Planner,P3HT/CNT,10,23.2
+Forward Search,Planner,P3HT/CNT,11,24.4
+Forward Search,Planner,P3HT/CNT,12,27.2
+Forward Search,Planner,P3HT/CNT,13,28.4
+Forward Search,Planner,P3HT/CNT,14,30.4
+Forward Search,Planner,P3HT/CNT,15,33.2
+Forward Search,Planner,P3HT/CNT,16,34.4
+Forward Search,Planner,P3HT/CNT,17,35.2
+Forward Search,Planner,P3HT/CNT,18,38.4
+Forward Search,Planner,P3HT/CNT,19,38.4
+Forward Search,Planner,P3HT/CNT,20,39.2
+Forward Search,Planner,P3HT/CNT,21,39.6
+Forward Search,Planner,P3HT/CNT,22,41.2
+Forward Search,Planner,P3HT/CNT,23,42.4
+Forward Search,Planner,P3HT/CNT,24,42.4
+Forward Search,Planner,P3HT/CNT,25,43.2
+Forward Search,Planner,P3HT/CNT,26,43.6
+Forward Search,Planner,P3HT/CNT,27,44.4
+Forward Search,Planner,P3HT/CNT,28,45.6
+Forward Search,Planner,P3HT/CNT,29,45.6
+Forward Search,Planner,P3HT/CNT,30,46.4
+Forward Search,Planner,P3HT/CNT,31,46.4
+Forward Search,Planner,P3HT/CNT,32,46.8
+Forward Search,Planner,P3HT/CNT,33,46.8
+Forward Search,Planner,P3HT/CNT,34,46.8
+Forward Search,Planner,P3HT/CNT,35,47.2
+Forward Search,Planner,P3HT/CNT,36,47.2
+Forward Search,Planner,P3HT/CNT,37,48.4
+Forward Search,Planner,P3HT/CNT,38,48.8
+Forward Search,Planner,P3HT/CNT,39,48.8
+Forward Search,Planner,P3HT/CNT,40,49.2
+Forward Search,Planner,P3HT/CNT,41,49.6
+Forward Search,Planner,P3HT/CNT,42,49.6
+Forward Search,Planner,P3HT/CNT,43,49.6
+Forward Search,Planner,P3HT/CNT,44,50.8
+Forward Search,Planner,P3HT/CNT,45,51.2
+Forward Search,Planner,P3HT/CNT,46,51.6
+Forward Search,Planner,P3HT/CNT,47,52.4
+Forward Search,Planner,P3HT/CNT,48,53.2
+Forward Search,Planner,P3HT/CNT,49,54.0
+Forward Search,Planner,P3HT/CNT,50,55.2
+Forward Search,Planner,Perovskite,1,0.0
+Forward Search,Planner,Perovskite,2,0.0
+Forward Search,Planner,Perovskite,3,0.0
+Forward Search,Planner,Perovskite,4,0.0
+Forward Search,Planner,Perovskite,5,0.0
+Forward Search,Planner,Perovskite,6,0.0
+Forward Search,Planner,Perovskite,7,0.0
+Forward Search,Planner,Perovskite,8,0.0
+Forward Search,Planner,Perovskite,9,0.0
+Forward Search,Planner,Perovskite,10,0.0
+Forward Search,Planner,Perovskite,11,0.0
+Forward Search,Planner,Perovskite,12,0.0
+Forward Search,Planner,Perovskite,13,0.0
+Forward Search,Planner,Perovskite,14,0.0
+Forward Search,Planner,Perovskite,15,0.0
+Forward Search,Planner,Perovskite,16,0.0
+Forward Search,Planner,Perovskite,17,0.0
+Forward Search,Planner,Perovskite,18,0.0
+Forward Search,Planner,Perovskite,19,0.0
+Forward Search,Planner,Perovskite,20,0.4
+Forward Search,Planner,Perovskite,21,0.4
+Forward Search,Planner,Perovskite,22,0.4
+Forward Search,Planner,Perovskite,23,0.4
+Forward Search,Planner,Perovskite,24,0.8
+Forward Search,Planner,Perovskite,25,0.8
+Forward Search,Planner,Perovskite,26,0.8
+Forward Search,Planner,Perovskite,27,0.8
+Forward Search,Planner,Perovskite,28,0.8
+Forward Search,Planner,Perovskite,29,0.8
+Forward Search,Planner,Perovskite,30,0.8
+Forward Search,Planner,Perovskite,31,1.2
+Forward Search,Planner,Perovskite,32,1.2
+Forward Search,Planner,Perovskite,33,1.2
+Forward Search,Planner,Perovskite,34,1.2
+Forward Search,Planner,Perovskite,35,1.2
+Forward Search,Planner,Perovskite,36,1.6
+Forward Search,Planner,Perovskite,37,1.6
+Forward Search,Planner,Perovskite,38,2.0
+Forward Search,Planner,Perovskite,39,2.0
+Forward Search,Planner,Perovskite,40,2.0
+Forward Search,Planner,Perovskite,41,2.0
+Forward Search,Planner,Perovskite,42,2.0
+Forward Search,Planner,Perovskite,43,2.0
+Forward Search,Planner,Perovskite,44,2.8
+Forward Search,Planner,Perovskite,45,3.2
+Forward Search,Planner,Perovskite,46,3.2
+Forward Search,Planner,Perovskite,47,3.6
+Forward Search,Planner,Perovskite,48,4.0
+Forward Search,Planner,Perovskite,49,4.0
+Forward Search,Planner,Perovskite,50,4.0
+Learned Gate,Learned,AgNP,1,0.0
+Learned Gate,Learned,AgNP,2,0.0
+Learned Gate,Learned,AgNP,3,15.6
+Learned Gate,Learned,AgNP,4,19.6
+Learned Gate,Learned,AgNP,5,23.2
+Learned Gate,Learned,AgNP,6,28.0
+Learned Gate,Learned,AgNP,7,31.2
+Learned Gate,Learned,AgNP,8,34.0
+Learned Gate,Learned,AgNP,9,38.0
+Learned Gate,Learned,AgNP,10,41.2
+Learned Gate,Learned,AgNP,11,47.2
+Learned Gate,Learned,AgNP,12,50.4
+Learned Gate,Learned,AgNP,13,53.2
+Learned Gate,Learned,AgNP,14,55.6
+Learned Gate,Learned,AgNP,15,59.2
+Learned Gate,Learned,AgNP,16,62.0
+Learned Gate,Learned,AgNP,17,64.0
+Learned Gate,Learned,AgNP,18,66.4
+Learned Gate,Learned,AgNP,19,67.2
+Learned Gate,Learned,AgNP,20,68.8
+Learned Gate,Learned,AgNP,21,70.8
+Learned Gate,Learned,AgNP,22,72.4
+Learned Gate,Learned,AgNP,23,73.2
+Learned Gate,Learned,AgNP,24,74.8
+Learned Gate,Learned,AgNP,25,75.2
+Learned Gate,Learned,AgNP,26,76.4
+Learned Gate,Learned,AgNP,27,76.8
+Learned Gate,Learned,AgNP,28,77.6
+Learned Gate,Learned,AgNP,29,78.0
+Learned Gate,Learned,AgNP,30,78.0
+Learned Gate,Learned,AgNP,31,79.2
+Learned Gate,Learned,AgNP,32,81.6
+Learned Gate,Learned,AgNP,33,82.4
+Learned Gate,Learned,AgNP,34,82.8
+Learned Gate,Learned,AgNP,35,83.6
+Learned Gate,Learned,AgNP,36,83.6
+Learned Gate,Learned,AgNP,37,84.8
+Learned Gate,Learned,AgNP,38,85.2
+Learned Gate,Learned,AgNP,39,86.0
+Learned Gate,Learned,AgNP,40,86.0
+Learned Gate,Learned,AgNP,41,86.4
+Learned Gate,Learned,AgNP,42,86.8
+Learned Gate,Learned,AgNP,43,87.2
+Learned Gate,Learned,AgNP,44,87.2
+Learned Gate,Learned,AgNP,45,87.6
+Learned Gate,Learned,AgNP,46,88.0
+Learned Gate,Learned,AgNP,47,88.4
+Learned Gate,Learned,AgNP,48,88.8
+Learned Gate,Learned,AgNP,49,88.8
+Learned Gate,Learned,AgNP,50,89.6
+Learned Gate,Learned,Crossed Barrel,1,0.0
+Learned Gate,Learned,Crossed Barrel,2,0.0
+Learned Gate,Learned,Crossed Barrel,3,1.6
+Learned Gate,Learned,Crossed Barrel,4,3.6
+Learned Gate,Learned,Crossed Barrel,5,6.0
+Learned Gate,Learned,Crossed Barrel,6,8.8
+Learned Gate,Learned,Crossed Barrel,7,10.8
+Learned Gate,Learned,Crossed Barrel,8,12.4
+Learned Gate,Learned,Crossed Barrel,9,14.0
+Learned Gate,Learned,Crossed Barrel,10,16.0
+Learned Gate,Learned,Crossed Barrel,11,17.6
+Learned Gate,Learned,Crossed Barrel,12,19.6
+Learned Gate,Learned,Crossed Barrel,13,22.4
+Learned Gate,Learned,Crossed Barrel,14,22.4
+Learned Gate,Learned,Crossed Barrel,15,25.2
+Learned Gate,Learned,Crossed Barrel,16,29.2
+Learned Gate,Learned,Crossed Barrel,17,30.8
+Learned Gate,Learned,Crossed Barrel,18,32.0
+Learned Gate,Learned,Crossed Barrel,19,32.8
+Learned Gate,Learned,Crossed Barrel,20,34.8
+Learned Gate,Learned,Crossed Barrel,21,37.6
+Learned Gate,Learned,Crossed Barrel,22,38.0
+Learned Gate,Learned,Crossed Barrel,23,39.6
+Learned Gate,Learned,Crossed Barrel,24,42.0
+Learned Gate,Learned,Crossed Barrel,25,43.2
+Learned Gate,Learned,Crossed Barrel,26,45.2
+Learned Gate,Learned,Crossed Barrel,27,47.6
+Learned Gate,Learned,Crossed Barrel,28,49.2
+Learned Gate,Learned,Crossed Barrel,29,51.6
+Learned Gate,Learned,Crossed Barrel,30,52.4
+Learned Gate,Learned,Crossed Barrel,31,53.6
+Learned Gate,Learned,Crossed Barrel,32,54.8
+Learned Gate,Learned,Crossed Barrel,33,56.0
+Learned Gate,Learned,Crossed Barrel,34,57.2
+Learned Gate,Learned,Crossed Barrel,35,58.8
+Learned Gate,Learned,Crossed Barrel,36,59.2
+Learned Gate,Learned,Crossed Barrel,37,59.6
+Learned Gate,Learned,Crossed Barrel,38,61.2
+Learned Gate,Learned,Crossed Barrel,39,61.6
+Learned Gate,Learned,Crossed Barrel,40,62.4
+Learned Gate,Learned,Crossed Barrel,41,66.0
+Learned Gate,Learned,Crossed Barrel,42,67.6
+Learned Gate,Learned,Crossed Barrel,43,68.8
+Learned Gate,Learned,Crossed Barrel,44,70.8
+Learned Gate,Learned,Crossed Barrel,45,71.6
+Learned Gate,Learned,Crossed Barrel,46,74.0
+Learned Gate,Learned,Crossed Barrel,47,75.2
+Learned Gate,Learned,Crossed Barrel,48,76.8
+Learned Gate,Learned,Crossed Barrel,49,79.2
+Learned Gate,Learned,Crossed Barrel,50,80.8
+Learned Gate,Learned,P3HT/CNT,1,0.0
+Learned Gate,Learned,P3HT/CNT,2,0.0
+Learned Gate,Learned,P3HT/CNT,3,10.8
+Learned Gate,Learned,P3HT/CNT,4,14.4
+Learned Gate,Learned,P3HT/CNT,5,18.0
+Learned Gate,Learned,P3HT/CNT,6,20.8
+Learned Gate,Learned,P3HT/CNT,7,24.0
+Learned Gate,Learned,P3HT/CNT,8,25.2
+Learned Gate,Learned,P3HT/CNT,9,26.8
+Learned Gate,Learned,P3HT/CNT,10,28.0
+Learned Gate,Learned,P3HT/CNT,11,30.4
+Learned Gate,Learned,P3HT/CNT,12,31.2
+Learned Gate,Learned,P3HT/CNT,13,33.6
+Learned Gate,Learned,P3HT/CNT,14,34.8
+Learned Gate,Learned,P3HT/CNT,15,35.2
+Learned Gate,Learned,P3HT/CNT,16,36.4
+Learned Gate,Learned,P3HT/CNT,17,37.6
+Learned Gate,Learned,P3HT/CNT,18,38.0
+Learned Gate,Learned,P3HT/CNT,19,38.8
+Learned Gate,Learned,P3HT/CNT,20,40.8
+Learned Gate,Learned,P3HT/CNT,21,41.2
+Learned Gate,Learned,P3HT/CNT,22,42.0
+Learned Gate,Learned,P3HT/CNT,23,42.4
+Learned Gate,Learned,P3HT/CNT,24,42.8
+Learned Gate,Learned,P3HT/CNT,25,44.0
+Learned Gate,Learned,P3HT/CNT,26,45.2
+Learned Gate,Learned,P3HT/CNT,27,46.4
+Learned Gate,Learned,P3HT/CNT,28,46.8
+Learned Gate,Learned,P3HT/CNT,29,47.2
+Learned Gate,Learned,P3HT/CNT,30,48.4
+Learned Gate,Learned,P3HT/CNT,31,49.6
+Learned Gate,Learned,P3HT/CNT,32,50.4
+Learned Gate,Learned,P3HT/CNT,33,50.4
+Learned Gate,Learned,P3HT/CNT,34,50.8
+Learned Gate,Learned,P3HT/CNT,35,51.6
+Learned Gate,Learned,P3HT/CNT,36,52.4
+Learned Gate,Learned,P3HT/CNT,37,52.8
+Learned Gate,Learned,P3HT/CNT,38,53.2
+Learned Gate,Learned,P3HT/CNT,39,54.0
+Learned Gate,Learned,P3HT/CNT,40,54.4
+Learned Gate,Learned,P3HT/CNT,41,54.8
+Learned Gate,Learned,P3HT/CNT,42,55.2
+Learned Gate,Learned,P3HT/CNT,43,56.0
+Learned Gate,Learned,P3HT/CNT,44,57.2
+Learned Gate,Learned,P3HT/CNT,45,58.4
+Learned Gate,Learned,P3HT/CNT,46,59.2
+Learned Gate,Learned,P3HT/CNT,47,60.4
+Learned Gate,Learned,P3HT/CNT,48,60.8
+Learned Gate,Learned,P3HT/CNT,49,61.2
+Learned Gate,Learned,P3HT/CNT,50,61.6
+Learned Gate,Learned,Perovskite,1,0.0
+Learned Gate,Learned,Perovskite,2,0.0
+Learned Gate,Learned,Perovskite,3,0.0
+Learned Gate,Learned,Perovskite,4,0.0
+Learned Gate,Learned,Perovskite,5,0.0
+Learned Gate,Learned,Perovskite,6,0.0
+Learned Gate,Learned,Perovskite,7,0.0
+Learned Gate,Learned,Perovskite,8,0.0
+Learned Gate,Learned,Perovskite,9,0.0
+Learned Gate,Learned,Perovskite,10,0.0
+Learned Gate,Learned,Perovskite,11,0.0
+Learned Gate,Learned,Perovskite,12,0.0
+Learned Gate,Learned,Perovskite,13,0.0
+Learned Gate,Learned,Perovskite,14,0.4
+Learned Gate,Learned,Perovskite,15,0.4
+Learned Gate,Learned,Perovskite,16,0.8
+Learned Gate,Learned,Perovskite,17,0.8
+Learned Gate,Learned,Perovskite,18,0.8
+Learned Gate,Learned,Perovskite,19,0.8
+Learned Gate,Learned,Perovskite,20,0.8
+Learned Gate,Learned,Perovskite,21,1.2
+Learned Gate,Learned,Perovskite,22,1.6
+Learned Gate,Learned,Perovskite,23,1.6
+Learned Gate,Learned,Perovskite,24,1.6
+Learned Gate,Learned,Perovskite,25,2.0
+Learned Gate,Learned,Perovskite,26,2.0
+Learned Gate,Learned,Perovskite,27,2.0
+Learned Gate,Learned,Perovskite,28,2.0
+Learned Gate,Learned,Perovskite,29,2.0
+Learned Gate,Learned,Perovskite,30,2.0
+Learned Gate,Learned,Perovskite,31,2.0
+Learned Gate,Learned,Perovskite,32,2.0
+Learned Gate,Learned,Perovskite,33,2.0
+Learned Gate,Learned,Perovskite,34,2.0
+Learned Gate,Learned,Perovskite,35,2.4
+Learned Gate,Learned,Perovskite,36,2.4
+Learned Gate,Learned,Perovskite,37,2.8
+Learned Gate,Learned,Perovskite,38,2.8
+Learned Gate,Learned,Perovskite,39,3.2
+Learned Gate,Learned,Perovskite,40,4.0
+Learned Gate,Learned,Perovskite,41,4.0
+Learned Gate,Learned,Perovskite,42,4.0
+Learned Gate,Learned,Perovskite,43,4.0
+Learned Gate,Learned,Perovskite,44,4.0
+Learned Gate,Learned,Perovskite,45,4.0
+Learned Gate,Learned,Perovskite,46,4.4
+Learned Gate,Learned,Perovskite,47,4.4
+Learned Gate,Learned,Perovskite,48,4.8
+Learned Gate,Learned,Perovskite,49,4.8
+Learned Gate,Learned,Perovskite,50,5.6
+KG,Never Stops,AgNP,1,0.0
+KG,Never Stops,AgNP,2,0.0
+KG,Never Stops,AgNP,3,9.6
+KG,Never Stops,AgNP,4,12.8
+KG,Never Stops,AgNP,5,16.0
+KG,Never Stops,AgNP,6,20.8
+KG,Never Stops,AgNP,7,25.2
+KG,Never Stops,AgNP,8,32.4
+KG,Never Stops,AgNP,9,34.8
+KG,Never Stops,AgNP,10,40.0
+KG,Never Stops,AgNP,11,43.6
+KG,Never Stops,AgNP,12,47.2
+KG,Never Stops,AgNP,13,50.0
+KG,Never Stops,AgNP,14,56.4
+KG,Never Stops,AgNP,15,61.2
+KG,Never Stops,AgNP,16,66.0
+KG,Never Stops,AgNP,17,68.0
+KG,Never Stops,AgNP,18,68.8
+KG,Never Stops,AgNP,19,71.6
+KG,Never Stops,AgNP,20,74.0
+KG,Never Stops,AgNP,21,76.4
+KG,Never Stops,AgNP,22,77.2
+KG,Never Stops,AgNP,23,79.2
+KG,Never Stops,AgNP,24,80.8
+KG,Never Stops,AgNP,25,82.0
+KG,Never Stops,AgNP,26,82.8
+KG,Never Stops,AgNP,27,84.0
+KG,Never Stops,AgNP,28,84.4
+KG,Never Stops,AgNP,29,85.2
+KG,Never Stops,AgNP,30,86.0
+KG,Never Stops,AgNP,31,86.4
+KG,Never Stops,AgNP,32,87.6
+KG,Never Stops,AgNP,33,88.4
+KG,Never Stops,AgNP,34,89.2
+KG,Never Stops,AgNP,35,89.2
+KG,Never Stops,AgNP,36,89.2
+KG,Never Stops,AgNP,37,89.6
+KG,Never Stops,AgNP,38,89.6
+KG,Never Stops,AgNP,39,90.0
+KG,Never Stops,AgNP,40,90.4
+KG,Never Stops,AgNP,41,90.4
+KG,Never Stops,AgNP,42,90.8
+KG,Never Stops,AgNP,43,91.2
+KG,Never Stops,AgNP,44,92.0
+KG,Never Stops,AgNP,45,92.0
+KG,Never Stops,AgNP,46,92.4
+KG,Never Stops,AgNP,47,92.8
+KG,Never Stops,AgNP,48,92.8
+KG,Never Stops,AgNP,49,92.8
+KG,Never Stops,AgNP,50,92.8
+KG,Never Stops,Crossed Barrel,1,0.0
+KG,Never Stops,Crossed Barrel,2,0.0
+KG,Never Stops,Crossed Barrel,3,2.8
+KG,Never Stops,Crossed Barrel,4,4.0
+KG,Never Stops,Crossed Barrel,5,7.6
+KG,Never Stops,Crossed Barrel,6,10.4
+KG,Never Stops,Crossed Barrel,7,12.0
+KG,Never Stops,Crossed Barrel,8,14.8
+KG,Never Stops,Crossed Barrel,9,16.8
+KG,Never Stops,Crossed Barrel,10,18.8
+KG,Never Stops,Crossed Barrel,11,21.2
+KG,Never Stops,Crossed Barrel,12,22.8
+KG,Never Stops,Crossed Barrel,13,26.8
+KG,Never Stops,Crossed Barrel,14,28.0
+KG,Never Stops,Crossed Barrel,15,30.8
+KG,Never Stops,Crossed Barrel,16,32.0
+KG,Never Stops,Crossed Barrel,17,36.4
+KG,Never Stops,Crossed Barrel,18,38.0
+KG,Never Stops,Crossed Barrel,19,39.2
+KG,Never Stops,Crossed Barrel,20,42.8
+KG,Never Stops,Crossed Barrel,21,44.8
+KG,Never Stops,Crossed Barrel,22,46.4
+KG,Never Stops,Crossed Barrel,23,47.6
+KG,Never Stops,Crossed Barrel,24,48.4
+KG,Never Stops,Crossed Barrel,25,50.0
+KG,Never Stops,Crossed Barrel,26,51.6
+KG,Never Stops,Crossed Barrel,27,53.6
+KG,Never Stops,Crossed Barrel,28,54.4
+KG,Never Stops,Crossed Barrel,29,55.6
+KG,Never Stops,Crossed Barrel,30,56.4
+KG,Never Stops,Crossed Barrel,31,58.8
+KG,Never Stops,Crossed Barrel,32,61.6
+KG,Never Stops,Crossed Barrel,33,62.8
+KG,Never Stops,Crossed Barrel,34,63.2
+KG,Never Stops,Crossed Barrel,35,64.4
+KG,Never Stops,Crossed Barrel,36,64.8
+KG,Never Stops,Crossed Barrel,37,65.6
+KG,Never Stops,Crossed Barrel,38,67.6
+KG,Never Stops,Crossed Barrel,39,68.4
+KG,Never Stops,Crossed Barrel,40,69.2
+KG,Never Stops,Crossed Barrel,41,70.0
+KG,Never Stops,Crossed Barrel,42,72.0
+KG,Never Stops,Crossed Barrel,43,73.2
+KG,Never Stops,Crossed Barrel,44,73.2
+KG,Never Stops,Crossed Barrel,45,74.0
+KG,Never Stops,Crossed Barrel,46,74.0
+KG,Never Stops,Crossed Barrel,47,74.8
+KG,Never Stops,Crossed Barrel,48,76.0
+KG,Never Stops,Crossed Barrel,49,76.8
+KG,Never Stops,Crossed Barrel,50,79.6
+KG,Never Stops,P3HT/CNT,1,0.0
+KG,Never Stops,P3HT/CNT,2,0.0
+KG,Never Stops,P3HT/CNT,3,7.6
+KG,Never Stops,P3HT/CNT,4,9.2
+KG,Never Stops,P3HT/CNT,5,12.4
+KG,Never Stops,P3HT/CNT,6,14.4
+KG,Never Stops,P3HT/CNT,7,14.4
+KG,Never Stops,P3HT/CNT,8,15.6
+KG,Never Stops,P3HT/CNT,9,16.4
+KG,Never Stops,P3HT/CNT,10,17.2
+KG,Never Stops,P3HT/CNT,11,19.2
+KG,Never Stops,P3HT/CNT,12,20.4
+KG,Never Stops,P3HT/CNT,13,22.0
+KG,Never Stops,P3HT/CNT,14,24.0
+KG,Never Stops,P3HT/CNT,15,26.0
+KG,Never Stops,P3HT/CNT,16,27.2
+KG,Never Stops,P3HT/CNT,17,29.6
+KG,Never Stops,P3HT/CNT,18,30.8
+KG,Never Stops,P3HT/CNT,19,32.4
+KG,Never Stops,P3HT/CNT,20,34.4
+KG,Never Stops,P3HT/CNT,21,35.2
+KG,Never Stops,P3HT/CNT,22,37.2
+KG,Never Stops,P3HT/CNT,23,38.4
+KG,Never Stops,P3HT/CNT,24,38.8
+KG,Never Stops,P3HT/CNT,25,39.6
+KG,Never Stops,P3HT/CNT,26,42.0
+KG,Never Stops,P3HT/CNT,27,42.0
+KG,Never Stops,P3HT/CNT,28,42.8
+KG,Never Stops,P3HT/CNT,29,44.0
+KG,Never Stops,P3HT/CNT,30,44.4
+KG,Never Stops,P3HT/CNT,31,45.2
+KG,Never Stops,P3HT/CNT,32,46.4
+KG,Never Stops,P3HT/CNT,33,47.2
+KG,Never Stops,P3HT/CNT,34,47.6
+KG,Never Stops,P3HT/CNT,35,47.6
+KG,Never Stops,P3HT/CNT,36,48.0
+KG,Never Stops,P3HT/CNT,37,48.0
+KG,Never Stops,P3HT/CNT,38,49.2
+KG,Never Stops,P3HT/CNT,39,50.4
+KG,Never Stops,P3HT/CNT,40,51.6
+KG,Never Stops,P3HT/CNT,41,52.0
+KG,Never Stops,P3HT/CNT,42,52.4
+KG,Never Stops,P3HT/CNT,43,53.6
+KG,Never Stops,P3HT/CNT,44,53.6
+KG,Never Stops,P3HT/CNT,45,54.4
+KG,Never Stops,P3HT/CNT,46,56.0
+KG,Never Stops,P3HT/CNT,47,56.8
+KG,Never Stops,P3HT/CNT,48,57.2
+KG,Never Stops,P3HT/CNT,49,58.0
+KG,Never Stops,P3HT/CNT,50,59.2
+KG,Never Stops,Perovskite,1,0.0
+KG,Never Stops,Perovskite,2,0.0
+KG,Never Stops,Perovskite,3,0.0
+KG,Never Stops,Perovskite,4,0.0
+KG,Never Stops,Perovskite,5,0.0
+KG,Never Stops,Perovskite,6,0.0
+KG,Never Stops,Perovskite,7,0.0
+KG,Never Stops,Perovskite,8,0.0
+KG,Never Stops,Perovskite,9,0.0
+KG,Never Stops,Perovskite,10,0.0
+KG,Never Stops,Perovskite,11,0.0
+KG,Never Stops,Perovskite,12,0.0
+KG,Never Stops,Perovskite,13,0.0
+KG,Never Stops,Perovskite,14,0.0
+KG,Never Stops,Perovskite,15,0.4
+KG,Never Stops,Perovskite,16,0.4
+KG,Never Stops,Perovskite,17,0.4
+KG,Never Stops,Perovskite,18,0.4
+KG,Never Stops,Perovskite,19,0.4
+KG,Never Stops,Perovskite,20,0.8
+KG,Never Stops,Perovskite,21,0.8
+KG,Never Stops,Perovskite,22,0.8
+KG,Never Stops,Perovskite,23,0.8
+KG,Never Stops,Perovskite,24,0.8
+KG,Never Stops,Perovskite,25,0.8
+KG,Never Stops,Perovskite,26,0.8
+KG,Never Stops,Perovskite,27,1.6
+KG,Never Stops,Perovskite,28,1.6
+KG,Never Stops,Perovskite,29,1.6
+KG,Never Stops,Perovskite,30,1.6
+KG,Never Stops,Perovskite,31,2.0
+KG,Never Stops,Perovskite,32,2.4
+KG,Never Stops,Perovskite,33,2.4
+KG,Never Stops,Perovskite,34,2.8
+KG,Never Stops,Perovskite,35,2.8
+KG,Never Stops,Perovskite,36,2.8
+KG,Never Stops,Perovskite,37,3.2
+KG,Never Stops,Perovskite,38,3.2
+KG,Never Stops,Perovskite,39,3.6
+KG,Never Stops,Perovskite,40,4.4
+KG,Never Stops,Perovskite,41,5.6
+KG,Never Stops,Perovskite,42,5.6
+KG,Never Stops,Perovskite,43,6.4
+KG,Never Stops,Perovskite,44,6.4
+KG,Never Stops,Perovskite,45,6.8
+KG,Never Stops,Perovskite,46,6.8
+KG,Never Stops,Perovskite,47,7.2
+KG,Never Stops,Perovskite,48,8.8
+KG,Never Stops,Perovskite,49,9.2
+KG,Never Stops,Perovskite,50,11.2
+Cost-Aware KG,Stopping Rule,AgNP,1,0.0
+Cost-Aware KG,Stopping Rule,AgNP,2,0.0
+Cost-Aware KG,Stopping Rule,AgNP,3,9.6
+Cost-Aware KG,Stopping Rule,AgNP,4,12.8
+Cost-Aware KG,Stopping Rule,AgNP,5,16.0
+Cost-Aware KG,Stopping Rule,AgNP,6,20.8
+Cost-Aware KG,Stopping Rule,AgNP,7,25.2
+Cost-Aware KG,Stopping Rule,AgNP,8,32.4
+Cost-Aware KG,Stopping Rule,AgNP,9,34.8
+Cost-Aware KG,Stopping Rule,AgNP,10,40.0
+Cost-Aware KG,Stopping Rule,AgNP,11,43.6
+Cost-Aware KG,Stopping Rule,AgNP,12,47.2
+Cost-Aware KG,Stopping Rule,AgNP,13,50.0
+Cost-Aware KG,Stopping Rule,AgNP,14,56.4
+Cost-Aware KG,Stopping Rule,AgNP,15,61.2
+Cost-Aware KG,Stopping Rule,AgNP,16,66.0
+Cost-Aware KG,Stopping Rule,AgNP,17,68.0
+Cost-Aware KG,Stopping Rule,AgNP,18,68.8
+Cost-Aware KG,Stopping Rule,AgNP,19,71.6
+Cost-Aware KG,Stopping Rule,AgNP,20,74.0
+Cost-Aware KG,Stopping Rule,AgNP,21,76.4
+Cost-Aware KG,Stopping Rule,AgNP,22,77.2
+Cost-Aware KG,Stopping Rule,AgNP,23,79.2
+Cost-Aware KG,Stopping Rule,AgNP,24,80.8
+Cost-Aware KG,Stopping Rule,AgNP,25,82.0
+Cost-Aware KG,Stopping Rule,AgNP,26,82.8
+Cost-Aware KG,Stopping Rule,AgNP,27,84.0
+Cost-Aware KG,Stopping Rule,AgNP,28,84.4
+Cost-Aware KG,Stopping Rule,AgNP,29,85.2
+Cost-Aware KG,Stopping Rule,AgNP,30,86.0
+Cost-Aware KG,Stopping Rule,AgNP,31,86.4
+Cost-Aware KG,Stopping Rule,AgNP,32,87.6
+Cost-Aware KG,Stopping Rule,AgNP,33,88.4
+Cost-Aware KG,Stopping Rule,AgNP,34,89.2
+Cost-Aware KG,Stopping Rule,AgNP,35,89.2
+Cost-Aware KG,Stopping Rule,AgNP,36,89.2
+Cost-Aware KG,Stopping Rule,AgNP,37,89.6
+Cost-Aware KG,Stopping Rule,AgNP,38,89.6
+Cost-Aware KG,Stopping Rule,AgNP,39,90.0
+Cost-Aware KG,Stopping Rule,AgNP,40,90.4
+Cost-Aware KG,Stopping Rule,AgNP,41,90.4
+Cost-Aware KG,Stopping Rule,AgNP,42,90.8
+Cost-Aware KG,Stopping Rule,AgNP,43,91.2
+Cost-Aware KG,Stopping Rule,AgNP,44,92.0
+Cost-Aware KG,Stopping Rule,AgNP,45,92.0
+Cost-Aware KG,Stopping Rule,AgNP,46,92.4
+Cost-Aware KG,Stopping Rule,AgNP,47,92.8
+Cost-Aware KG,Stopping Rule,AgNP,48,92.8
+Cost-Aware KG,Stopping Rule,AgNP,49,92.8
+Cost-Aware KG,Stopping Rule,AgNP,50,92.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,1,0.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,2,0.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,3,2.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,4,4.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,5,7.6
+Cost-Aware KG,Stopping Rule,Crossed Barrel,6,10.4
+Cost-Aware KG,Stopping Rule,Crossed Barrel,7,12.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,8,14.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,9,16.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,10,18.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,11,21.2
+Cost-Aware KG,Stopping Rule,Crossed Barrel,12,22.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,13,26.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,14,28.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,15,30.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,16,32.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,17,36.4
+Cost-Aware KG,Stopping Rule,Crossed Barrel,18,38.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,19,39.2
+Cost-Aware KG,Stopping Rule,Crossed Barrel,20,42.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,21,44.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,22,46.4
+Cost-Aware KG,Stopping Rule,Crossed Barrel,23,47.6
+Cost-Aware KG,Stopping Rule,Crossed Barrel,24,48.4
+Cost-Aware KG,Stopping Rule,Crossed Barrel,25,50.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,26,51.6
+Cost-Aware KG,Stopping Rule,Crossed Barrel,27,53.6
+Cost-Aware KG,Stopping Rule,Crossed Barrel,28,54.4
+Cost-Aware KG,Stopping Rule,Crossed Barrel,29,55.6
+Cost-Aware KG,Stopping Rule,Crossed Barrel,30,56.4
+Cost-Aware KG,Stopping Rule,Crossed Barrel,31,58.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,32,61.6
+Cost-Aware KG,Stopping Rule,Crossed Barrel,33,62.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,34,63.2
+Cost-Aware KG,Stopping Rule,Crossed Barrel,35,64.4
+Cost-Aware KG,Stopping Rule,Crossed Barrel,36,64.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,37,65.6
+Cost-Aware KG,Stopping Rule,Crossed Barrel,38,67.6
+Cost-Aware KG,Stopping Rule,Crossed Barrel,39,68.4
+Cost-Aware KG,Stopping Rule,Crossed Barrel,40,69.2
+Cost-Aware KG,Stopping Rule,Crossed Barrel,41,70.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,42,72.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,43,73.2
+Cost-Aware KG,Stopping Rule,Crossed Barrel,44,73.2
+Cost-Aware KG,Stopping Rule,Crossed Barrel,45,74.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,46,74.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,47,74.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,48,76.0
+Cost-Aware KG,Stopping Rule,Crossed Barrel,49,76.8
+Cost-Aware KG,Stopping Rule,Crossed Barrel,50,79.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,1,0.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,2,0.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,3,8.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,4,9.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,5,12.8
+Cost-Aware KG,Stopping Rule,P3HT/CNT,6,14.8
+Cost-Aware KG,Stopping Rule,P3HT/CNT,7,14.8
+Cost-Aware KG,Stopping Rule,P3HT/CNT,8,16.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,9,16.8
+Cost-Aware KG,Stopping Rule,P3HT/CNT,10,17.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,11,19.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,12,20.8
+Cost-Aware KG,Stopping Rule,P3HT/CNT,13,22.4
+Cost-Aware KG,Stopping Rule,P3HT/CNT,14,24.4
+Cost-Aware KG,Stopping Rule,P3HT/CNT,15,26.4
+Cost-Aware KG,Stopping Rule,P3HT/CNT,16,27.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,17,30.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,18,31.2
+Cost-Aware KG,Stopping Rule,P3HT/CNT,19,32.8
+Cost-Aware KG,Stopping Rule,P3HT/CNT,20,34.8
+Cost-Aware KG,Stopping Rule,P3HT/CNT,21,36.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,22,38.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,23,39.2
+Cost-Aware KG,Stopping Rule,P3HT/CNT,24,39.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,25,40.4
+Cost-Aware KG,Stopping Rule,P3HT/CNT,26,43.2
+Cost-Aware KG,Stopping Rule,P3HT/CNT,27,43.2
+Cost-Aware KG,Stopping Rule,P3HT/CNT,28,44.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,29,45.2
+Cost-Aware KG,Stopping Rule,P3HT/CNT,30,45.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,31,46.4
+Cost-Aware KG,Stopping Rule,P3HT/CNT,32,47.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,33,48.8
+Cost-Aware KG,Stopping Rule,P3HT/CNT,34,49.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,35,49.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,36,49.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,37,49.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,38,50.8
+Cost-Aware KG,Stopping Rule,P3HT/CNT,39,52.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,40,53.2
+Cost-Aware KG,Stopping Rule,P3HT/CNT,41,53.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,42,54.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,43,55.2
+Cost-Aware KG,Stopping Rule,P3HT/CNT,44,55.2
+Cost-Aware KG,Stopping Rule,P3HT/CNT,45,56.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,46,57.6
+Cost-Aware KG,Stopping Rule,P3HT/CNT,47,58.0
+Cost-Aware KG,Stopping Rule,P3HT/CNT,48,58.4
+Cost-Aware KG,Stopping Rule,P3HT/CNT,49,59.2
+Cost-Aware KG,Stopping Rule,P3HT/CNT,50,59.6
+Cost-Aware KG,Stopping Rule,Perovskite,1,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,2,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,3,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,4,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,5,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,6,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,7,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,8,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,9,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,10,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,11,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,12,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,13,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,14,0.0
+Cost-Aware KG,Stopping Rule,Perovskite,15,0.4
+Cost-Aware KG,Stopping Rule,Perovskite,16,0.4
+Cost-Aware KG,Stopping Rule,Perovskite,17,0.4
+Cost-Aware KG,Stopping Rule,Perovskite,18,0.4
+Cost-Aware KG,Stopping Rule,Perovskite,19,0.4
+Cost-Aware KG,Stopping Rule,Perovskite,20,0.8
+Cost-Aware KG,Stopping Rule,Perovskite,21,0.8
+Cost-Aware KG,Stopping Rule,Perovskite,22,0.8
+Cost-Aware KG,Stopping Rule,Perovskite,23,0.8
+Cost-Aware KG,Stopping Rule,Perovskite,24,0.8
+Cost-Aware KG,Stopping Rule,Perovskite,25,0.8
+Cost-Aware KG,Stopping Rule,Perovskite,26,0.8
+Cost-Aware KG,Stopping Rule,Perovskite,27,1.6
+Cost-Aware KG,Stopping Rule,Perovskite,28,1.6
+Cost-Aware KG,Stopping Rule,Perovskite,29,1.6
+Cost-Aware KG,Stopping Rule,Perovskite,30,1.6
+Cost-Aware KG,Stopping Rule,Perovskite,31,2.0
+Cost-Aware KG,Stopping Rule,Perovskite,32,2.4
+Cost-Aware KG,Stopping Rule,Perovskite,33,2.4
+Cost-Aware KG,Stopping Rule,Perovskite,34,2.8
+Cost-Aware KG,Stopping Rule,Perovskite,35,2.8
+Cost-Aware KG,Stopping Rule,Perovskite,36,2.8
+Cost-Aware KG,Stopping Rule,Perovskite,37,3.2
+Cost-Aware KG,Stopping Rule,Perovskite,38,3.2
+Cost-Aware KG,Stopping Rule,Perovskite,39,3.6
+Cost-Aware KG,Stopping Rule,Perovskite,40,4.4
+Cost-Aware KG,Stopping Rule,Perovskite,41,5.6
+Cost-Aware KG,Stopping Rule,Perovskite,42,5.6
+Cost-Aware KG,Stopping Rule,Perovskite,43,6.4
+Cost-Aware KG,Stopping Rule,Perovskite,44,6.4
+Cost-Aware KG,Stopping Rule,Perovskite,45,6.8
+Cost-Aware KG,Stopping Rule,Perovskite,46,6.8
+Cost-Aware KG,Stopping Rule,Perovskite,47,7.2
+Cost-Aware KG,Stopping Rule,Perovskite,48,8.8
+Cost-Aware KG,Stopping Rule,Perovskite,49,9.2
+Cost-Aware KG,Stopping Rule,Perovskite,50,10.4
+MCTS,Planner,AgNP,1,0.0
+MCTS,Planner,AgNP,2,0.0
+MCTS,Planner,AgNP,3,12.4
+MCTS,Planner,AgNP,4,16.4
+MCTS,Planner,AgNP,5,21.2
+MCTS,Planner,AgNP,6,23.6
+MCTS,Planner,AgNP,7,27.2
+MCTS,Planner,AgNP,8,30.0
+MCTS,Planner,AgNP,9,33.2
+MCTS,Planner,AgNP,10,38.4
+MCTS,Planner,AgNP,11,42.4
+MCTS,Planner,AgNP,12,45.6
+MCTS,Planner,AgNP,13,48.8
+MCTS,Planner,AgNP,14,53.6
+MCTS,Planner,AgNP,15,57.6
+MCTS,Planner,AgNP,16,60.4
+MCTS,Planner,AgNP,17,63.2
+MCTS,Planner,AgNP,18,66.0
+MCTS,Planner,AgNP,19,68.8
+MCTS,Planner,AgNP,20,72.4
+MCTS,Planner,AgNP,21,74.0
+MCTS,Planner,AgNP,22,76.0
+MCTS,Planner,AgNP,23,76.8
+MCTS,Planner,AgNP,24,77.2
+MCTS,Planner,AgNP,25,78.4
+MCTS,Planner,AgNP,26,80.0
+MCTS,Planner,AgNP,27,82.0
+MCTS,Planner,AgNP,28,82.8
+MCTS,Planner,AgNP,29,83.2
+MCTS,Planner,AgNP,30,83.6
+MCTS,Planner,AgNP,31,84.0
+MCTS,Planner,AgNP,32,84.8
+MCTS,Planner,AgNP,33,85.2
+MCTS,Planner,AgNP,34,85.6
+MCTS,Planner,AgNP,35,85.6
+MCTS,Planner,AgNP,36,86.4
+MCTS,Planner,AgNP,37,86.4
+MCTS,Planner,AgNP,38,86.8
+MCTS,Planner,AgNP,39,86.8
+MCTS,Planner,AgNP,40,87.6
+MCTS,Planner,AgNP,41,87.6
+MCTS,Planner,AgNP,42,88.4
+MCTS,Planner,AgNP,43,88.8
+MCTS,Planner,AgNP,44,88.8
+MCTS,Planner,AgNP,45,89.2
+MCTS,Planner,AgNP,46,89.2
+MCTS,Planner,AgNP,47,89.2
+MCTS,Planner,AgNP,48,90.0
+MCTS,Planner,AgNP,49,90.0
+MCTS,Planner,AgNP,50,90.4
+MCTS,Planner,Crossed Barrel,1,0.0
+MCTS,Planner,Crossed Barrel,2,0.0
+MCTS,Planner,Crossed Barrel,3,2.0
+MCTS,Planner,Crossed Barrel,4,4.4
+MCTS,Planner,Crossed Barrel,5,6.8
+MCTS,Planner,Crossed Barrel,6,8.0
+MCTS,Planner,Crossed Barrel,7,8.8
+MCTS,Planner,Crossed Barrel,8,9.2
+MCTS,Planner,Crossed Barrel,9,12.4
+MCTS,Planner,Crossed Barrel,10,13.6
+MCTS,Planner,Crossed Barrel,11,16.0
+MCTS,Planner,Crossed Barrel,12,18.4
+MCTS,Planner,Crossed Barrel,13,19.6
+MCTS,Planner,Crossed Barrel,14,20.8
+MCTS,Planner,Crossed Barrel,15,21.2
+MCTS,Planner,Crossed Barrel,16,22.4
+MCTS,Planner,Crossed Barrel,17,24.4
+MCTS,Planner,Crossed Barrel,18,25.6
+MCTS,Planner,Crossed Barrel,19,27.2
+MCTS,Planner,Crossed Barrel,20,28.4
+MCTS,Planner,Crossed Barrel,21,30.8
+MCTS,Planner,Crossed Barrel,22,31.6
+MCTS,Planner,Crossed Barrel,23,33.6
+MCTS,Planner,Crossed Barrel,24,34.8
+MCTS,Planner,Crossed Barrel,25,35.2
+MCTS,Planner,Crossed Barrel,26,36.4
+MCTS,Planner,Crossed Barrel,27,38.0
+MCTS,Planner,Crossed Barrel,28,40.0
+MCTS,Planner,Crossed Barrel,29,40.8
+MCTS,Planner,Crossed Barrel,30,42.0
+MCTS,Planner,Crossed Barrel,31,44.0
+MCTS,Planner,Crossed Barrel,32,46.4
+MCTS,Planner,Crossed Barrel,33,49.2
+MCTS,Planner,Crossed Barrel,34,52.0
+MCTS,Planner,Crossed Barrel,35,53.2
+MCTS,Planner,Crossed Barrel,36,54.4
+MCTS,Planner,Crossed Barrel,37,54.8
+MCTS,Planner,Crossed Barrel,38,56.0
+MCTS,Planner,Crossed Barrel,39,57.6
+MCTS,Planner,Crossed Barrel,40,58.0
+MCTS,Planner,Crossed Barrel,41,58.4
+MCTS,Planner,Crossed Barrel,42,59.2
+MCTS,Planner,Crossed Barrel,43,60.4
+MCTS,Planner,Crossed Barrel,44,61.6
+MCTS,Planner,Crossed Barrel,45,62.0
+MCTS,Planner,Crossed Barrel,46,65.2
+MCTS,Planner,Crossed Barrel,47,66.4
+MCTS,Planner,Crossed Barrel,48,68.0
+MCTS,Planner,Crossed Barrel,49,70.4
+MCTS,Planner,Crossed Barrel,50,72.0
+MCTS,Planner,P3HT/CNT,1,0.0
+MCTS,Planner,P3HT/CNT,2,0.0
+MCTS,Planner,P3HT/CNT,3,8.8
+MCTS,Planner,P3HT/CNT,4,12.8
+MCTS,Planner,P3HT/CNT,5,14.0
+MCTS,Planner,P3HT/CNT,6,17.2
+MCTS,Planner,P3HT/CNT,7,20.8
+MCTS,Planner,P3HT/CNT,8,22.8
+MCTS,Planner,P3HT/CNT,9,24.0
+MCTS,Planner,P3HT/CNT,10,26.0
+MCTS,Planner,P3HT/CNT,11,28.8
+MCTS,Planner,P3HT/CNT,12,28.8
+MCTS,Planner,P3HT/CNT,13,30.0
+MCTS,Planner,P3HT/CNT,14,31.6
+MCTS,Planner,P3HT/CNT,15,32.0
+MCTS,Planner,P3HT/CNT,16,33.6
+MCTS,Planner,P3HT/CNT,17,35.2
+MCTS,Planner,P3HT/CNT,18,36.0
+MCTS,Planner,P3HT/CNT,19,36.4
+MCTS,Planner,P3HT/CNT,20,37.6
+MCTS,Planner,P3HT/CNT,21,39.6
+MCTS,Planner,P3HT/CNT,22,41.2
+MCTS,Planner,P3HT/CNT,23,41.6
+MCTS,Planner,P3HT/CNT,24,42.4
+MCTS,Planner,P3HT/CNT,25,43.2
+MCTS,Planner,P3HT/CNT,26,44.0
+MCTS,Planner,P3HT/CNT,27,45.2
+MCTS,Planner,P3HT/CNT,28,45.6
+MCTS,Planner,P3HT/CNT,29,46.0
+MCTS,Planner,P3HT/CNT,30,46.8
+MCTS,Planner,P3HT/CNT,31,47.2
+MCTS,Planner,P3HT/CNT,32,47.2
+MCTS,Planner,P3HT/CNT,33,48.4
+MCTS,Planner,P3HT/CNT,34,48.8
+MCTS,Planner,P3HT/CNT,35,48.8
+MCTS,Planner,P3HT/CNT,36,48.8
+MCTS,Planner,P3HT/CNT,37,49.2
+MCTS,Planner,P3HT/CNT,38,49.6
+MCTS,Planner,P3HT/CNT,39,50.0
+MCTS,Planner,P3HT/CNT,40,50.8
+MCTS,Planner,P3HT/CNT,41,51.6
+MCTS,Planner,P3HT/CNT,42,52.4
+MCTS,Planner,P3HT/CNT,43,52.4
+MCTS,Planner,P3HT/CNT,44,53.6
+MCTS,Planner,P3HT/CNT,45,54.4
+MCTS,Planner,P3HT/CNT,46,54.8
+MCTS,Planner,P3HT/CNT,47,55.2
+MCTS,Planner,P3HT/CNT,48,56.8
+MCTS,Planner,P3HT/CNT,49,57.2
+MCTS,Planner,P3HT/CNT,50,58.0
+MCTS,Planner,Perovskite,1,0.0
+MCTS,Planner,Perovskite,2,0.0
+MCTS,Planner,Perovskite,3,0.0
+MCTS,Planner,Perovskite,4,0.0
+MCTS,Planner,Perovskite,5,0.0
+MCTS,Planner,Perovskite,6,0.0
+MCTS,Planner,Perovskite,7,0.0
+MCTS,Planner,Perovskite,8,0.0
+MCTS,Planner,Perovskite,9,0.0
+MCTS,Planner,Perovskite,10,0.0
+MCTS,Planner,Perovskite,11,0.0
+MCTS,Planner,Perovskite,12,0.0
+MCTS,Planner,Perovskite,13,0.4
+MCTS,Planner,Perovskite,14,0.4
+MCTS,Planner,Perovskite,15,0.4
+MCTS,Planner,Perovskite,16,0.4
+MCTS,Planner,Perovskite,17,0.4
+MCTS,Planner,Perovskite,18,0.4
+MCTS,Planner,Perovskite,19,0.4
+MCTS,Planner,Perovskite,20,0.4
+MCTS,Planner,Perovskite,21,0.4
+MCTS,Planner,Perovskite,22,0.8
+MCTS,Planner,Perovskite,23,1.2
+MCTS,Planner,Perovskite,24,1.2
+MCTS,Planner,Perovskite,25,1.2
+MCTS,Planner,Perovskite,26,1.2
+MCTS,Planner,Perovskite,27,1.2
+MCTS,Planner,Perovskite,28,1.2
+MCTS,Planner,Perovskite,29,1.2
+MCTS,Planner,Perovskite,30,1.2
+MCTS,Planner,Perovskite,31,1.2
+MCTS,Planner,Perovskite,32,1.2
+MCTS,Planner,Perovskite,33,1.2
+MCTS,Planner,Perovskite,34,1.2
+MCTS,Planner,Perovskite,35,1.6
+MCTS,Planner,Perovskite,36,1.6
+MCTS,Planner,Perovskite,37,1.6
+MCTS,Planner,Perovskite,38,2.0
+MCTS,Planner,Perovskite,39,2.0
+MCTS,Planner,Perovskite,40,2.0
+MCTS,Planner,Perovskite,41,2.0
+MCTS,Planner,Perovskite,42,2.0
+MCTS,Planner,Perovskite,43,2.0
+MCTS,Planner,Perovskite,44,2.0
+MCTS,Planner,Perovskite,45,2.0
+MCTS,Planner,Perovskite,46,2.8
+MCTS,Planner,Perovskite,47,2.8
+MCTS,Planner,Perovskite,48,3.2
+MCTS,Planner,Perovskite,49,3.2
+MCTS,Planner,Perovskite,50,3.6
+Pandora's Box,Stopping Rule,AgNP,1,0.0
+Pandora's Box,Stopping Rule,AgNP,2,0.0
+Pandora's Box,Stopping Rule,AgNP,3,15.6
+Pandora's Box,Stopping Rule,AgNP,4,19.6
+Pandora's Box,Stopping Rule,AgNP,5,23.2
+Pandora's Box,Stopping Rule,AgNP,6,28.0
+Pandora's Box,Stopping Rule,AgNP,7,31.2
+Pandora's Box,Stopping Rule,AgNP,8,34.0
+Pandora's Box,Stopping Rule,AgNP,9,38.0
+Pandora's Box,Stopping Rule,AgNP,10,41.2
+Pandora's Box,Stopping Rule,AgNP,11,47.2
+Pandora's Box,Stopping Rule,AgNP,12,50.4
+Pandora's Box,Stopping Rule,AgNP,13,53.2
+Pandora's Box,Stopping Rule,AgNP,14,55.6
+Pandora's Box,Stopping Rule,AgNP,15,59.2
+Pandora's Box,Stopping Rule,AgNP,16,62.0
+Pandora's Box,Stopping Rule,AgNP,17,64.0
+Pandora's Box,Stopping Rule,AgNP,18,66.4
+Pandora's Box,Stopping Rule,AgNP,19,67.2
+Pandora's Box,Stopping Rule,AgNP,20,68.8
+Pandora's Box,Stopping Rule,AgNP,21,70.8
+Pandora's Box,Stopping Rule,AgNP,22,72.4
+Pandora's Box,Stopping Rule,AgNP,23,73.2
+Pandora's Box,Stopping Rule,AgNP,24,74.8
+Pandora's Box,Stopping Rule,AgNP,25,75.2
+Pandora's Box,Stopping Rule,AgNP,26,76.4
+Pandora's Box,Stopping Rule,AgNP,27,76.8
+Pandora's Box,Stopping Rule,AgNP,28,77.6
+Pandora's Box,Stopping Rule,AgNP,29,78.0
+Pandora's Box,Stopping Rule,AgNP,30,78.0
+Pandora's Box,Stopping Rule,AgNP,31,79.2
+Pandora's Box,Stopping Rule,AgNP,32,81.6
+Pandora's Box,Stopping Rule,AgNP,33,82.4
+Pandora's Box,Stopping Rule,AgNP,34,82.8
+Pandora's Box,Stopping Rule,AgNP,35,83.6
+Pandora's Box,Stopping Rule,AgNP,36,83.6
+Pandora's Box,Stopping Rule,AgNP,37,84.4
+Pandora's Box,Stopping Rule,AgNP,38,84.8
+Pandora's Box,Stopping Rule,AgNP,39,85.6
+Pandora's Box,Stopping Rule,AgNP,40,85.6
+Pandora's Box,Stopping Rule,AgNP,41,86.0
+Pandora's Box,Stopping Rule,AgNP,42,86.4
+Pandora's Box,Stopping Rule,AgNP,43,86.8
+Pandora's Box,Stopping Rule,AgNP,44,86.8
+Pandora's Box,Stopping Rule,AgNP,45,87.2
+Pandora's Box,Stopping Rule,AgNP,46,87.6
+Pandora's Box,Stopping Rule,AgNP,47,88.0
+Pandora's Box,Stopping Rule,AgNP,48,88.4
+Pandora's Box,Stopping Rule,AgNP,49,88.4
+Pandora's Box,Stopping Rule,AgNP,50,89.2
+Pandora's Box,Stopping Rule,Crossed Barrel,1,0.0
+Pandora's Box,Stopping Rule,Crossed Barrel,2,0.0
+Pandora's Box,Stopping Rule,Crossed Barrel,3,1.6
+Pandora's Box,Stopping Rule,Crossed Barrel,4,3.6
+Pandora's Box,Stopping Rule,Crossed Barrel,5,6.0
+Pandora's Box,Stopping Rule,Crossed Barrel,6,8.8
+Pandora's Box,Stopping Rule,Crossed Barrel,7,10.8
+Pandora's Box,Stopping Rule,Crossed Barrel,8,12.4
+Pandora's Box,Stopping Rule,Crossed Barrel,9,14.0
+Pandora's Box,Stopping Rule,Crossed Barrel,10,16.0
+Pandora's Box,Stopping Rule,Crossed Barrel,11,17.6
+Pandora's Box,Stopping Rule,Crossed Barrel,12,19.6
+Pandora's Box,Stopping Rule,Crossed Barrel,13,22.4
+Pandora's Box,Stopping Rule,Crossed Barrel,14,22.4
+Pandora's Box,Stopping Rule,Crossed Barrel,15,25.2
+Pandora's Box,Stopping Rule,Crossed Barrel,16,29.2
+Pandora's Box,Stopping Rule,Crossed Barrel,17,30.8
+Pandora's Box,Stopping Rule,Crossed Barrel,18,32.0
+Pandora's Box,Stopping Rule,Crossed Barrel,19,32.8
+Pandora's Box,Stopping Rule,Crossed Barrel,20,34.8
+Pandora's Box,Stopping Rule,Crossed Barrel,21,37.6
+Pandora's Box,Stopping Rule,Crossed Barrel,22,38.0
+Pandora's Box,Stopping Rule,Crossed Barrel,23,39.6
+Pandora's Box,Stopping Rule,Crossed Barrel,24,42.0
+Pandora's Box,Stopping Rule,Crossed Barrel,25,43.2
+Pandora's Box,Stopping Rule,Crossed Barrel,26,45.2
+Pandora's Box,Stopping Rule,Crossed Barrel,27,47.6
+Pandora's Box,Stopping Rule,Crossed Barrel,28,49.2
+Pandora's Box,Stopping Rule,Crossed Barrel,29,51.6
+Pandora's Box,Stopping Rule,Crossed Barrel,30,52.4
+Pandora's Box,Stopping Rule,Crossed Barrel,31,53.6
+Pandora's Box,Stopping Rule,Crossed Barrel,32,54.8
+Pandora's Box,Stopping Rule,Crossed Barrel,33,56.0
+Pandora's Box,Stopping Rule,Crossed Barrel,34,57.2
+Pandora's Box,Stopping Rule,Crossed Barrel,35,58.8
+Pandora's Box,Stopping Rule,Crossed Barrel,36,59.2
+Pandora's Box,Stopping Rule,Crossed Barrel,37,59.6
+Pandora's Box,Stopping Rule,Crossed Barrel,38,61.2
+Pandora's Box,Stopping Rule,Crossed Barrel,39,61.6
+Pandora's Box,Stopping Rule,Crossed Barrel,40,62.4
+Pandora's Box,Stopping Rule,Crossed Barrel,41,66.0
+Pandora's Box,Stopping Rule,Crossed Barrel,42,67.6
+Pandora's Box,Stopping Rule,Crossed Barrel,43,68.8
+Pandora's Box,Stopping Rule,Crossed Barrel,44,70.8
+Pandora's Box,Stopping Rule,Crossed Barrel,45,71.6
+Pandora's Box,Stopping Rule,Crossed Barrel,46,74.0
+Pandora's Box,Stopping Rule,Crossed Barrel,47,75.2
+Pandora's Box,Stopping Rule,Crossed Barrel,48,76.8
+Pandora's Box,Stopping Rule,Crossed Barrel,49,79.2
+Pandora's Box,Stopping Rule,Crossed Barrel,50,80.8
+Pandora's Box,Stopping Rule,P3HT/CNT,1,0.0
+Pandora's Box,Stopping Rule,P3HT/CNT,2,0.0
+Pandora's Box,Stopping Rule,P3HT/CNT,3,10.0
+Pandora's Box,Stopping Rule,P3HT/CNT,4,13.2
+Pandora's Box,Stopping Rule,P3HT/CNT,5,16.8
+Pandora's Box,Stopping Rule,P3HT/CNT,6,19.6
+Pandora's Box,Stopping Rule,P3HT/CNT,7,22.8
+Pandora's Box,Stopping Rule,P3HT/CNT,8,24.0
+Pandora's Box,Stopping Rule,P3HT/CNT,9,25.6
+Pandora's Box,Stopping Rule,P3HT/CNT,10,26.8
+Pandora's Box,Stopping Rule,P3HT/CNT,11,28.8
+Pandora's Box,Stopping Rule,P3HT/CNT,12,29.6
+Pandora's Box,Stopping Rule,P3HT/CNT,13,32.0
+Pandora's Box,Stopping Rule,P3HT/CNT,14,33.2
+Pandora's Box,Stopping Rule,P3HT/CNT,15,33.6
+Pandora's Box,Stopping Rule,P3HT/CNT,16,34.8
+Pandora's Box,Stopping Rule,P3HT/CNT,17,36.0
+Pandora's Box,Stopping Rule,P3HT/CNT,18,36.4
+Pandora's Box,Stopping Rule,P3HT/CNT,19,37.2
+Pandora's Box,Stopping Rule,P3HT/CNT,20,39.2
+Pandora's Box,Stopping Rule,P3HT/CNT,21,39.6
+Pandora's Box,Stopping Rule,P3HT/CNT,22,40.4
+Pandora's Box,Stopping Rule,P3HT/CNT,23,40.8
+Pandora's Box,Stopping Rule,P3HT/CNT,24,41.2
+Pandora's Box,Stopping Rule,P3HT/CNT,25,42.4
+Pandora's Box,Stopping Rule,P3HT/CNT,26,43.6
+Pandora's Box,Stopping Rule,P3HT/CNT,27,44.4
+Pandora's Box,Stopping Rule,P3HT/CNT,28,45.2
+Pandora's Box,Stopping Rule,P3HT/CNT,29,45.6
+Pandora's Box,Stopping Rule,P3HT/CNT,30,46.8
+Pandora's Box,Stopping Rule,P3HT/CNT,31,48.0
+Pandora's Box,Stopping Rule,P3HT/CNT,32,48.8
+Pandora's Box,Stopping Rule,P3HT/CNT,33,48.8
+Pandora's Box,Stopping Rule,P3HT/CNT,34,49.2
+Pandora's Box,Stopping Rule,P3HT/CNT,35,50.0
+Pandora's Box,Stopping Rule,P3HT/CNT,36,50.8
+Pandora's Box,Stopping Rule,P3HT/CNT,37,51.2
+Pandora's Box,Stopping Rule,P3HT/CNT,38,51.6
+Pandora's Box,Stopping Rule,P3HT/CNT,39,52.4
+Pandora's Box,Stopping Rule,P3HT/CNT,40,53.2
+Pandora's Box,Stopping Rule,P3HT/CNT,41,53.6
+Pandora's Box,Stopping Rule,P3HT/CNT,42,54.0
+Pandora's Box,Stopping Rule,P3HT/CNT,43,54.8
+Pandora's Box,Stopping Rule,P3HT/CNT,44,55.6
+Pandora's Box,Stopping Rule,P3HT/CNT,45,56.8
+Pandora's Box,Stopping Rule,P3HT/CNT,46,57.6
+Pandora's Box,Stopping Rule,P3HT/CNT,47,58.8
+Pandora's Box,Stopping Rule,P3HT/CNT,48,59.2
+Pandora's Box,Stopping Rule,P3HT/CNT,49,59.6
+Pandora's Box,Stopping Rule,P3HT/CNT,50,60.0
+Pandora's Box,Stopping Rule,Perovskite,1,0.0
+Pandora's Box,Stopping Rule,Perovskite,2,0.0
+Pandora's Box,Stopping Rule,Perovskite,3,0.0
+Pandora's Box,Stopping Rule,Perovskite,4,0.0
+Pandora's Box,Stopping Rule,Perovskite,5,0.0
+Pandora's Box,Stopping Rule,Perovskite,6,0.0
+Pandora's Box,Stopping Rule,Perovskite,7,0.0
+Pandora's Box,Stopping Rule,Perovskite,8,0.0
+Pandora's Box,Stopping Rule,Perovskite,9,0.0
+Pandora's Box,Stopping Rule,Perovskite,10,0.0
+Pandora's Box,Stopping Rule,Perovskite,11,0.0
+Pandora's Box,Stopping Rule,Perovskite,12,0.0
+Pandora's Box,Stopping Rule,Perovskite,13,0.0
+Pandora's Box,Stopping Rule,Perovskite,14,0.4
+Pandora's Box,Stopping Rule,Perovskite,15,0.4
+Pandora's Box,Stopping Rule,Perovskite,16,0.8
+Pandora's Box,Stopping Rule,Perovskite,17,0.8
+Pandora's Box,Stopping Rule,Perovskite,18,0.8
+Pandora's Box,Stopping Rule,Perovskite,19,0.8
+Pandora's Box,Stopping Rule,Perovskite,20,0.8
+Pandora's Box,Stopping Rule,Perovskite,21,1.2
+Pandora's Box,Stopping Rule,Perovskite,22,1.6
+Pandora's Box,Stopping Rule,Perovskite,23,1.6
+Pandora's Box,Stopping Rule,Perovskite,24,1.6
+Pandora's Box,Stopping Rule,Perovskite,25,2.0
+Pandora's Box,Stopping Rule,Perovskite,26,2.0
+Pandora's Box,Stopping Rule,Perovskite,27,2.0
+Pandora's Box,Stopping Rule,Perovskite,28,2.0
+Pandora's Box,Stopping Rule,Perovskite,29,2.0
+Pandora's Box,Stopping Rule,Perovskite,30,2.0
+Pandora's Box,Stopping Rule,Perovskite,31,2.0
+Pandora's Box,Stopping Rule,Perovskite,32,2.0
+Pandora's Box,Stopping Rule,Perovskite,33,2.0
+Pandora's Box,Stopping Rule,Perovskite,34,2.0
+Pandora's Box,Stopping Rule,Perovskite,35,2.4
+Pandora's Box,Stopping Rule,Perovskite,36,2.4
+Pandora's Box,Stopping Rule,Perovskite,37,2.8
+Pandora's Box,Stopping Rule,Perovskite,38,2.8
+Pandora's Box,Stopping Rule,Perovskite,39,3.2
+Pandora's Box,Stopping Rule,Perovskite,40,3.6
+Pandora's Box,Stopping Rule,Perovskite,41,3.6
+Pandora's Box,Stopping Rule,Perovskite,42,3.6
+Pandora's Box,Stopping Rule,Perovskite,43,3.6
+Pandora's Box,Stopping Rule,Perovskite,44,3.6
+Pandora's Box,Stopping Rule,Perovskite,45,3.6
+Pandora's Box,Stopping Rule,Perovskite,46,4.0
+Pandora's Box,Stopping Rule,Perovskite,47,4.0
+Pandora's Box,Stopping Rule,Perovskite,48,4.4
+Pandora's Box,Stopping Rule,Perovskite,49,4.4
+Pandora's Box,Stopping Rule,Perovskite,50,5.2
+Sparse Sampling,Planner,AgNP,1,0.0
+Sparse Sampling,Planner,AgNP,2,0.0
+Sparse Sampling,Planner,AgNP,3,11.2
+Sparse Sampling,Planner,AgNP,4,13.6
+Sparse Sampling,Planner,AgNP,5,16.0
+Sparse Sampling,Planner,AgNP,6,23.6
+Sparse Sampling,Planner,AgNP,7,27.6
+Sparse Sampling,Planner,AgNP,8,30.8
+Sparse Sampling,Planner,AgNP,9,33.6
+Sparse Sampling,Planner,AgNP,10,38.0
+Sparse Sampling,Planner,AgNP,11,44.0
+Sparse Sampling,Planner,AgNP,12,49.2
+Sparse Sampling,Planner,AgNP,13,53.6
+Sparse Sampling,Planner,AgNP,14,54.8
+Sparse Sampling,Planner,AgNP,15,59.6
+Sparse Sampling,Planner,AgNP,16,63.6
+Sparse Sampling,Planner,AgNP,17,66.0
+Sparse Sampling,Planner,AgNP,18,68.4
+Sparse Sampling,Planner,AgNP,19,69.2
+Sparse Sampling,Planner,AgNP,20,71.6
+Sparse Sampling,Planner,AgNP,21,73.2
+Sparse Sampling,Planner,AgNP,22,74.8
+Sparse Sampling,Planner,AgNP,23,76.0
+Sparse Sampling,Planner,AgNP,24,76.4
+Sparse Sampling,Planner,AgNP,25,78.0
+Sparse Sampling,Planner,AgNP,26,78.8
+Sparse Sampling,Planner,AgNP,27,79.6
+Sparse Sampling,Planner,AgNP,28,80.8
+Sparse Sampling,Planner,AgNP,29,82.0
+Sparse Sampling,Planner,AgNP,30,82.8
+Sparse Sampling,Planner,AgNP,31,84.0
+Sparse Sampling,Planner,AgNP,32,84.4
+Sparse Sampling,Planner,AgNP,33,84.4
+Sparse Sampling,Planner,AgNP,34,84.8
+Sparse Sampling,Planner,AgNP,35,85.2
+Sparse Sampling,Planner,AgNP,36,86.4
+Sparse Sampling,Planner,AgNP,37,87.2
+Sparse Sampling,Planner,AgNP,38,87.2
+Sparse Sampling,Planner,AgNP,39,87.2
+Sparse Sampling,Planner,AgNP,40,87.6
+Sparse Sampling,Planner,AgNP,41,87.6
+Sparse Sampling,Planner,AgNP,42,88.0
+Sparse Sampling,Planner,AgNP,43,88.0
+Sparse Sampling,Planner,AgNP,44,88.0
+Sparse Sampling,Planner,AgNP,45,88.0
+Sparse Sampling,Planner,AgNP,46,88.8
+Sparse Sampling,Planner,AgNP,47,88.8
+Sparse Sampling,Planner,AgNP,48,88.8
+Sparse Sampling,Planner,AgNP,49,88.8
+Sparse Sampling,Planner,AgNP,50,89.6
+Sparse Sampling,Planner,Crossed Barrel,1,0.0
+Sparse Sampling,Planner,Crossed Barrel,2,0.0
+Sparse Sampling,Planner,Crossed Barrel,3,2.0
+Sparse Sampling,Planner,Crossed Barrel,4,5.2
+Sparse Sampling,Planner,Crossed Barrel,5,6.8
+Sparse Sampling,Planner,Crossed Barrel,6,9.2
+Sparse Sampling,Planner,Crossed Barrel,7,9.6
+Sparse Sampling,Planner,Crossed Barrel,8,11.2
+Sparse Sampling,Planner,Crossed Barrel,9,12.8
+Sparse Sampling,Planner,Crossed Barrel,10,15.2
+Sparse Sampling,Planner,Crossed Barrel,11,16.0
+Sparse Sampling,Planner,Crossed Barrel,12,18.0
+Sparse Sampling,Planner,Crossed Barrel,13,19.2
+Sparse Sampling,Planner,Crossed Barrel,14,20.8
+Sparse Sampling,Planner,Crossed Barrel,15,22.0
+Sparse Sampling,Planner,Crossed Barrel,16,24.0
+Sparse Sampling,Planner,Crossed Barrel,17,27.2
+Sparse Sampling,Planner,Crossed Barrel,18,29.6
+Sparse Sampling,Planner,Crossed Barrel,19,31.2
+Sparse Sampling,Planner,Crossed Barrel,20,32.8
+Sparse Sampling,Planner,Crossed Barrel,21,35.6
+Sparse Sampling,Planner,Crossed Barrel,22,36.4
+Sparse Sampling,Planner,Crossed Barrel,23,37.2
+Sparse Sampling,Planner,Crossed Barrel,24,37.6
+Sparse Sampling,Planner,Crossed Barrel,25,40.4
+Sparse Sampling,Planner,Crossed Barrel,26,40.8
+Sparse Sampling,Planner,Crossed Barrel,27,43.2
+Sparse Sampling,Planner,Crossed Barrel,28,43.6
+Sparse Sampling,Planner,Crossed Barrel,29,45.2
+Sparse Sampling,Planner,Crossed Barrel,30,46.8
+Sparse Sampling,Planner,Crossed Barrel,31,47.6
+Sparse Sampling,Planner,Crossed Barrel,32,48.8
+Sparse Sampling,Planner,Crossed Barrel,33,50.4
+Sparse Sampling,Planner,Crossed Barrel,34,51.2
+Sparse Sampling,Planner,Crossed Barrel,35,52.4
+Sparse Sampling,Planner,Crossed Barrel,36,52.4
+Sparse Sampling,Planner,Crossed Barrel,37,54.4
+Sparse Sampling,Planner,Crossed Barrel,38,57.6
+Sparse Sampling,Planner,Crossed Barrel,39,59.2
+Sparse Sampling,Planner,Crossed Barrel,40,62.0
+Sparse Sampling,Planner,Crossed Barrel,41,64.0
+Sparse Sampling,Planner,Crossed Barrel,42,64.8
+Sparse Sampling,Planner,Crossed Barrel,43,66.0
+Sparse Sampling,Planner,Crossed Barrel,44,67.2
+Sparse Sampling,Planner,Crossed Barrel,45,69.2
+Sparse Sampling,Planner,Crossed Barrel,46,72.0
+Sparse Sampling,Planner,Crossed Barrel,47,74.0
+Sparse Sampling,Planner,Crossed Barrel,48,77.2
+Sparse Sampling,Planner,Crossed Barrel,49,78.4
+Sparse Sampling,Planner,Crossed Barrel,50,81.2
+Sparse Sampling,Planner,P3HT/CNT,1,0.0
+Sparse Sampling,Planner,P3HT/CNT,2,0.0
+Sparse Sampling,Planner,P3HT/CNT,3,6.0
+Sparse Sampling,Planner,P3HT/CNT,4,8.0
+Sparse Sampling,Planner,P3HT/CNT,5,8.4
+Sparse Sampling,Planner,P3HT/CNT,6,9.6
+Sparse Sampling,Planner,P3HT/CNT,7,11.6
+Sparse Sampling,Planner,P3HT/CNT,8,13.2
+Sparse Sampling,Planner,P3HT/CNT,9,14.8
+Sparse Sampling,Planner,P3HT/CNT,10,15.6
+Sparse Sampling,Planner,P3HT/CNT,11,16.4
+Sparse Sampling,Planner,P3HT/CNT,12,18.8
+Sparse Sampling,Planner,P3HT/CNT,13,20.0
+Sparse Sampling,Planner,P3HT/CNT,14,22.4
+Sparse Sampling,Planner,P3HT/CNT,15,24.8
+Sparse Sampling,Planner,P3HT/CNT,16,27.6
+Sparse Sampling,Planner,P3HT/CNT,17,29.6
+Sparse Sampling,Planner,P3HT/CNT,18,30.8
+Sparse Sampling,Planner,P3HT/CNT,19,30.8
+Sparse Sampling,Planner,P3HT/CNT,20,31.2
+Sparse Sampling,Planner,P3HT/CNT,21,32.0
+Sparse Sampling,Planner,P3HT/CNT,22,34.0
+Sparse Sampling,Planner,P3HT/CNT,23,34.4
+Sparse Sampling,Planner,P3HT/CNT,24,34.4
+Sparse Sampling,Planner,P3HT/CNT,25,35.2
+Sparse Sampling,Planner,P3HT/CNT,26,35.2
+Sparse Sampling,Planner,P3HT/CNT,27,36.0
+Sparse Sampling,Planner,P3HT/CNT,28,36.4
+Sparse Sampling,Planner,P3HT/CNT,29,36.8
+Sparse Sampling,Planner,P3HT/CNT,30,38.0
+Sparse Sampling,Planner,P3HT/CNT,31,38.4
+Sparse Sampling,Planner,P3HT/CNT,32,39.2
+Sparse Sampling,Planner,P3HT/CNT,33,39.6
+Sparse Sampling,Planner,P3HT/CNT,34,40.0
+Sparse Sampling,Planner,P3HT/CNT,35,40.4
+Sparse Sampling,Planner,P3HT/CNT,36,40.8
+Sparse Sampling,Planner,P3HT/CNT,37,40.8
+Sparse Sampling,Planner,P3HT/CNT,38,42.4
+Sparse Sampling,Planner,P3HT/CNT,39,42.8
+Sparse Sampling,Planner,P3HT/CNT,40,43.6
+Sparse Sampling,Planner,P3HT/CNT,41,44.0
+Sparse Sampling,Planner,P3HT/CNT,42,44.0
+Sparse Sampling,Planner,P3HT/CNT,43,44.4
+Sparse Sampling,Planner,P3HT/CNT,44,45.2
+Sparse Sampling,Planner,P3HT/CNT,45,45.2
+Sparse Sampling,Planner,P3HT/CNT,46,46.0
+Sparse Sampling,Planner,P3HT/CNT,47,46.8
+Sparse Sampling,Planner,P3HT/CNT,48,48.4
+Sparse Sampling,Planner,P3HT/CNT,49,48.8
+Sparse Sampling,Planner,P3HT/CNT,50,49.6
+Sparse Sampling,Planner,Perovskite,1,0.0
+Sparse Sampling,Planner,Perovskite,2,0.0
+Sparse Sampling,Planner,Perovskite,3,0.0
+Sparse Sampling,Planner,Perovskite,4,0.0
+Sparse Sampling,Planner,Perovskite,5,0.0
+Sparse Sampling,Planner,Perovskite,6,0.0
+Sparse Sampling,Planner,Perovskite,7,0.0
+Sparse Sampling,Planner,Perovskite,8,0.0
+Sparse Sampling,Planner,Perovskite,9,0.0
+Sparse Sampling,Planner,Perovskite,10,0.0
+Sparse Sampling,Planner,Perovskite,11,0.0
+Sparse Sampling,Planner,Perovskite,12,0.0
+Sparse Sampling,Planner,Perovskite,13,0.0
+Sparse Sampling,Planner,Perovskite,14,0.0
+Sparse Sampling,Planner,Perovskite,15,0.0
+Sparse Sampling,Planner,Perovskite,16,0.0
+Sparse Sampling,Planner,Perovskite,17,0.0
+Sparse Sampling,Planner,Perovskite,18,0.0
+Sparse Sampling,Planner,Perovskite,19,0.0
+Sparse Sampling,Planner,Perovskite,20,0.0
+Sparse Sampling,Planner,Perovskite,21,0.0
+Sparse Sampling,Planner,Perovskite,22,0.0
+Sparse Sampling,Planner,Perovskite,23,0.0
+Sparse Sampling,Planner,Perovskite,24,0.0
+Sparse Sampling,Planner,Perovskite,25,0.8
+Sparse Sampling,Planner,Perovskite,26,0.8
+Sparse Sampling,Planner,Perovskite,27,0.8
+Sparse Sampling,Planner,Perovskite,28,0.8
+Sparse Sampling,Planner,Perovskite,29,0.8
+Sparse Sampling,Planner,Perovskite,30,0.8
+Sparse Sampling,Planner,Perovskite,31,0.8
+Sparse Sampling,Planner,Perovskite,32,0.8
+Sparse Sampling,Planner,Perovskite,33,0.8
+Sparse Sampling,Planner,Perovskite,34,0.8
+Sparse Sampling,Planner,Perovskite,35,0.8
+Sparse Sampling,Planner,Perovskite,36,0.8
+Sparse Sampling,Planner,Perovskite,37,0.8
+Sparse Sampling,Planner,Perovskite,38,1.2
+Sparse Sampling,Planner,Perovskite,39,1.6
+Sparse Sampling,Planner,Perovskite,40,1.6
+Sparse Sampling,Planner,Perovskite,41,1.6
+Sparse Sampling,Planner,Perovskite,42,1.6
+Sparse Sampling,Planner,Perovskite,43,2.4
+Sparse Sampling,Planner,Perovskite,44,2.4
+Sparse Sampling,Planner,Perovskite,45,2.4
+Sparse Sampling,Planner,Perovskite,46,2.4
+Sparse Sampling,Planner,Perovskite,47,2.4
+Sparse Sampling,Planner,Perovskite,48,2.4
+Sparse Sampling,Planner,Perovskite,49,2.4
+Sparse Sampling,Planner,Perovskite,50,2.4
+UCB-LCB,Stopping Rule,AgNP,1,0.0
+UCB-LCB,Stopping Rule,AgNP,2,0.0
+UCB-LCB,Stopping Rule,AgNP,3,16.8
+UCB-LCB,Stopping Rule,AgNP,4,21.6
+UCB-LCB,Stopping Rule,AgNP,5,26.0
+UCB-LCB,Stopping Rule,AgNP,6,31.2
+UCB-LCB,Stopping Rule,AgNP,7,34.4
+UCB-LCB,Stopping Rule,AgNP,8,37.2
+UCB-LCB,Stopping Rule,AgNP,9,42.0
+UCB-LCB,Stopping Rule,AgNP,10,44.8
+UCB-LCB,Stopping Rule,AgNP,11,50.8
+UCB-LCB,Stopping Rule,AgNP,12,53.6
+UCB-LCB,Stopping Rule,AgNP,13,56.4
+UCB-LCB,Stopping Rule,AgNP,14,58.0
+UCB-LCB,Stopping Rule,AgNP,15,60.4
+UCB-LCB,Stopping Rule,AgNP,16,62.0
+UCB-LCB,Stopping Rule,AgNP,17,62.0
+UCB-LCB,Stopping Rule,AgNP,18,62.8
+UCB-LCB,Stopping Rule,AgNP,19,63.2
+UCB-LCB,Stopping Rule,AgNP,20,63.6
+UCB-LCB,Stopping Rule,AgNP,21,63.6
+UCB-LCB,Stopping Rule,AgNP,22,63.6
+UCB-LCB,Stopping Rule,AgNP,23,63.6
+UCB-LCB,Stopping Rule,AgNP,24,63.6
+UCB-LCB,Stopping Rule,AgNP,25,63.6
+UCB-LCB,Stopping Rule,AgNP,26,64.0
+UCB-LCB,Stopping Rule,AgNP,27,64.4
+UCB-LCB,Stopping Rule,AgNP,28,64.8
+UCB-LCB,Stopping Rule,AgNP,29,64.8
+UCB-LCB,Stopping Rule,AgNP,30,64.8
+UCB-LCB,Stopping Rule,AgNP,31,64.8
+UCB-LCB,Stopping Rule,AgNP,32,65.2
+UCB-LCB,Stopping Rule,AgNP,33,65.2
+UCB-LCB,Stopping Rule,AgNP,34,65.2
+UCB-LCB,Stopping Rule,AgNP,35,65.2
+UCB-LCB,Stopping Rule,AgNP,36,65.2
+UCB-LCB,Stopping Rule,AgNP,37,65.2
+UCB-LCB,Stopping Rule,AgNP,38,65.2
+UCB-LCB,Stopping Rule,AgNP,39,65.2
+UCB-LCB,Stopping Rule,AgNP,40,65.2
+UCB-LCB,Stopping Rule,AgNP,41,65.2
+UCB-LCB,Stopping Rule,AgNP,42,65.2
+UCB-LCB,Stopping Rule,AgNP,43,65.2
+UCB-LCB,Stopping Rule,AgNP,44,65.2
+UCB-LCB,Stopping Rule,AgNP,45,65.2
+UCB-LCB,Stopping Rule,AgNP,46,65.2
+UCB-LCB,Stopping Rule,AgNP,47,65.2
+UCB-LCB,Stopping Rule,AgNP,48,65.2
+UCB-LCB,Stopping Rule,AgNP,49,65.2
+UCB-LCB,Stopping Rule,AgNP,50,65.2
+UCB-LCB,Stopping Rule,Crossed Barrel,1,0.0
+UCB-LCB,Stopping Rule,Crossed Barrel,2,0.0
+UCB-LCB,Stopping Rule,Crossed Barrel,3,9.2
+UCB-LCB,Stopping Rule,Crossed Barrel,4,14.4
+UCB-LCB,Stopping Rule,Crossed Barrel,5,19.2
+UCB-LCB,Stopping Rule,Crossed Barrel,6,21.6
+UCB-LCB,Stopping Rule,Crossed Barrel,7,23.6
+UCB-LCB,Stopping Rule,Crossed Barrel,8,24.0
+UCB-LCB,Stopping Rule,Crossed Barrel,9,24.8
+UCB-LCB,Stopping Rule,Crossed Barrel,10,24.8
+UCB-LCB,Stopping Rule,Crossed Barrel,11,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,12,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,13,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,14,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,15,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,16,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,17,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,18,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,19,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,20,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,21,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,22,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,23,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,24,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,25,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,26,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,27,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,28,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,29,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,30,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,31,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,32,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,33,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,34,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,35,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,36,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,37,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,38,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,39,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,40,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,41,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,42,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,43,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,44,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,45,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,46,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,47,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,48,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,49,25.2
+UCB-LCB,Stopping Rule,Crossed Barrel,50,25.2
+UCB-LCB,Stopping Rule,P3HT/CNT,1,0.0
+UCB-LCB,Stopping Rule,P3HT/CNT,2,0.0
+UCB-LCB,Stopping Rule,P3HT/CNT,3,17.6
+UCB-LCB,Stopping Rule,P3HT/CNT,4,24.4
+UCB-LCB,Stopping Rule,P3HT/CNT,5,30.0
+UCB-LCB,Stopping Rule,P3HT/CNT,6,34.4
+UCB-LCB,Stopping Rule,P3HT/CNT,7,38.8
+UCB-LCB,Stopping Rule,P3HT/CNT,8,43.2
+UCB-LCB,Stopping Rule,P3HT/CNT,9,47.2
+UCB-LCB,Stopping Rule,P3HT/CNT,10,48.8
+UCB-LCB,Stopping Rule,P3HT/CNT,11,50.8
+UCB-LCB,Stopping Rule,P3HT/CNT,12,53.6
+UCB-LCB,Stopping Rule,P3HT/CNT,13,54.8
+UCB-LCB,Stopping Rule,P3HT/CNT,14,55.2
+UCB-LCB,Stopping Rule,P3HT/CNT,15,55.6
+UCB-LCB,Stopping Rule,P3HT/CNT,16,55.6
+UCB-LCB,Stopping Rule,P3HT/CNT,17,55.6
+UCB-LCB,Stopping Rule,P3HT/CNT,18,55.6
+UCB-LCB,Stopping Rule,P3HT/CNT,19,55.6
+UCB-LCB,Stopping Rule,P3HT/CNT,20,55.6
+UCB-LCB,Stopping Rule,P3HT/CNT,21,55.6
+UCB-LCB,Stopping Rule,P3HT/CNT,22,55.6
+UCB-LCB,Stopping Rule,P3HT/CNT,23,55.6
+UCB-LCB,Stopping Rule,P3HT/CNT,24,56.0
+UCB-LCB,Stopping Rule,P3HT/CNT,25,56.0
+UCB-LCB,Stopping Rule,P3HT/CNT,26,56.0
+UCB-LCB,Stopping Rule,P3HT/CNT,27,56.0
+UCB-LCB,Stopping Rule,P3HT/CNT,28,56.0
+UCB-LCB,Stopping Rule,P3HT/CNT,29,56.0
+UCB-LCB,Stopping Rule,P3HT/CNT,30,56.0
+UCB-LCB,Stopping Rule,P3HT/CNT,31,56.4
+UCB-LCB,Stopping Rule,P3HT/CNT,32,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,33,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,34,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,35,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,36,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,37,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,38,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,39,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,40,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,41,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,42,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,43,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,44,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,45,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,46,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,47,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,48,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,49,56.8
+UCB-LCB,Stopping Rule,P3HT/CNT,50,56.8
+UCB-LCB,Stopping Rule,Perovskite,1,0.0
+UCB-LCB,Stopping Rule,Perovskite,2,0.0
+UCB-LCB,Stopping Rule,Perovskite,3,3.2
+UCB-LCB,Stopping Rule,Perovskite,4,4.8
+UCB-LCB,Stopping Rule,Perovskite,5,4.8
+UCB-LCB,Stopping Rule,Perovskite,6,4.8
+UCB-LCB,Stopping Rule,Perovskite,7,4.8
+UCB-LCB,Stopping Rule,Perovskite,8,4.8
+UCB-LCB,Stopping Rule,Perovskite,9,4.8
+UCB-LCB,Stopping Rule,Perovskite,10,4.8
+UCB-LCB,Stopping Rule,Perovskite,11,4.8
+UCB-LCB,Stopping Rule,Perovskite,12,4.8
+UCB-LCB,Stopping Rule,Perovskite,13,4.8
+UCB-LCB,Stopping Rule,Perovskite,14,4.8
+UCB-LCB,Stopping Rule,Perovskite,15,4.8
+UCB-LCB,Stopping Rule,Perovskite,16,4.8
+UCB-LCB,Stopping Rule,Perovskite,17,4.8
+UCB-LCB,Stopping Rule,Perovskite,18,4.8
+UCB-LCB,Stopping Rule,Perovskite,19,4.8
+UCB-LCB,Stopping Rule,Perovskite,20,4.8
+UCB-LCB,Stopping Rule,Perovskite,21,4.8
+UCB-LCB,Stopping Rule,Perovskite,22,4.8
+UCB-LCB,Stopping Rule,Perovskite,23,4.8
+UCB-LCB,Stopping Rule,Perovskite,24,4.8
+UCB-LCB,Stopping Rule,Perovskite,25,4.8
+UCB-LCB,Stopping Rule,Perovskite,26,4.8
+UCB-LCB,Stopping Rule,Perovskite,27,4.8
+UCB-LCB,Stopping Rule,Perovskite,28,4.8
+UCB-LCB,Stopping Rule,Perovskite,29,4.8
+UCB-LCB,Stopping Rule,Perovskite,30,4.8
+UCB-LCB,Stopping Rule,Perovskite,31,4.8
+UCB-LCB,Stopping Rule,Perovskite,32,4.8
+UCB-LCB,Stopping Rule,Perovskite,33,4.8
+UCB-LCB,Stopping Rule,Perovskite,34,4.8
+UCB-LCB,Stopping Rule,Perovskite,35,4.8
+UCB-LCB,Stopping Rule,Perovskite,36,4.8
+UCB-LCB,Stopping Rule,Perovskite,37,4.8
+UCB-LCB,Stopping Rule,Perovskite,38,4.8
+UCB-LCB,Stopping Rule,Perovskite,39,4.8
+UCB-LCB,Stopping Rule,Perovskite,40,4.8
+UCB-LCB,Stopping Rule,Perovskite,41,4.8
+UCB-LCB,Stopping Rule,Perovskite,42,4.8
+UCB-LCB,Stopping Rule,Perovskite,43,4.8
+UCB-LCB,Stopping Rule,Perovskite,44,4.8
+UCB-LCB,Stopping Rule,Perovskite,45,4.8
+UCB-LCB,Stopping Rule,Perovskite,46,4.8
+UCB-LCB,Stopping Rule,Perovskite,47,4.8
+UCB-LCB,Stopping Rule,Perovskite,48,4.8
+UCB-LCB,Stopping Rule,Perovskite,49,4.8
+UCB-LCB,Stopping Rule,Perovskite,50,4.8
+One-Step VOI,Stopping Rule,AgNP,1,0.0
+One-Step VOI,Stopping Rule,AgNP,2,0.0
+One-Step VOI,Stopping Rule,AgNP,3,15.6
+One-Step VOI,Stopping Rule,AgNP,4,19.6
+One-Step VOI,Stopping Rule,AgNP,5,23.2
+One-Step VOI,Stopping Rule,AgNP,6,28.0
+One-Step VOI,Stopping Rule,AgNP,7,31.2
+One-Step VOI,Stopping Rule,AgNP,8,34.0
+One-Step VOI,Stopping Rule,AgNP,9,38.0
+One-Step VOI,Stopping Rule,AgNP,10,41.2
+One-Step VOI,Stopping Rule,AgNP,11,47.2
+One-Step VOI,Stopping Rule,AgNP,12,50.4
+One-Step VOI,Stopping Rule,AgNP,13,53.2
+One-Step VOI,Stopping Rule,AgNP,14,55.6
+One-Step VOI,Stopping Rule,AgNP,15,59.2
+One-Step VOI,Stopping Rule,AgNP,16,62.0
+One-Step VOI,Stopping Rule,AgNP,17,64.0
+One-Step VOI,Stopping Rule,AgNP,18,66.4
+One-Step VOI,Stopping Rule,AgNP,19,67.2
+One-Step VOI,Stopping Rule,AgNP,20,68.8
+One-Step VOI,Stopping Rule,AgNP,21,70.8
+One-Step VOI,Stopping Rule,AgNP,22,72.4
+One-Step VOI,Stopping Rule,AgNP,23,73.2
+One-Step VOI,Stopping Rule,AgNP,24,74.8
+One-Step VOI,Stopping Rule,AgNP,25,75.2
+One-Step VOI,Stopping Rule,AgNP,26,76.4
+One-Step VOI,Stopping Rule,AgNP,27,76.8
+One-Step VOI,Stopping Rule,AgNP,28,77.6
+One-Step VOI,Stopping Rule,AgNP,29,78.0
+One-Step VOI,Stopping Rule,AgNP,30,78.0
+One-Step VOI,Stopping Rule,AgNP,31,79.2
+One-Step VOI,Stopping Rule,AgNP,32,80.8
+One-Step VOI,Stopping Rule,AgNP,33,81.6
+One-Step VOI,Stopping Rule,AgNP,34,82.0
+One-Step VOI,Stopping Rule,AgNP,35,82.8
+One-Step VOI,Stopping Rule,AgNP,36,82.8
+One-Step VOI,Stopping Rule,AgNP,37,84.0
+One-Step VOI,Stopping Rule,AgNP,38,84.4
+One-Step VOI,Stopping Rule,AgNP,39,85.2
+One-Step VOI,Stopping Rule,AgNP,40,85.2
+One-Step VOI,Stopping Rule,AgNP,41,85.6
+One-Step VOI,Stopping Rule,AgNP,42,86.0
+One-Step VOI,Stopping Rule,AgNP,43,86.4
+One-Step VOI,Stopping Rule,AgNP,44,86.4
+One-Step VOI,Stopping Rule,AgNP,45,86.8
+One-Step VOI,Stopping Rule,AgNP,46,87.2
+One-Step VOI,Stopping Rule,AgNP,47,87.6
+One-Step VOI,Stopping Rule,AgNP,48,88.0
+One-Step VOI,Stopping Rule,AgNP,49,88.0
+One-Step VOI,Stopping Rule,AgNP,50,88.8
+One-Step VOI,Stopping Rule,Crossed Barrel,1,0.0
+One-Step VOI,Stopping Rule,Crossed Barrel,2,0.0
+One-Step VOI,Stopping Rule,Crossed Barrel,3,1.6
+One-Step VOI,Stopping Rule,Crossed Barrel,4,3.6
+One-Step VOI,Stopping Rule,Crossed Barrel,5,6.0
+One-Step VOI,Stopping Rule,Crossed Barrel,6,8.8
+One-Step VOI,Stopping Rule,Crossed Barrel,7,10.8
+One-Step VOI,Stopping Rule,Crossed Barrel,8,12.4
+One-Step VOI,Stopping Rule,Crossed Barrel,9,14.0
+One-Step VOI,Stopping Rule,Crossed Barrel,10,16.0
+One-Step VOI,Stopping Rule,Crossed Barrel,11,17.6
+One-Step VOI,Stopping Rule,Crossed Barrel,12,19.6
+One-Step VOI,Stopping Rule,Crossed Barrel,13,22.4
+One-Step VOI,Stopping Rule,Crossed Barrel,14,22.4
+One-Step VOI,Stopping Rule,Crossed Barrel,15,25.2
+One-Step VOI,Stopping Rule,Crossed Barrel,16,29.2
+One-Step VOI,Stopping Rule,Crossed Barrel,17,30.8
+One-Step VOI,Stopping Rule,Crossed Barrel,18,32.0
+One-Step VOI,Stopping Rule,Crossed Barrel,19,32.8
+One-Step VOI,Stopping Rule,Crossed Barrel,20,34.8
+One-Step VOI,Stopping Rule,Crossed Barrel,21,37.6
+One-Step VOI,Stopping Rule,Crossed Barrel,22,38.0
+One-Step VOI,Stopping Rule,Crossed Barrel,23,39.6
+One-Step VOI,Stopping Rule,Crossed Barrel,24,42.0
+One-Step VOI,Stopping Rule,Crossed Barrel,25,43.2
+One-Step VOI,Stopping Rule,Crossed Barrel,26,45.2
+One-Step VOI,Stopping Rule,Crossed Barrel,27,47.6
+One-Step VOI,Stopping Rule,Crossed Barrel,28,49.2
+One-Step VOI,Stopping Rule,Crossed Barrel,29,51.6
+One-Step VOI,Stopping Rule,Crossed Barrel,30,52.4
+One-Step VOI,Stopping Rule,Crossed Barrel,31,53.6
+One-Step VOI,Stopping Rule,Crossed Barrel,32,54.8
+One-Step VOI,Stopping Rule,Crossed Barrel,33,56.0
+One-Step VOI,Stopping Rule,Crossed Barrel,34,57.2
+One-Step VOI,Stopping Rule,Crossed Barrel,35,58.8
+One-Step VOI,Stopping Rule,Crossed Barrel,36,59.2
+One-Step VOI,Stopping Rule,Crossed Barrel,37,59.6
+One-Step VOI,Stopping Rule,Crossed Barrel,38,61.2
+One-Step VOI,Stopping Rule,Crossed Barrel,39,61.6
+One-Step VOI,Stopping Rule,Crossed Barrel,40,62.4
+One-Step VOI,Stopping Rule,Crossed Barrel,41,66.0
+One-Step VOI,Stopping Rule,Crossed Barrel,42,67.6
+One-Step VOI,Stopping Rule,Crossed Barrel,43,68.8
+One-Step VOI,Stopping Rule,Crossed Barrel,44,70.8
+One-Step VOI,Stopping Rule,Crossed Barrel,45,71.6
+One-Step VOI,Stopping Rule,Crossed Barrel,46,74.0
+One-Step VOI,Stopping Rule,Crossed Barrel,47,75.2
+One-Step VOI,Stopping Rule,Crossed Barrel,48,76.8
+One-Step VOI,Stopping Rule,Crossed Barrel,49,79.2
+One-Step VOI,Stopping Rule,Crossed Barrel,50,80.8
+One-Step VOI,Stopping Rule,P3HT/CNT,1,0.0
+One-Step VOI,Stopping Rule,P3HT/CNT,2,0.0
+One-Step VOI,Stopping Rule,P3HT/CNT,3,10.8
+One-Step VOI,Stopping Rule,P3HT/CNT,4,14.4
+One-Step VOI,Stopping Rule,P3HT/CNT,5,18.0
+One-Step VOI,Stopping Rule,P3HT/CNT,6,20.8
+One-Step VOI,Stopping Rule,P3HT/CNT,7,24.0
+One-Step VOI,Stopping Rule,P3HT/CNT,8,25.2
+One-Step VOI,Stopping Rule,P3HT/CNT,9,26.8
+One-Step VOI,Stopping Rule,P3HT/CNT,10,28.0
+One-Step VOI,Stopping Rule,P3HT/CNT,11,30.4
+One-Step VOI,Stopping Rule,P3HT/CNT,12,31.2
+One-Step VOI,Stopping Rule,P3HT/CNT,13,34.0
+One-Step VOI,Stopping Rule,P3HT/CNT,14,35.2
+One-Step VOI,Stopping Rule,P3HT/CNT,15,35.6
+One-Step VOI,Stopping Rule,P3HT/CNT,16,36.8
+One-Step VOI,Stopping Rule,P3HT/CNT,17,38.0
+One-Step VOI,Stopping Rule,P3HT/CNT,18,38.8
+One-Step VOI,Stopping Rule,P3HT/CNT,19,39.6
+One-Step VOI,Stopping Rule,P3HT/CNT,20,41.6
+One-Step VOI,Stopping Rule,P3HT/CNT,21,42.4
+One-Step VOI,Stopping Rule,P3HT/CNT,22,43.2
+One-Step VOI,Stopping Rule,P3HT/CNT,23,43.6
+One-Step VOI,Stopping Rule,P3HT/CNT,24,44.0
+One-Step VOI,Stopping Rule,P3HT/CNT,25,45.2
+One-Step VOI,Stopping Rule,P3HT/CNT,26,46.0
+One-Step VOI,Stopping Rule,P3HT/CNT,27,47.2
+One-Step VOI,Stopping Rule,P3HT/CNT,28,47.6
+One-Step VOI,Stopping Rule,P3HT/CNT,29,48.0
+One-Step VOI,Stopping Rule,P3HT/CNT,30,49.2
+One-Step VOI,Stopping Rule,P3HT/CNT,31,50.4
+One-Step VOI,Stopping Rule,P3HT/CNT,32,51.2
+One-Step VOI,Stopping Rule,P3HT/CNT,33,51.2
+One-Step VOI,Stopping Rule,P3HT/CNT,34,51.6
+One-Step VOI,Stopping Rule,P3HT/CNT,35,52.4
+One-Step VOI,Stopping Rule,P3HT/CNT,36,53.2
+One-Step VOI,Stopping Rule,P3HT/CNT,37,53.6
+One-Step VOI,Stopping Rule,P3HT/CNT,38,54.0
+One-Step VOI,Stopping Rule,P3HT/CNT,39,54.8
+One-Step VOI,Stopping Rule,P3HT/CNT,40,55.2
+One-Step VOI,Stopping Rule,P3HT/CNT,41,55.6
+One-Step VOI,Stopping Rule,P3HT/CNT,42,56.0
+One-Step VOI,Stopping Rule,P3HT/CNT,43,56.4
+One-Step VOI,Stopping Rule,P3HT/CNT,44,57.2
+One-Step VOI,Stopping Rule,P3HT/CNT,45,58.4
+One-Step VOI,Stopping Rule,P3HT/CNT,46,59.2
+One-Step VOI,Stopping Rule,P3HT/CNT,47,60.4
+One-Step VOI,Stopping Rule,P3HT/CNT,48,60.8
+One-Step VOI,Stopping Rule,P3HT/CNT,49,61.2
+One-Step VOI,Stopping Rule,P3HT/CNT,50,61.6
+One-Step VOI,Stopping Rule,Perovskite,1,0.0
+One-Step VOI,Stopping Rule,Perovskite,2,0.0
+One-Step VOI,Stopping Rule,Perovskite,3,0.0
+One-Step VOI,Stopping Rule,Perovskite,4,0.0
+One-Step VOI,Stopping Rule,Perovskite,5,0.0
+One-Step VOI,Stopping Rule,Perovskite,6,0.0
+One-Step VOI,Stopping Rule,Perovskite,7,0.0
+One-Step VOI,Stopping Rule,Perovskite,8,0.0
+One-Step VOI,Stopping Rule,Perovskite,9,0.0
+One-Step VOI,Stopping Rule,Perovskite,10,0.0
+One-Step VOI,Stopping Rule,Perovskite,11,0.0
+One-Step VOI,Stopping Rule,Perovskite,12,0.0
+One-Step VOI,Stopping Rule,Perovskite,13,0.0
+One-Step VOI,Stopping Rule,Perovskite,14,0.4
+One-Step VOI,Stopping Rule,Perovskite,15,0.4
+One-Step VOI,Stopping Rule,Perovskite,16,0.8
+One-Step VOI,Stopping Rule,Perovskite,17,0.8
+One-Step VOI,Stopping Rule,Perovskite,18,0.8
+One-Step VOI,Stopping Rule,Perovskite,19,0.8
+One-Step VOI,Stopping Rule,Perovskite,20,0.8
+One-Step VOI,Stopping Rule,Perovskite,21,1.2
+One-Step VOI,Stopping Rule,Perovskite,22,1.6
+One-Step VOI,Stopping Rule,Perovskite,23,1.6
+One-Step VOI,Stopping Rule,Perovskite,24,1.6
+One-Step VOI,Stopping Rule,Perovskite,25,1.6
+One-Step VOI,Stopping Rule,Perovskite,26,1.6
+One-Step VOI,Stopping Rule,Perovskite,27,1.6
+One-Step VOI,Stopping Rule,Perovskite,28,1.6
+One-Step VOI,Stopping Rule,Perovskite,29,1.6
+One-Step VOI,Stopping Rule,Perovskite,30,1.6
+One-Step VOI,Stopping Rule,Perovskite,31,1.6
+One-Step VOI,Stopping Rule,Perovskite,32,1.6
+One-Step VOI,Stopping Rule,Perovskite,33,1.6
+One-Step VOI,Stopping Rule,Perovskite,34,1.6
+One-Step VOI,Stopping Rule,Perovskite,35,2.0
+One-Step VOI,Stopping Rule,Perovskite,36,2.0
+One-Step VOI,Stopping Rule,Perovskite,37,2.4
+One-Step VOI,Stopping Rule,Perovskite,38,2.4
+One-Step VOI,Stopping Rule,Perovskite,39,2.8
+One-Step VOI,Stopping Rule,Perovskite,40,3.2
+One-Step VOI,Stopping Rule,Perovskite,41,3.2
+One-Step VOI,Stopping Rule,Perovskite,42,3.2
+One-Step VOI,Stopping Rule,Perovskite,43,3.2
+One-Step VOI,Stopping Rule,Perovskite,44,3.2
+One-Step VOI,Stopping Rule,Perovskite,45,3.2
+One-Step VOI,Stopping Rule,Perovskite,46,3.6
+One-Step VOI,Stopping Rule,Perovskite,47,3.6
+One-Step VOI,Stopping Rule,Perovskite,48,4.0
+One-Step VOI,Stopping Rule,Perovskite,49,4.0
+One-Step VOI,Stopping Rule,Perovskite,50,4.4
