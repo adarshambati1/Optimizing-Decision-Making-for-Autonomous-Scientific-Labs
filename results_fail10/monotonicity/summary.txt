@@ -1,0 +1,9 @@
+Monotonicity of the one-step stopping problem: default settings, 100 seeds per dataset, GP-EI run to the full budget.
+
+agnp            campaigns  100 | violate 56.0% | post-stop steps saying 'continue'  8.2% | median max VOI/cost after stop 1.26 | re-entries caused by refit 37%, reading 62%, other 1% | utility: first stop +0.441, after following re-entries +0.562
+crossed_barrel  campaigns  100 | violate 83.0% | post-stop steps saying 'continue' 21.1% | median max VOI/cost after stop 3.05 | re-entries caused by refit 26%, reading 73%, other 1% | utility: first stop +0.246, after following re-entries +0.275
+p3ht            campaigns  100 | violate 66.0% | post-stop steps saying 'continue' 16.7% | median max VOI/cost after stop 2.58 | re-entries caused by refit 47%, reading 52%, other 1% | utility: first stop +0.315, after following re-entries +0.126
+perovskite      campaigns  100 | violate 54.0% | post-stop steps saying 'continue' 11.0% | median max VOI/cost after stop 1.34 | re-entries caused by refit 66%, reading 34%, other 0% | utility: first stop -0.069, after following re-entries -0.177
+ALL             campaigns  400 | violate 64.8% | post-stop steps saying 'continue' 14.2% | median max VOI/cost after stop 1.95 | re-entries caused by refit 42%, reading 58%, other 1% | utility: first stop +0.233, after following re-entries +0.197
+
+In violating campaigns, following the re-entries instead of stopping at the first stop changes net utility by -0.057 on average (SE 0.035, n=259).

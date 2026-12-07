@@ -21,10 +21,9 @@ import pandas as pd  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 # label offsets in points (dx, dy); tuned so no two labels collide
-OFFSET = {"fs2": (-7, 12), "bb2": (7, 4), "voi_rule": (-7, 0), "ss2": (-4, -48), "kg_stop_1": (7, -4),
-          "mcts": (7, -6), "pandora_stop": (7, 0), "ucb_lcb_4": (7, -6), "gate_hard_voi": (-7, 0),
-          "ei": (7, 0), "kg": (7, 0)}
-LEADER = {"ss2"}   # labels placed away from a crowded point get a thin leader line
+OFFSET = {"fs2": (-7, 12), "bb2": (7, 14), "voi_rule": (-7, 0), "ss2": (7, 0), "mcts": (7, -6),
+          "pandora_stop": (-7, 0), "ucb_lcb_4": (7, -6), "gate_hard_voi": (7, 0), "ei": (7, 0)}
+LEADER = set()   # labels placed away from a crowded point get a thin leader line
 
 
 def main():

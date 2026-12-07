@@ -26,15 +26,16 @@ ROLES = {  # role -> (color, marker, legend label)
     "planner": ("#00b894", "^", "Look-ahead planner"),
     "learned": ("#f2a600", "D", "Learned stopper"),
 }
-SHORT = {"ei": "GP-EI", "kg": "KG", "voi_rule": "One-step VOI (ours)", "kg_stop_1": "Cost-aware KG",
+SHORT = {"ei": "GP-EI", "bb2": "Branch and bound d2", "voi_rule": "One-step VOI (ours)", "kg_stop_1": "Cost-aware KG",
          "pandora_stop": "Pandora (Xie et al.)", "ucb_lcb_4": "UCB-LCB (Makarova et al.)", "fs2": "Forward search d2", "ss2": "Sparse sampling d2",
          "mcts": "MCTS", "gate_hard_voi": "Learned gate"}
-OFFSET = {"fs2": (7, 6), "voi_rule": (-8, 7), "ss2": (-8, -10), "kg_stop_1": (7, -6),
-          "mcts": (7, -6), "pandora_stop": (7, -3), "ucb_lcb_4": (7, -13), "gate_hard_voi": (-8, 8), "ei": (7, -4), "kg": (7, 4)}
+OFFSET = {"fs2": (-8, 16), "bb2": (8, 10), "voi_rule": (-8, 0), "ss2": (8, 0), "kg_stop_1": (7, -6),
+          "mcts": (7, -6), "pandora_stop": (-8, 0), "ucb_lcb_4": (7, -13), "gate_hard_voi": (8, 0), "ei": (7, -4)}
 
 
 def main():
     t = pd.read_csv(RESULTS / "table.csv", index_col="agent")
+    t = t[t.role.isin(ROLES)]   # the main table only; appendix agents are not plotted
     apply_style()
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
     tie = t.loc["voi_rule", "net_utility"]

@@ -1,22 +1,27 @@
-"""The paper's headline table: 10 agents, paired tests against the one-step rule, Holm-corrected.
+"""The paper's headline table: 9 main agents + 1 appendix agent, paired tests against the one-step
+rule, Holm-corrected.
 
     python experiments/headline.py          # reads results/leaderboard/campaigns.csv; no new runs
 
 Agents are fixed in advance by role, not picked by score: one canonical configuration per
 idea, the same configurations the other studies use (sweep, robustness, estimated model).
 
-    never stops        ei (Liang et al.'s method), kg (knowledge gradient picks)
-    stopping rule      voi_rule (ours: one-step KG under the task reward), kg_stop_1 (cost-aware
-                       KG, exchange rate chosen in hindsight), pandora_stop (Xie et al. 2025),
-                       ucb_lcb_4 (UCB-LCB regret bound, Makarova et al. 2022, threshold chosen in
-                       hindsight). All four pick with GP-EI or KG; only the stopping test differs.
-    planners           fs2 (forward search), ss2 (sparse sampling), mcts
+    never stops        ei (Liang et al.'s method)
+    stopping rule      voi_rule (ours: one-step VOI under the task reward), pandora_stop (Xie et
+                       al. 2025), ucb_lcb_4 (UCB-LCB regret bound, Makarova et al. 2022, threshold
+                       chosen in hindsight). All pick with GP-EI; only the stopping test differs.
+    planner            fs2 (forward search), bb2 (branch and bound), ss2 (sparse sampling), mcts
     learned            gate_hard_voi (the learned stopping gate)
+    appendix           kg_stop_1 (cost-aware KG: KG picks and stops, exchange rate chosen in
+                       hindsight). In the paper's appendix, not its main table.
+
+The never-stopping KG picker is left out: the picker comparison uses the textbook pickers
+(quantile, Thompson, UCB1, greedy; ADM ch. 15) instead: results_fail10/README.md.
 
 Every agent is compared with voi_rule on the same 250 seeds x 4 datasets. Overall: the
 per-seed mean over datasets (datasets weighted equally, as in the leaderboard), a paired
-z-test, two-sided p, and Holm's correction across the 9 comparisons. Per dataset: the
-same test, Holm-corrected across all 36 agent x dataset comparisons. (DESPOT, sunsetted,
+z-test, two-sided p, and Holm's correction across the 9 comparisons (8 main + the appendix agent). Per dataset:
+the same test, Holm-corrected across all 36 agent x dataset comparisons. (DESPOT, sunsetted,
 was a tenth agent in an earlier version; it tied the one-step rule, 0.276 vs 0.277.)
 
 Writes results/headline/{table.csv, summary.txt}.
@@ -35,15 +40,15 @@ SOURCE = results("leaderboard") / "campaigns.csv"
 REF = "voi_rule"
 AGENTS = {  # agent -> (role, label)
     "ei": ("never stops", "GP-EI (Liang et al.)"),
-    "kg": ("never stops", "Knowledge gradient"),
     "voi_rule": ("stopping rule", "One-step VOI rule (ours)"),
-    "kg_stop_1": ("stopping rule", "Cost-aware KG (lam tuned in hindsight)"),
     "pandora_stop": ("stopping rule", "Pandora's Box stopping (Xie et al.)"),
     "ucb_lcb_4": ("stopping rule", "UCB-LCB stopping (c in hindsight)"),
     "fs2": ("planner", "Forward search, depth 2"),
+    "bb2": ("planner", "Branch and bound, depth 2"),
     "ss2": ("planner", "Sparse sampling, depth 2"),
     "mcts": ("planner", "MCTS, 200 simulations"),
     "gate_hard_voi": ("learned", "Learned stopping gate"),
+    "kg_stop_1": ("appendix", "Cost-aware KG (lam tuned in hindsight)"),
 }
 
 

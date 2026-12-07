@@ -1,0 +1,23 @@
+Default settings, 250 paired seeds per dataset. Mean net utility.
+
+dataset        p3ht  perovskite  crossed_barrel  agnp  mean  experiments  sec/campaign
+agent                                                                                 
+fs2           0.399      -0.063           0.314 0.545 0.298       13.031         0.153
+voi_rule      0.385      -0.058           0.295 0.487 0.277       13.009         0.064
+kg_voi        0.344      -0.072           0.323 0.495 0.273       12.181         0.284
+kg_stop_1     0.337      -0.109           0.342 0.505 0.268       16.150         0.330
+kg_stop_3     0.338      -0.155           0.320 0.500 0.251       22.332         0.576
+pandora_stop  0.307      -0.115           0.314 0.457 0.241       22.899         0.149
+kg_stop_0.3   0.319      -0.049           0.251 0.431 0.238       10.401         0.187
+kg_stop_10    0.299      -0.240           0.302 0.452 0.203       29.103         0.733
+kg_stop_0.1   0.347      -0.043           0.110 0.206 0.155        5.671         0.073
+kg           -0.038      -0.413           0.233 0.288 0.017       50.000         0.973
+ei           -0.006      -0.450           0.213 0.296 0.013       50.000         0.293
+
+Paired differences (a - b, z):
+  kg - ei: +0.004 (z +0.3)   picker: KG vs EI, both never stop
+  kg_voi - voi_rule: -0.005 (z -0.3)   picker: KG vs EI, both stop with one-step VOI
+  voi_rule - kg_stop_1: +0.009 (z +0.5)   reward: task commit/abandon VOI vs KG stopping at the best lam (kg_stop_1, chosen in hindsight)
+  fs2 - voi_rule: +0.021 (z +1.2)   reference: depth-2 forward search vs one-step VOI
+
+Per-dataset best lam for kg_stop (it does not transfer if these differ): p3ht kg_stop_0.1, perovskite kg_stop_0.1, crossed_barrel kg_stop_1, agnp kg_stop_1

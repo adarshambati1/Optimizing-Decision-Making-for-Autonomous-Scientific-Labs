@@ -1,0 +1,20 @@
+Default settings, 250 paired seeds per dataset. Mean net utility.
+
+dataset        p3ht  perovskite  crossed_barrel  agnp  mean  experiments  sec/campaign
+agent                                                                                 
+voi_rule      0.385      -0.058           0.295 0.487 0.277       13.009         0.064
+pandora_stop  0.307      -0.115           0.314 0.457 0.241       22.899         0.118
+ucb_lcb_4     0.319      -0.033           0.132 0.434 0.213       10.162         0.029
+ucb_lcb_6     0.291      -0.019           0.048 0.334 0.164        5.802         0.012
+ucb_lcb_8     0.345      -0.018           0.037 0.171 0.134        4.136         0.007
+ucb_lcb_2     0.044      -0.175           0.171 0.298 0.084       39.370         0.223
+ucb_lcb_1    -0.006      -0.442           0.213 0.296 0.015       49.816         0.293
+ei           -0.006      -0.450           0.213 0.296 0.013       50.000         0.277
+
+Paired differences (a - b, z):
+  voi_rule - ucb_lcb_4: +0.064 (z +4.8)   one-step VOI vs UCB-LCB at the best c (ucb_lcb_4, chosen in hindsight)
+  voi_rule - ucb_lcb_1: +0.262 (z +16.9)   one-step VOI vs UCB-LCB at the paper's default c = 1
+  pandora_stop - ucb_lcb_4: +0.028 (z +1.9)   Pandora vs UCB-LCB at the best c
+  ucb_lcb_4 - ei: +0.200 (z +12.7)   UCB-LCB at the best c vs never stopping
+
+Per-dataset best c (it does not transfer if these differ): p3ht ucb_lcb_8, perovskite ucb_lcb_8, crossed_barrel ucb_lcb_1, agnp ucb_lcb_4

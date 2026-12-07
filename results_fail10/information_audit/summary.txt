@@ -1,0 +1,55 @@
+Share of campaigns whose decisions changed when the agent was told a different setting
+(world unchanged; 'repeat' should be 0 for a deterministic agent):
+
+                    budget  commit_cost  cost  noise  repeat            family
+agent                                                                         
+kg_stop_1             0.05         0.09  0.79   1.00    0.00          baseline
+kg_voi                0.04         0.39  0.55   0.93    0.00          baseline
+pandora_stop          0.39         0.06  0.60   0.97    0.00          baseline
+kg                    1.00         0.07  0.00   1.00    0.00          baseline
+mcts                  0.97         0.96  0.95   1.00    0.00          baseline
+ucb_lcb_4             0.04         0.19  0.00   0.90    0.00          baseline
+voi_rule              0.07         0.33  0.51   0.91    0.00          baseline
+ei                    1.00         0.03  0.00   1.00    0.00          baseline
+gate_easy_voi         0.60         0.20  0.21   1.00    0.00      learned gate
+gate_hard             0.39         0.28  0.00   0.97    0.00      learned gate
+gate_hard_voi         0.44         0.23  0.38   0.97    0.00      learned gate
+gate_easy             0.76         0.53  0.00   1.00    0.00      learned gate
+ss3                   0.45         0.54  0.78   1.00    0.00    online planner
+ss2_m3                0.31         0.56  0.69   0.95    0.00    online planner
+ss2_ei                0.28         0.19  0.62   0.94    0.00    online planner
+ss2                   0.30         0.50  0.65   0.99    0.00    online planner
+ss3_ei                0.44         0.17  0.62   0.97    0.00    online planner
+bb2                   0.07         0.85  0.78   0.96    0.00    online planner
+fs3_ei                0.12         0.21  0.65   0.91    0.00    online planner
+fs3                   0.11         0.88  0.80   0.97    0.00    online planner
+fs2_ei                0.11         0.21  0.55   0.91    0.00    online planner
+fs2                   0.07         0.85  0.78   0.96    0.00    online planner
+fs1                   0.06         0.70  0.56   0.90    0.00    online planner
+bb3                   0.11         0.88  0.80   0.97    0.00    online planner
+voi_greedy            0.40         0.28  0.53   0.94    0.00  picker x stopper
+voi_ei                0.07         0.33  0.51   0.91    0.00  picker x stopper
+voi_quantile          0.09         0.36  0.60   0.91    0.00  picker x stopper
+never_ucb1            1.00         0.04  0.00   1.00    0.00  picker x stopper
+mcts_mcts             0.97         0.96  0.95   1.00    0.00  picker x stopper
+never_quantile        1.00         0.01  0.00   1.00    0.00  picker x stopper
+never_greedy          1.00         0.09  0.00   1.00    0.00  picker x stopper
+never_ei              1.00         0.03  0.00   1.00    0.00  picker x stopper
+mcts_ucb1             0.74         0.72  0.74   0.99    0.00  picker x stopper
+mcts_thompson         0.97         0.95  0.95   1.00    0.00  picker x stopper
+mcts_quantile         0.68         0.64  0.72   0.99    0.00  picker x stopper
+voi_thompson          0.26         0.34  0.54   0.94    0.00  picker x stopper
+mcts_greedy           0.76         0.59  0.71   1.00    0.00  picker x stopper
+mcts_ei               0.66         0.61  0.70   0.97    0.00  picker x stopper
+never_thompson        1.00         0.07  0.00   1.00    0.00  picker x stopper
+voi_ucb1              0.17         0.41  0.59   0.93    0.00  picker x stopper
+mcts_cem_synthetic    0.96         0.95  0.95   0.99    0.00        tuned MCTS
+mcts_cem_real         0.97         0.96  0.96   0.99    0.00        tuned MCTS
+mcts_cem_default      0.97         0.96  0.95   1.00    0.00        tuned MCTS
+
+Agents with identical decisions on every campaign:
+  bb2 = fs2
+  bb3 = fs3
+  ei = never_ei
+  mcts = mcts_cem_default = mcts_mcts
+  voi_ei = voi_rule

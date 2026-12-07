@@ -1,4 +1,4 @@
-"""Shared setup for the Results and Analysis figures: the 11 agents, their families, names, colors.
+"""Shared setup for the Results and Analysis figures: the 9 main-table agents, their families, names, colors.
 
 Every figure script in figure_*/ imports this. Sources (read only, never written):
     results/leaderboard/campaigns.csv     the last leaderboard run (Figures 1, 2, 4)
@@ -27,10 +27,11 @@ FAMILY_STYLE = {  # family -> (color, marker); the headline figure's palette
     "Never Stops": ("#257de0", "s"),
 }
 
-# agent -> (family, table name, short plot label), in display order within each family
+# agent -> (family, table name, short plot label), in display order within each family.
+# The paper's main table. Cost-aware KG (kg_stop_1) is in the appendix; the never-stopping KG
+# picker is dropped (the textbook pickers cover the picker comparison).
 AGENTS = {
     "voi_rule": ("Stopping Rule", "One-Step VOI Rule", "One-Step VOI"),
-    "kg_stop_1": ("Stopping Rule", "Cost-Aware Knowledge Gradient", "Cost-Aware KG"),
     "pandora_stop": ("Stopping Rule", "Pandora's Box Stopping", "Pandora's Box"),
     "ucb_lcb_4": ("Stopping Rule", "UCB-LCB Regret Stopping", "UCB-LCB"),
     "fs2": ("Planner", "Forward Search", "Forward Search"),
@@ -39,7 +40,6 @@ AGENTS = {
     "mcts": ("Planner", "MCTS", "MCTS"),
     "gate_hard_voi": ("Learned", "Learned Stopping Gate", "Learned Gate"),
     "ei": ("Never Stops", "GP-EI", "GP-EI"),
-    "kg": ("Never Stops", "Knowledge Gradient", "KG"),
 }
 FAMILY = {a: v[0] for a, v in AGENTS.items()}
 NAME = {a: v[1] for a, v in AGENTS.items()}

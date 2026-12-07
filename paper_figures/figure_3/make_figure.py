@@ -25,7 +25,8 @@ DASHES = ["-", "--", ":", "-."]   # line style tells agents within a family apar
 
 def main():
     df = pd.read_csv(HERE / "data" / "campaigns.csv")
-    assert set(df.agent) == set(AGENTS), sorted(set(AGENTS) ^ set(df.agent))
+    assert set(AGENTS) <= set(df.agent), sorted(set(AGENTS) - set(df.agent))
+    df = df[df.agent.isin(AGENTS)]   # the data also has the appendix agents
     rows = [dict(Agent=SHORT[a], Family=FAMILY[a], Dataset=DS_LABEL[ds], Experiments=t,
                  **{"Best Guess Top 5% (%)": 100 * (g.identified <= t).mean()})
             for (a, ds), g in df.groupby(["agent", "dataset"]) for t in range(1, CAP + 1)]

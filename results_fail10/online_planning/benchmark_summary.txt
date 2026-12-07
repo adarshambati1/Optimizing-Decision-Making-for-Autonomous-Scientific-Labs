@@ -1,0 +1,310 @@
+       dataset   policy  net_utility  net_se  hit_target  abandon  n_measure   sec   n
+          agnp      ss3        0.578   0.020       0.860    0.048     18.704 3.747 250
+          agnp      ss2        0.560   0.023       0.816    0.064     16.264 0.374 250
+          agnp      bb3        0.558   0.025       0.792    0.040     13.832 2.400 250
+          agnp      fs3        0.558   0.025       0.792    0.040     13.832 3.348 250
+          agnp   ss2_m3        0.552   0.022       0.836    0.060     19.028 0.161 250
+          agnp      bb2        0.545   0.025       0.784    0.044     14.388 0.152 250
+          agnp      fs2        0.545   0.025       0.784    0.044     14.388 0.169 250
+          agnp     mcts        0.542   0.024       0.784    0.100     15.180 1.277 250
+          agnp   ss2_ei        0.521   0.025       0.772    0.088     16.008 0.366 250
+          agnp   ss3_ei        0.520   0.025       0.788    0.076     17.544 3.507 250
+          agnp      fs1        0.498   0.027       0.700    0.164     11.848 0.042 250
+          agnp voi_rule        0.487   0.028       0.696    0.152     12.420 0.044 250
+          agnp   fs3_ei        0.486   0.027       0.704    0.148     13.256 3.190 250
+          agnp   fs2_ei        0.482   0.028       0.696    0.148     12.928 0.150 250
+          agnp       ei        0.296   0.019       0.896    0.000     50.000 0.243 250
+crossed_barrel   ss2_m3        0.396   0.027       0.780    0.024     28.660 0.366 250
+crossed_barrel   ss3_ei        0.389   0.028       0.784    0.024     29.728 6.023 250
+crossed_barrel   ss2_ei        0.368   0.029       0.724    0.032     25.904 0.770 250
+crossed_barrel   fs2_ei        0.349   0.031       0.632    0.060     18.916 0.306 250
+crossed_barrel   fs3_ei        0.342   0.031       0.640    0.044     20.284 5.015 250
+crossed_barrel      ss3        0.326   0.031       0.716    0.012     29.096 5.860 250
+crossed_barrel   ds3_ei        0.321   0.031       0.628    0.072     21.460 0.779 250
+crossed_barrel      ss2        0.319   0.031       0.676    0.060     26.312 0.767 250
+crossed_barrel   gs3_ei        0.315   0.031       0.588    0.064     17.908 0.731 250
+crossed_barrel      bb2        0.314   0.032       0.576    0.076     16.972 0.251 250
+crossed_barrel      fs2        0.314   0.032       0.576    0.076     16.972 0.258 250
+crossed_barrel ds3_p100        0.312   0.030       0.604    0.120     20.384 1.788 250
+crossed_barrel      gs3        0.307   0.032       0.552    0.072     15.248 0.585 250
+crossed_barrel      ds3        0.300   0.031       0.612    0.100     22.188 0.801 250
+crossed_barrel      bb3        0.300   0.032       0.568    0.076     17.588 4.379 250
+crossed_barrel      fs3        0.300   0.032       0.568    0.076     17.588 4.248 250
+crossed_barrel voi_rule        0.295   0.032       0.556    0.076     16.816 0.132 250
+crossed_barrel     mcts        0.295   0.030       0.596    0.100     21.140 1.748 250
+crossed_barrel      fs1        0.288   0.032       0.536    0.084     15.612 0.101 250
+crossed_barrel   ds2_ei        0.273   0.031       0.532    0.140     17.252 0.252 250
+crossed_barrel      gs6        0.250   0.032       0.500    0.080     15.756 2.850 250
+crossed_barrel      ds2        0.249   0.030       0.516    0.140     18.132 0.266 250
+crossed_barrel       ei        0.213   0.025       0.812    0.012     50.000 0.410 250
+          p3ht      bb2        0.399   0.030       0.620    0.084     12.940 0.126 250
+          p3ht      fs2        0.399   0.030       0.620    0.084     12.940 0.138 250
+          p3ht   fs2_ei        0.388   0.031       0.616    0.096     13.780 0.153 250
+          p3ht voi_rule        0.385   0.031       0.612    0.088     13.584 0.046 250
+          p3ht   gs3_ei        0.384   0.031       0.604    0.124     13.260 0.524 250
+          p3ht   fs3_ei        0.371   0.031       0.604    0.104     14.320 3.327 250
+          p3ht      bb3        0.369   0.030       0.592    0.148     13.748 2.433 250
+          p3ht      fs3        0.369   0.030       0.592    0.148     13.748 3.136 250
+          p3ht   ds2_ei        0.364   0.030       0.580    0.168     13.236 0.127 250
+          p3ht   ss2_ei        0.362   0.030       0.652    0.076     19.776 0.448 250
+          p3ht      fs1        0.355   0.031       0.564    0.120     12.072 0.039 250
+          p3ht   ds3_ei        0.353   0.031       0.596    0.136     15.612 0.494 250
+          p3ht   ss3_ei        0.339   0.030       0.668    0.072     23.656 4.615 250
+          p3ht      ss2        0.337   0.030       0.616    0.116     19.044 0.418 250
+          p3ht ds3_p100        0.334   0.030       0.572    0.180     15.580 1.272 250
+          p3ht      gs3        0.323   0.031       0.532    0.156     12.472 0.451 250
+          p3ht      gs6        0.313   0.031       0.532    0.140     13.344 2.360 250
+          p3ht      ds2        0.286   0.031       0.524    0.156     15.388 0.155 250
+          p3ht      ss3        0.285   0.031       0.644    0.056     26.420 5.176 250
+          p3ht     mcts        0.283   0.032       0.524    0.140     15.536 0.979 250
+          p3ht      ds3        0.277   0.031       0.556    0.124     19.108 0.618 250
+          p3ht   ss2_m3        0.274   0.032       0.608    0.092     24.324 0.208 250
+          p3ht       ei       -0.006   0.031       0.592    0.020     50.000 0.234 250
+    perovskite      ds2       -0.045   0.012       0.040    0.844      6.928 0.054 250
+    perovskite   gs3_ei       -0.046   0.014       0.060    0.860      9.188 0.229 250
+    perovskite      gs3       -0.050   0.012       0.040    0.856      7.532 0.176 250
+    perovskite   ds2_ei       -0.051   0.012       0.044    0.856      8.020 0.066 250
+    perovskite      fs1       -0.053   0.011       0.036    0.848      7.336 0.014 250
+    perovskite      bb3       -0.054   0.011       0.040    0.868      8.112 1.559 250
+    perovskite      fs3       -0.054   0.011       0.040    0.868      8.112 1.670 250
+    perovskite   ds3_ei       -0.056   0.013       0.048    0.888      9.328 0.269 250
+    perovskite      gs6       -0.057   0.011       0.036    0.844      7.712 1.111 250
+    perovskite voi_rule       -0.058   0.013       0.048    0.860      9.216 0.018 250
+    perovskite   fs2_ei       -0.059   0.013       0.048    0.876      9.480 0.087 250
+    perovskite      bb2       -0.063   0.010       0.028    0.868      7.824 0.066 250
+    perovskite      fs2       -0.063   0.010       0.028    0.868      7.824 0.066 250
+    perovskite ds3_p100       -0.064   0.009       0.024    0.884      7.604 0.535 250
+    perovskite   fs3_ei       -0.066   0.013       0.044    0.876      9.792 2.140 250
+    perovskite     mcts       -0.071   0.009       0.024    0.932      8.820 0.439 250
+    perovskite      ds3       -0.073   0.008       0.020    0.868      7.936 0.217 250
+    perovskite   ss2_m3       -0.103   0.011       0.036    0.892     12.820 0.086 250
+    perovskite   ss2_ei       -0.105   0.012       0.044    0.884     13.752 0.283 250
+    perovskite      ss2       -0.120   0.008       0.012    0.916     12.324 0.251 250
+    perovskite   ss3_ei       -0.125   0.013       0.048    0.876     16.104 3.123 250
+    perovskite      ss3       -0.129   0.009       0.024    0.916     14.456 2.759 250
+    perovskite       ei       -0.450   0.015       0.068    0.824     50.000 0.141 250
+
+Paired difference in net utility, policy - one-step rule (same seeds):
+       dataset   policy   diff    se      z   n
+          agnp      ss3  0.091 0.029  3.162 250
+          agnp      ss2  0.073 0.029  2.467 250
+          agnp      fs3  0.071 0.031  2.258 250
+          agnp      bb3  0.071 0.031  2.258 250
+          agnp   ss2_m3  0.065 0.030  2.135 250
+          agnp      fs2  0.058 0.032  1.824 250
+          agnp      bb2  0.058 0.032  1.824 250
+          agnp   ss2_ei  0.034 0.015  2.253 250
+          agnp   ss3_ei  0.033 0.021  1.586 250
+          agnp      fs1  0.011 0.027  0.401 250
+          agnp   fs3_ei -0.001 0.005 -0.141 250
+          agnp   fs2_ei -0.005 0.005 -1.008 250
+crossed_barrel   ss2_m3  0.100 0.041  2.432 250
+crossed_barrel   ss3_ei  0.094 0.032  2.955 250
+crossed_barrel   ss2_ei  0.073 0.029  2.499 250
+crossed_barrel   fs2_ei  0.053 0.018  3.009 250
+crossed_barrel   fs3_ei  0.046 0.021  2.180 250
+crossed_barrel      ss3  0.031 0.042  0.735 250
+crossed_barrel   ds3_ei  0.025 0.027  0.928 250
+crossed_barrel      ss2  0.023 0.043  0.543 250
+crossed_barrel   gs3_ei  0.020 0.017  1.169 250
+crossed_barrel      fs2  0.018 0.042  0.437 250
+crossed_barrel      bb2  0.018 0.042  0.437 250
+crossed_barrel ds3_p100  0.017 0.038  0.435 250
+crossed_barrel      gs3  0.011 0.040  0.286 250
+crossed_barrel      ds3  0.005 0.041  0.115 250
+crossed_barrel      fs3  0.004 0.042  0.102 250
+crossed_barrel      bb3  0.004 0.042  0.102 250
+crossed_barrel      fs1 -0.007 0.042 -0.172 250
+crossed_barrel   ds2_ei -0.022 0.025 -0.871 250
+crossed_barrel      gs6 -0.045 0.040 -1.122 250
+crossed_barrel      ds2 -0.047 0.040 -1.182 250
+          p3ht      fs2  0.014 0.041  0.344 250
+          p3ht      bb2  0.014 0.041  0.344 250
+          p3ht   fs2_ei  0.003 0.017  0.167 250
+          p3ht   gs3_ei -0.001 0.020 -0.059 250
+          p3ht   fs3_ei -0.014 0.016 -0.841 250
+          p3ht      fs3 -0.016 0.036 -0.430 250
+          p3ht      bb3 -0.016 0.036 -0.430 250
+          p3ht   ds2_ei -0.021 0.023 -0.905 250
+          p3ht   ss2_ei -0.023 0.024 -0.948 250
+          p3ht      fs1 -0.030 0.037 -0.813 250
+          p3ht   ds3_ei -0.031 0.022 -1.427 250
+          p3ht   ss3_ei -0.046 0.026 -1.753 250
+          p3ht      ss2 -0.048 0.040 -1.204 250
+          p3ht ds3_p100 -0.051 0.039 -1.308 250
+          p3ht      gs3 -0.062 0.040 -1.548 250
+          p3ht      gs6 -0.072 0.038 -1.883 250
+          p3ht      ds2 -0.099 0.040 -2.489 250
+          p3ht      ss3 -0.100 0.043 -2.323 250
+          p3ht      ds3 -0.108 0.040 -2.708 250
+          p3ht   ss2_m3 -0.111 0.037 -2.982 250
+    perovskite      ds2  0.013 0.018  0.758 250
+    perovskite   gs3_ei  0.012 0.007  1.740 250
+    perovskite      gs3  0.008 0.016  0.512 250
+    perovskite   ds2_ei  0.008 0.016  0.482 250
+    perovskite      fs1  0.006 0.017  0.321 250
+    perovskite      fs3  0.004 0.016  0.236 250
+    perovskite      bb3  0.004 0.016  0.236 250
+    perovskite   ds3_ei  0.002 0.010  0.162 250
+    perovskite      gs6  0.001 0.015  0.098 250
+    perovskite   fs2_ei -0.001 0.002 -0.445 250
+    perovskite      fs2 -0.005 0.016 -0.324 250
+    perovskite      bb2 -0.005 0.016 -0.324 250
+    perovskite ds3_p100 -0.005 0.015 -0.372 250
+    perovskite   fs3_ei -0.008 0.005 -1.591 250
+    perovskite      ds3 -0.014 0.015 -0.958 250
+    perovskite   ss2_m3 -0.045 0.016 -2.729 250
+    perovskite   ss2_ei -0.047 0.014 -3.416 250
+    perovskite      ss2 -0.061 0.015 -4.100 250
+    perovskite   ss3_ei -0.067 0.015 -4.483 250
+    perovskite      ss3 -0.071 0.017 -4.189 250
+
+Paired difference in net utility, policy - MCTS (same seeds):
+       dataset   policy   diff    se      z   n
+          agnp      ss3  0.036 0.028  1.288 250
+          agnp      ss2  0.018 0.028  0.629 250
+          agnp      fs3  0.015 0.028  0.549 250
+          agnp      bb3  0.015 0.028  0.549 250
+          agnp   ss2_m3  0.010 0.029  0.327 250
+          agnp      fs2  0.002 0.029  0.079 250
+          agnp      bb2  0.002 0.029  0.079 250
+          agnp   ss2_ei -0.021 0.030 -0.720 250
+          agnp   ss3_ei -0.022 0.030 -0.730 250
+          agnp      fs1 -0.044 0.032 -1.371 250
+          agnp   fs3_ei -0.056 0.030 -1.849 250
+          agnp   fs2_ei -0.061 0.031 -1.980 250
+crossed_barrel   ss2_m3  0.101 0.038  2.682 250
+crossed_barrel   ss3_ei  0.095 0.040  2.346 250
+crossed_barrel   ss2_ei  0.074 0.040  1.827 250
+crossed_barrel   fs2_ei  0.054 0.041  1.322 250
+crossed_barrel   fs3_ei  0.047 0.041  1.134 250
+crossed_barrel      ss3  0.032 0.042  0.753 250
+crossed_barrel   ds3_ei  0.026 0.042  0.613 250
+crossed_barrel      ss2  0.024 0.045  0.540 250
+crossed_barrel   gs3_ei  0.021 0.041  0.507 250
+crossed_barrel      fs2  0.019 0.040  0.486 250
+crossed_barrel      bb2  0.019 0.040  0.486 250
+crossed_barrel ds3_p100  0.018 0.039  0.450 250
+crossed_barrel      gs3  0.012 0.042  0.291 250
+crossed_barrel      ds3  0.006 0.041  0.134 250
+crossed_barrel      fs3  0.005 0.041  0.126 250
+crossed_barrel      bb3  0.005 0.041  0.126 250
+crossed_barrel      fs1 -0.006 0.043 -0.149 250
+crossed_barrel   ds2_ei -0.021 0.040 -0.531 250
+crossed_barrel      gs6 -0.044 0.042 -1.063 250
+crossed_barrel      ds2 -0.046 0.041 -1.118 250
+          p3ht      fs2  0.116 0.041  2.828 250
+          p3ht      bb2  0.116 0.041  2.828 250
+          p3ht   fs2_ei  0.105 0.039  2.724 250
+          p3ht   gs3_ei  0.101 0.040  2.554 250
+          p3ht   fs3_ei  0.089 0.038  2.311 250
+          p3ht      fs3  0.087 0.039  2.216 250
+          p3ht      bb3  0.087 0.039  2.216 250
+          p3ht   ds2_ei  0.082 0.036  2.251 250
+          p3ht   ss2_ei  0.079 0.038  2.094 250
+          p3ht      fs1  0.073 0.040  1.816 250
+          p3ht   ds3_ei  0.071 0.038  1.846 250
+          p3ht   ss3_ei  0.056 0.039  1.430 250
+          p3ht      ss2  0.055 0.040  1.358 250
+          p3ht ds3_p100  0.052 0.039  1.318 250
+          p3ht      gs3  0.040 0.044  0.924 250
+          p3ht      gs6  0.030 0.041  0.722 250
+          p3ht      ds2  0.003 0.041  0.076 250
+          p3ht      ss3  0.003 0.038  0.073 250
+          p3ht      ds3 -0.005 0.041 -0.128 250
+          p3ht   ss2_m3 -0.009 0.040 -0.219 250
+    perovskite      ds2  0.026 0.014  1.835 250
+    perovskite   gs3_ei  0.025 0.017  1.481 250
+    perovskite      gs3  0.021 0.014  1.499 250
+    perovskite   ds2_ei  0.020 0.017  1.230 250
+    perovskite      fs1  0.018 0.015  1.262 250
+    perovskite      fs3  0.017 0.015  1.140 250
+    perovskite      bb3  0.017 0.015  1.140 250
+    perovskite   ds3_ei  0.015 0.017  0.874 250
+    perovskite      gs6  0.014 0.014  1.045 250
+    perovskite   fs2_ei  0.012 0.016  0.753 250
+    perovskite      fs2  0.008 0.014  0.552 250
+    perovskite      bb2  0.008 0.014  0.552 250
+    perovskite ds3_p100  0.007 0.012  0.604 250
+    perovskite   fs3_ei  0.005 0.015  0.308 250
+    perovskite      ds3 -0.002 0.012 -0.131 250
+    perovskite   ss2_m3 -0.032 0.014 -2.318 250
+    perovskite   ss2_ei -0.034 0.016 -2.180 250
+    perovskite      ss2 -0.049 0.011 -4.416 250
+    perovskite   ss3_ei -0.054 0.015 -3.575 250
+    perovskite      ss3 -0.058 0.012 -4.868 250
+
+Paired difference in net utility, policy - GP-EI (same seeds):
+       dataset   policy  diff    se      z   n
+          agnp      ss3 0.282 0.025 11.417 250
+          agnp      ss2 0.264 0.028  9.587 250
+          agnp      fs3 0.262 0.028  9.261 250
+          agnp      bb3 0.262 0.028  9.261 250
+          agnp   ss2_m3 0.256 0.028  9.064 250
+          agnp      fs2 0.249 0.027  9.170 250
+          agnp      bb2 0.249 0.027  9.170 250
+          agnp   ss2_ei 0.225 0.025  8.855 250
+          agnp   ss3_ei 0.224 0.023  9.559 250
+          agnp      fs1 0.202 0.031  6.557 250
+          agnp   fs3_ei 0.190 0.028  6.728 250
+          agnp   fs2_ei 0.186 0.029  6.481 250
+crossed_barrel   ss2_m3 0.183 0.035  5.273 250
+crossed_barrel   ss3_ei 0.176 0.022  7.909 250
+crossed_barrel   ss2_ei 0.155 0.028  5.550 250
+crossed_barrel   fs2_ei 0.136 0.033  4.110 250
+crossed_barrel   fs3_ei 0.128 0.033  3.861 250
+crossed_barrel      ss3 0.113 0.038  2.989 250
+crossed_barrel   ds3_ei 0.107 0.034  3.144 250
+crossed_barrel      ss2 0.106 0.041  2.593 250
+crossed_barrel   gs3_ei 0.102 0.035  2.897 250
+crossed_barrel      fs2 0.101 0.040  2.537 250
+crossed_barrel      bb2 0.101 0.040  2.537 250
+crossed_barrel ds3_p100 0.099 0.040  2.495 250
+crossed_barrel      gs3 0.094 0.039  2.407 250
+crossed_barrel      ds3 0.087 0.039  2.242 250
+crossed_barrel      fs3 0.087 0.039  2.222 250
+crossed_barrel      bb3 0.087 0.039  2.222 250
+crossed_barrel      fs1 0.075 0.041  1.846 250
+crossed_barrel   ds2_ei 0.060 0.037  1.642 250
+crossed_barrel      gs6 0.037 0.042  0.889 250
+crossed_barrel      ds2 0.035 0.037  0.952 250
+          p3ht      fs2 0.405 0.044  9.266 250
+          p3ht      bb2 0.405 0.044  9.266 250
+          p3ht   fs2_ei 0.394 0.036 11.026 250
+          p3ht   gs3_ei 0.390 0.036 10.738 250
+          p3ht   fs3_ei 0.377 0.035 10.650 250
+          p3ht      fs3 0.375 0.040  9.332 250
+          p3ht      bb3 0.375 0.040  9.332 250
+          p3ht   ds2_ei 0.370 0.032 11.413 250
+          p3ht   ss2_ei 0.368 0.029 12.566 250
+          p3ht      fs1 0.361 0.040  8.946 250
+          p3ht   ds3_ei 0.359 0.032 11.314 250
+          p3ht   ss3_ei 0.345 0.027 12.687 250
+          p3ht      ss2 0.343 0.040  8.670 250
+          p3ht ds3_p100 0.340 0.041  8.338 250
+          p3ht      gs3 0.329 0.041  8.050 250
+          p3ht      gs6 0.319 0.041  7.731 250
+          p3ht      ds2 0.292 0.040  7.349 250
+          p3ht      ss3 0.291 0.044  6.681 250
+          p3ht      ds3 0.283 0.044  6.414 250
+          p3ht   ss2_m3 0.280 0.041  6.817 250
+    perovskite      ds2 0.405 0.019 21.771 250
+    perovskite   gs3_ei 0.404 0.018 21.895 250
+    perovskite      gs3 0.400 0.019 21.542 250
+    perovskite   ds2_ei 0.399 0.019 21.094 250
+    perovskite      fs1 0.397 0.018 21.544 250
+    perovskite      fs3 0.395 0.019 21.190 250
+    perovskite      bb3 0.395 0.019 21.190 250
+    perovskite   ds3_ei 0.393 0.017 23.669 250
+    perovskite      gs6 0.393 0.018 22.432 250
+    perovskite   fs2_ei 0.390 0.018 22.223 250
+    perovskite      fs2 0.386 0.018 21.804 250
+    perovskite      bb2 0.386 0.018 21.804 250
+    perovskite ds3_p100 0.386 0.017 22.767 250
+    perovskite   fs3_ei 0.383 0.017 22.370 250
+    perovskite      ds3 0.377 0.016 22.970 250
+    perovskite   ss2_m3 0.347 0.019 18.303 250
+    perovskite   ss2_ei 0.344 0.017 20.007 250
+    perovskite      ss2 0.330 0.017 19.483 250
+    perovskite   ss3_ei 0.324 0.016 20.085 250
+    perovskite      ss3 0.321 0.018 17.737 250

@@ -1,0 +1,163 @@
+Leaderboard: net utility, default settings, 250 paired seeds per dataset, ranked by the average over p3ht, perovskite, crossed_barrel, agnp (equal weight).
+
+                rank  overall  overall_se   p3ht  perovskite  crossed_barrel  agnp  experiments  sec_per_decision            family      fitted_on                                                                                                                 note
+agent                                                                                                                                                                                                                                                                  
+bb2                1    0.298       0.014  0.399      -0.063           0.314 0.545       13.031             0.012    online planner        nothing                                                                                                                     
+fs2                2    0.298       0.014  0.399      -0.063           0.314 0.545       13.031             0.012    online planner        nothing                                                                                                                     
+fs3                3    0.293       0.014  0.369      -0.054           0.300 0.558       13.320             0.242    online planner        nothing                                                                                                                     
+bb3                4    0.293       0.014  0.369      -0.054           0.300 0.558       13.320             0.219    online planner        nothing                                                                                                                     
+fs2_ei             5    0.290       0.013  0.388      -0.059           0.349 0.482       13.776             0.012    online planner        nothing                                                                                                                     
+ss2_ei             6    0.286       0.013  0.362      -0.105           0.368 0.521       18.860             0.022    online planner        nothing                                                                                                                     
+mcts_ei            7    0.283       0.014  0.375      -0.068           0.336 0.490       14.708             0.085  picker x stopper        nothing                                                                                                                     
+fs3_ei             8    0.283       0.014  0.371      -0.066           0.342 0.486       14.413             0.273    online planner        nothing                                                                                                                     
+ss3_ei             9    0.281       0.013  0.339      -0.125           0.389 0.520       21.758             0.217    online planner        nothing                                                                                                                     
+ss2_m3            10    0.280       0.013  0.274      -0.103           0.396 0.552       21.208             0.009    online planner        nothing                                                                                                                     
+voi_rule          11    0.277       0.014  0.385      -0.058           0.295 0.487       13.009             0.003          baseline        nothing                                                                                                                     
+ss2               12    0.274       0.013  0.337      -0.120           0.319 0.560       18.486             0.022    online planner        nothing                                                                                                                     
+kg_voi            13    0.273       0.014  0.344      -0.072           0.323 0.495       12.181             0.007          baseline        nothing                                                                                  knowledge gradient picks, VOI stops
+fs1               14    0.272       0.014  0.355      -0.053           0.288 0.498       11.717             0.004    online planner        nothing                                                                                                                     
+kg_stop_1         15    0.268       0.014  0.337      -0.109           0.342 0.505       16.150             0.006          baseline        nothing                     cost-aware KG stopping; lam = 1 payoff per objective sd, the best of 5 in hindsight (docs/kg.md)
+mcts_quantile     16    0.267       0.013  0.352      -0.073           0.293 0.498       13.987             0.077  picker x stopper        nothing                                                                                                                     
+ss3               17    0.265       0.012  0.285      -0.129           0.326 0.578       22.169             0.201    online planner        nothing                                                                                                                     
+mcts              18    0.262       0.014  0.283      -0.071           0.295 0.542       15.169             0.082          baseline        nothing                                                                                                                     
+voi_quantile      19    0.260       0.014  0.334      -0.051           0.289 0.469       12.584             0.004  picker x stopper        nothing                                                                                                                     
+voi_thompson      20    0.253       0.013  0.310      -0.087           0.241 0.549       19.064             0.005  picker x stopper        nothing                                                                                                                     
+gate_hard         21    0.247       0.016  0.363      -0.325           0.367 0.583       22.037             0.003      learned gate  made-up pools                                                                                                        no cost input
+pandora_stop      22    0.241       0.013  0.307      -0.115           0.314 0.457       22.899             0.003          baseline        nothing                                                                  Xie et al. 2025 cost-aware stopping (Pandora's Box)
+gate_hard_voi     23    0.233       0.014  0.319      -0.375           0.384 0.604       25.229             0.004      learned gate  made-up pools                                                                                                                     
+mcts_thompson     24    0.226       0.014  0.261      -0.086           0.193 0.535       19.872             0.076  picker x stopper        nothing                                                                                                                     
+ucb_lcb_4         25    0.213       0.014  0.319      -0.033           0.132 0.434       10.162             0.003          baseline        nothing  regret-bound (UCB-LCB) stopping, Makarova et al. 2022; c = 4 noise sd, the best of 5 in hindsight (docs/ucb_lcb.md)
+gate_easy_voi     26    0.202       0.013  0.212      -0.414           0.412 0.596       30.229             0.004      learned gate  made-up pools                                                                                                                     
+voi_ucb1          27    0.187       0.013  0.260      -0.065           0.281 0.273       18.657             0.004  picker x stopper        nothing                                                                                                                     
+gate_easy         28    0.172       0.012  0.150      -0.444           0.398 0.585       33.885             0.004      learned gate  made-up pools                                                                                                        no cost input
+mcts_greedy       29    0.168       0.013  0.007      -0.176           0.285 0.555       24.435             0.083  picker x stopper        nothing                                                                                                                     
+voi_greedy        30    0.164       0.014  0.002      -0.200           0.287 0.565       24.032             0.004  picker x stopper        nothing                                                                                                                     
+mcts_ucb1         31    0.141       0.013  0.106      -0.081           0.273 0.265       22.346             0.073  picker x stopper        nothing                                                                                                                     
+kg                32    0.017       0.012 -0.038      -0.413           0.233 0.288       50.000             0.007          baseline        nothing                                                  fixed budget by design (no stopping rule); knowledge gradient picks
+ei                33    0.013       0.012 -0.006      -0.450           0.213 0.296       50.000             0.005          baseline        nothing                                                                            fixed budget by design (no stopping rule)
+never_quantile    34   -0.009       0.012 -0.077      -0.438           0.172 0.308       50.000             0.004  picker x stopper        nothing                                                                            fixed budget by design (no stopping rule)
+never_thompson    35   -0.026       0.013 -0.017      -0.482           0.077 0.320       50.000             0.005  picker x stopper        nothing                                                                            fixed budget by design (no stopping rule)
+never_ucb1        36   -0.032       0.013 -0.072      -0.442           0.100 0.288       50.000             0.005  picker x stopper        nothing                                                                            fixed budget by design (no stopping rule)
+never_greedy      37   -0.040       0.012 -0.203      -0.408           0.128 0.324       50.000             0.005  picker x stopper        nothing                                                                            fixed budget by design (no stopping rule)
+
+Reference, not ranked: the all-knowing agent  p3ht 0.900  perovskite 0.900  crossed_barrel 0.900  agnp 0.900  (average 0.900)
+
+Paired difference in net utility, agent - the top agent (bb2), same seeds (|z| >= 2: significant):
+                            p3ht        perovskite   crossed_barrel             agnp
+agent                                                                               
+fs2              +0.000 (z +nan)   +0.000 (z +nan)  +0.000 (z +nan)  +0.000 (z +nan)
+fs3              -0.030 (z -0.8)   +0.009 (z +0.7)  -0.014 (z -0.3)  +0.013 (z +0.5)
+bb3              -0.030 (z -0.8)   +0.009 (z +0.7)  -0.014 (z -0.3)  +0.013 (z +0.5)
+fs2_ei           -0.011 (z -0.3)   +0.004 (z +0.3)  +0.035 (z +0.8)  -0.063 (z -2.0)
+ss2_ei           -0.037 (z -0.9)   -0.042 (z -2.6)  +0.054 (z +1.3)  -0.024 (z -0.8)
+mcts_ei          -0.024 (z -0.6)   -0.004 (z -0.3)  +0.022 (z +0.5)  -0.055 (z -1.7)
+fs3_ei           -0.028 (z -0.7)   -0.003 (z -0.2)  +0.028 (z +0.7)  -0.058 (z -1.9)
+ss3_ei           -0.060 (z -1.5)   -0.062 (z -3.7)  +0.075 (z +1.8)  -0.024 (z -0.8)
+ss2_m3           -0.125 (z -3.1)   -0.040 (z -2.7)  +0.082 (z +2.2)  +0.007 (z +0.2)
+voi_rule         -0.014 (z -0.3)   +0.005 (z +0.3)  -0.018 (z -0.4)  -0.058 (z -1.8)
+ss2              -0.062 (z -1.6)   -0.056 (z -4.1)  +0.005 (z +0.1)  +0.015 (z +0.5)
+kg_voi           -0.055 (z -1.5)   -0.008 (z -0.6)  +0.010 (z +0.2)  -0.050 (z -1.7)
+fs1              -0.044 (z -1.2)   +0.011 (z +0.9)  -0.026 (z -0.6)  -0.047 (z -1.5)
+kg_stop_1        -0.062 (z -1.6)   -0.046 (z -2.9)  +0.028 (z +0.6)  -0.040 (z -1.3)
+mcts_quantile    -0.047 (z -1.2)   -0.010 (z -0.7)  -0.021 (z -0.5)  -0.047 (z -1.5)
+ss3              -0.114 (z -2.7)   -0.066 (z -4.5)  +0.012 (z +0.3)  +0.033 (z +1.2)
+mcts             -0.116 (z -2.8)   -0.008 (z -0.6)  -0.019 (z -0.5)  -0.002 (z -0.1)
+voi_quantile     -0.065 (z -1.6)   +0.012 (z +0.9)  -0.025 (z -0.6)  -0.075 (z -2.3)
+voi_thompson     -0.089 (z -2.2)   -0.024 (z -1.6)  -0.073 (z -1.7)  +0.005 (z +0.2)
+gate_hard        -0.036 (z -0.9)   -0.262 (z -9.5)  +0.053 (z +1.3)  +0.038 (z +1.2)
+pandora_stop     -0.092 (z -2.2)   -0.052 (z -3.3)  +0.000 (z +0.0)  -0.088 (z -2.9)
+gate_hard_voi    -0.080 (z -1.8)  -0.312 (z -12.4)  +0.070 (z +1.7)  +0.059 (z +1.9)
+mcts_thompson    -0.138 (z -3.3)   -0.022 (z -1.4)  -0.121 (z -2.9)  -0.010 (z -0.3)
+ucb_lcb_4        -0.080 (z -1.9)   +0.030 (z +1.9)  -0.182 (z -4.8)  -0.111 (z -3.5)
+gate_easy_voi    -0.187 (z -4.2)  -0.350 (z -15.9)  +0.098 (z +2.4)  +0.051 (z +1.7)
+voi_ucb1         -0.139 (z -3.2)   -0.002 (z -0.2)  -0.033 (z -0.8)  -0.272 (z -8.0)
+gate_easy        -0.249 (z -5.7)  -0.380 (z -21.0)  +0.084 (z +2.1)  +0.041 (z +1.4)
+mcts_greedy      -0.392 (z -8.4)   -0.112 (z -5.4)  -0.029 (z -0.7)  +0.010 (z +0.3)
+voi_greedy       -0.397 (z -8.6)   -0.136 (z -6.8)  -0.026 (z -0.6)  +0.020 (z +0.7)
+mcts_ucb1        -0.293 (z -6.8)   -0.018 (z -1.4)  -0.041 (z -0.9)  -0.279 (z -8.4)
+kg              -0.437 (z -11.0)  -0.350 (z -16.3)  -0.081 (z -2.1)  -0.257 (z -8.7)
+ei               -0.405 (z -9.3)  -0.386 (z -21.8)  -0.101 (z -2.5)  -0.249 (z -9.2)
+never_quantile  -0.476 (z -11.6)  -0.375 (z -19.0)  -0.141 (z -3.5)  -0.237 (z -8.2)
+never_thompson  -0.416 (z -10.3)  -0.419 (z -26.8)  -0.237 (z -5.6)  -0.225 (z -7.5)
+never_ucb1      -0.471 (z -11.1)  -0.379 (z -20.1)  -0.214 (z -5.3)  -0.257 (z -9.0)
+never_greedy    -0.602 (z -14.1)  -0.344 (z -16.0)  -0.186 (z -4.3)  -0.220 (z -7.9)
+
+Paired difference in net utility, agent - MCTS, same seeds (|z| >= 2: significant):
+                            p3ht        perovskite   crossed_barrel             agnp
+agent                                                                               
+bb2              +0.116 (z +2.8)   +0.008 (z +0.6)  +0.019 (z +0.5)  +0.002 (z +0.1)
+fs2              +0.116 (z +2.8)   +0.008 (z +0.6)  +0.019 (z +0.5)  +0.002 (z +0.1)
+fs3              +0.087 (z +2.2)   +0.017 (z +1.1)  +0.005 (z +0.1)  +0.015 (z +0.5)
+bb3              +0.087 (z +2.2)   +0.017 (z +1.1)  +0.005 (z +0.1)  +0.015 (z +0.5)
+fs2_ei           +0.105 (z +2.7)   +0.012 (z +0.8)  +0.054 (z +1.3)  -0.061 (z -2.0)
+ss2_ei           +0.079 (z +2.1)   -0.034 (z -2.2)  +0.074 (z +1.8)  -0.021 (z -0.7)
+mcts_ei          +0.092 (z +2.5)   +0.003 (z +0.2)  +0.042 (z +1.0)  -0.052 (z -1.8)
+fs3_ei           +0.089 (z +2.3)   +0.005 (z +0.3)  +0.047 (z +1.1)  -0.056 (z -1.8)
+ss3_ei           +0.056 (z +1.4)   -0.054 (z -3.6)  +0.095 (z +2.3)  -0.022 (z -0.7)
+ss2_m3           -0.009 (z -0.2)   -0.032 (z -2.3)  +0.101 (z +2.7)  +0.010 (z +0.3)
+voi_rule         +0.102 (z +2.7)   +0.013 (z +0.8)  +0.001 (z +0.0)  -0.055 (z -1.8)
+ss2              +0.055 (z +1.4)   -0.049 (z -4.4)  +0.024 (z +0.5)  +0.018 (z +0.6)
+kg_voi           +0.061 (z +1.4)   -0.001 (z -0.1)  +0.029 (z +0.7)  -0.047 (z -1.5)
+fs1              +0.073 (z +1.8)   +0.018 (z +1.3)  -0.006 (z -0.1)  -0.044 (z -1.4)
+kg_stop_1        +0.054 (z +1.3)   -0.038 (z -2.4)  +0.047 (z +1.1)  -0.037 (z -1.2)
+mcts_quantile    +0.069 (z +1.8)   -0.002 (z -0.2)  -0.002 (z -0.0)  -0.044 (z -1.4)
+ss3              +0.003 (z +0.1)   -0.058 (z -4.9)  +0.032 (z +0.8)  +0.036 (z +1.3)
+voi_quantile     +0.052 (z +1.3)   +0.020 (z +1.3)  -0.005 (z -0.1)  -0.073 (z -2.2)
+voi_thompson     +0.027 (z +0.7)   -0.016 (z -1.2)  -0.054 (z -1.3)  +0.007 (z +0.2)
+gate_hard        +0.080 (z +1.8)   -0.254 (z -9.8)  +0.072 (z +1.7)  +0.040 (z +1.3)
+pandora_stop     +0.024 (z +0.6)   -0.044 (z -3.0)  +0.020 (z +0.5)  -0.086 (z -2.9)
+gate_hard_voi    +0.037 (z +0.9)  -0.304 (z -12.7)  +0.089 (z +2.2)  +0.062 (z +2.0)
+mcts_thompson    -0.021 (z -0.5)   -0.015 (z -1.0)  -0.101 (z -2.5)  -0.008 (z -0.3)
+ucb_lcb_4        +0.037 (z +0.9)   +0.038 (z +2.5)  -0.162 (z -4.1)  -0.108 (z -3.4)
+gate_easy_voi    -0.071 (z -1.7)  -0.343 (z -16.2)  +0.118 (z +2.9)  +0.054 (z +1.8)
+voi_ucb1         -0.022 (z -0.5)   +0.006 (z +0.5)  -0.014 (z -0.4)  -0.269 (z -8.5)
+gate_easy        -0.133 (z -3.2)  -0.373 (z -21.5)  +0.103 (z +2.6)  +0.043 (z +1.5)
+mcts_greedy      -0.275 (z -5.9)   -0.105 (z -4.8)  -0.010 (z -0.2)  +0.013 (z +0.4)
+voi_greedy       -0.281 (z -5.8)   -0.129 (z -6.1)  -0.007 (z -0.2)  +0.023 (z +0.8)
+mcts_ucb1        -0.177 (z -4.2)   -0.010 (z -0.9)  -0.021 (z -0.5)  -0.277 (z -8.9)
+kg               -0.321 (z -7.3)  -0.342 (z -16.7)  -0.061 (z -1.7)  -0.254 (z -8.3)
+ei               -0.289 (z -7.0)  -0.379 (z -22.7)  -0.081 (z -2.1)  -0.246 (z -8.6)
+never_quantile   -0.360 (z -8.8)  -0.367 (z -19.5)  -0.122 (z -3.0)  -0.234 (z -8.0)
+never_thompson   -0.300 (z -7.1)  -0.411 (z -29.2)  -0.218 (z -5.1)  -0.222 (z -7.5)
+never_ucb1       -0.354 (z -9.2)  -0.371 (z -21.4)  -0.195 (z -5.0)  -0.254 (z -8.8)
+never_greedy    -0.486 (z -11.0)  -0.337 (z -15.4)  -0.167 (z -4.1)  -0.218 (z -7.8)
+
+Paired difference in net utility, agent - the one-step rule, same seeds (|z| >= 2: significant):
+                            p3ht        perovskite   crossed_barrel             agnp
+agent                                                                               
+bb2              +0.014 (z +0.3)   -0.005 (z -0.3)  +0.018 (z +0.4)  +0.058 (z +1.8)
+fs2              +0.014 (z +0.3)   -0.005 (z -0.3)  +0.018 (z +0.4)  +0.058 (z +1.8)
+fs3              -0.016 (z -0.4)   +0.004 (z +0.2)  +0.004 (z +0.1)  +0.071 (z +2.3)
+bb3              -0.016 (z -0.4)   +0.004 (z +0.2)  +0.004 (z +0.1)  +0.071 (z +2.3)
+fs2_ei           +0.003 (z +0.2)   -0.001 (z -0.4)  +0.053 (z +3.0)  -0.005 (z -1.0)
+ss2_ei           -0.023 (z -0.9)   -0.047 (z -3.4)  +0.073 (z +2.5)  +0.034 (z +2.3)
+mcts_ei          -0.010 (z -0.5)   -0.010 (z -0.7)  +0.041 (z +1.7)  +0.003 (z +0.3)
+fs3_ei           -0.014 (z -0.8)   -0.008 (z -1.6)  +0.046 (z +2.2)  -0.001 (z -0.1)
+ss3_ei           -0.046 (z -1.8)   -0.067 (z -4.5)  +0.094 (z +3.0)  +0.033 (z +1.6)
+ss2_m3           -0.111 (z -3.0)   -0.045 (z -2.7)  +0.100 (z +2.4)  +0.065 (z +2.1)
+ss2              -0.048 (z -1.2)   -0.061 (z -4.1)  +0.023 (z +0.5)  +0.073 (z +2.5)
+kg_voi           -0.041 (z -1.1)   -0.014 (z -0.9)  +0.028 (z +0.7)  +0.008 (z +0.3)
+fs1              -0.030 (z -0.8)   +0.006 (z +0.3)  -0.007 (z -0.2)  +0.011 (z +0.4)
+kg_stop_1        -0.048 (z -1.2)   -0.051 (z -2.7)  +0.046 (z +1.1)  +0.018 (z +0.6)
+mcts_quantile    -0.033 (z -1.0)   -0.015 (z -1.1)  -0.003 (z -0.1)  +0.011 (z +0.4)
+ss3              -0.100 (z -2.3)   -0.071 (z -4.2)  +0.031 (z +0.7)  +0.091 (z +3.2)
+mcts             -0.102 (z -2.7)   -0.013 (z -0.8)  -0.001 (z -0.0)  +0.055 (z +1.8)
+voi_quantile     -0.050 (z -1.4)   +0.007 (z +0.5)  -0.006 (z -0.2)  -0.018 (z -0.6)
+voi_thompson     -0.075 (z -1.9)   -0.029 (z -1.6)  -0.055 (z -1.3)  +0.062 (z +1.9)
+gate_hard        -0.022 (z -0.7)  -0.267 (z -11.8)  +0.071 (z +2.6)  +0.096 (z +3.8)
+pandora_stop     -0.078 (z -2.8)   -0.057 (z -4.0)  +0.019 (z +0.6)  -0.030 (z -1.8)
+gate_hard_voi    -0.066 (z -2.4)  -0.317 (z -18.1)  +0.088 (z +3.3)  +0.117 (z +6.1)
+mcts_thompson    -0.124 (z -3.0)   -0.028 (z -1.6)  -0.102 (z -2.4)  +0.048 (z +1.5)
+ucb_lcb_4        -0.066 (z -2.5)   +0.025 (z +1.4)  -0.163 (z -4.9)  -0.053 (z -2.5)
+gate_easy_voi    -0.173 (z -5.7)  -0.356 (z -21.3)  +0.117 (z +3.7)  +0.109 (z +5.3)
+voi_ucb1         -0.125 (z -3.1)   -0.007 (z -0.5)  -0.015 (z -0.3)  -0.214 (z -6.5)
+gate_easy        -0.235 (z -7.3)  -0.386 (z -20.9)  +0.102 (z +3.0)  +0.098 (z +4.0)
+mcts_greedy      -0.378 (z -8.3)   -0.118 (z -5.1)  -0.011 (z -0.3)  +0.068 (z +2.5)
+voi_greedy       -0.383 (z -8.5)   -0.141 (z -6.3)  -0.008 (z -0.2)  +0.078 (z +2.9)
+mcts_ucb1        -0.279 (z -6.9)   -0.023 (z -1.5)  -0.022 (z -0.5)  -0.222 (z -6.7)
+kg              -0.423 (z -11.0)  -0.355 (z -15.6)  -0.062 (z -1.6)  -0.199 (z -6.5)
+ei              -0.391 (z -11.3)  -0.391 (z -22.1)  -0.082 (z -2.3)  -0.191 (z -6.6)
+never_quantile  -0.462 (z -12.3)  -0.380 (z -19.7)  -0.123 (z -3.2)  -0.179 (z -5.9)
+never_thompson   -0.402 (z -9.6)  -0.424 (z -24.6)  -0.219 (z -5.1)  -0.167 (z -5.4)
+never_ucb1      -0.457 (z -11.4)  -0.384 (z -19.0)  -0.195 (z -4.4)  -0.199 (z -6.3)
+never_greedy    -0.588 (z -14.1)  -0.349 (z -14.9)  -0.168 (z -4.0)  -0.163 (z -5.5)
