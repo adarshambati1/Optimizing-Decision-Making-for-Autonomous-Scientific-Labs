@@ -1,12 +1,10 @@
 Agent,Family,Net Utility,Net Utility SE,Compute Time per Decision (ms)
-Forward Search,Planner,0.2995,0.0138,10.3203
-Branch and Bound,Planner,0.2985,0.0137,10.9044
-One-Step VOI,Stopping Rule,0.2773,0.0138,4.6362
-Sparse Sampling,Planner,0.274,0.0131,22.2815
-Cost-Aware KG,Stopping Rule,0.2685,0.0143,22.9488
-MCTS,Planner,0.2592,0.0141,56.3641
-Pandora's Box,Stopping Rule,0.2406,0.0126,4.7556
-Learned Gate,Learned,0.222,0.0138,3.4356
-UCB-LCB,Stopping Rule,0.2131,0.0137,4.0197
-KG,Never Stops,0.0175,0.0124,23.8738
-GP-EI,Never Stops,0.0114,0.0122,4.9989
+Branch and Bound,Planners,0.2985,0.0137,13.4472
+Forward Search,Planners,0.2985,0.0137,13.4399
+One-Step VOI,GP-EI with Stopping Rule,0.2773,0.0138,4.623
+Sparse Sampling,Planners,0.274,0.0131,23.3841
+MCTS,Planners,0.2621,0.0141,80.5213
+Pandora's Box,GP-EI with Stopping Rule,0.2406,0.0126,4.3558
+Learned Gate,Learned,0.2328,0.014,5.9231
+UCB-LCB,GP-EI with Stopping Rule,0.2131,0.0137,4.9792
+Never Stop,GP-EI with Stopping Rule,0.0134,0.012,6.5101

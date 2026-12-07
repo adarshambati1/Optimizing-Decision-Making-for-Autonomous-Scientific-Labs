@@ -2,7 +2,7 @@
 
     python paper_figures/figure_2/make_figure.py
 
-Reads results/leaderboard/campaigns.csv. Writes figure_2/{data.csv, score_vs_compute_time.png}.
+Reads results_fail10/leaderboard/campaigns.csv. Writes figure_2/{data.csv, score_vs_compute_time.png}.
 Net utility: per-seed mean over the four datasets, bars = 95% CI over 250 seeds. Compute time:
 mean wall-clock seconds per decision over all campaigns, measured during the leaderboard run on
 one machine (a relative scale, not an absolute cost).

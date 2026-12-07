@@ -2,7 +2,7 @@
 
     python paper_figures/figure_1/make_table.py
 
-Reads results/leaderboard/campaigns.csv (250 seeds per dataset). Writes figure_1/table.csv.
+Reads results_fail10/leaderboard/campaigns.csv (250 seeds per dataset). Writes figure_1/table.csv.
 Rows are sorted by Overall, best first.
 Overall is the per-seed mean over the four datasets (datasets weighted equally, as in the
 leaderboard); its SE is taken over seeds. Hit Rate is the share of all campaigns that ended

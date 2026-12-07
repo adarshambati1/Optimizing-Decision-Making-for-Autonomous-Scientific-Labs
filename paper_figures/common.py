@@ -1,8 +1,9 @@
 """Shared setup for the Results and Analysis figures: the 9 main-table agents, their families, names, colors.
 
 Every figure script in figure_*/ imports this. Sources (read only, never written):
-    results/leaderboard/campaigns.csv     the last leaderboard run (Figures 1, 2, 4)
-    figure_3/data/campaigns.csv           the free-experiment convergence rerun (Figure 3)
+    results_fail10/leaderboard/campaigns.csv   the rerun on current code (Figures 1, 2, 4)
+    figure_3/data/campaigns.csv                the free-experiment convergence run on current code
+                                               (a copy of results_fail10/paper_figures/figure_3/data/)
 """
 from __future__ import annotations
 
@@ -13,33 +14,32 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
-LEADERBOARD = REPO / "results" / "leaderboard" / "campaigns.csv"
+LEADERBOARD = REPO / "results_fail10" / "leaderboard" / "campaigns.csv"
 
 DATASETS = ["p3ht", "perovskite", "crossed_barrel", "agnp"]
 DS_LABEL = {"p3ht": "P3HT/CNT", "perovskite": "Perovskite", "crossed_barrel": "Crossed Barrel", "agnp": "AgNP"}
 
 # family order used by every table and figure
-FAMILIES = ["Stopping Rule", "Planner", "Learned", "Never Stops"]
+FAMILIES = ["GP-EI with Stopping Rule", "Planners", "Learned"]
 FAMILY_STYLE = {  # family -> (color, marker); the headline figure's palette
-    "Stopping Rule": ("#f47230", "o"),
-    "Planner": ("#00b894", "^"),
-    "Learned": ("#f2a600", "D"),
-    "Never Stops": ("#257de0", "s"),
+    "GP-EI with Stopping Rule": ("#f47230", "o"),   # GP-EI picks; only the stopping rule differs
+    "Planners": ("#00b894", "^"),                   # lookahead search picks and stops
+    "Learned": ("#f2a600", "D"),                    # GP-EI picks; a trained gate stops
 }
 
 # agent -> (family, table name, short plot label), in display order within each family.
-# The paper's main table. Cost-aware KG (kg_stop_1) is in the appendix; the never-stopping KG
+# The paper's main agents. Cost-aware KG (kg_stop_1) is in the appendix; the never-stopping KG
 # picker is dropped (the textbook pickers cover the picker comparison).
 AGENTS = {
-    "voi_rule": ("Stopping Rule", "One-Step VOI Rule", "One-Step VOI"),
-    "pandora_stop": ("Stopping Rule", "Pandora's Box Stopping", "Pandora's Box"),
-    "ucb_lcb_4": ("Stopping Rule", "UCB-LCB Regret Stopping", "UCB-LCB"),
-    "fs2": ("Planner", "Forward Search", "Forward Search"),
-    "bb2": ("Planner", "Branch and Bound", "Branch and Bound"),
-    "ss2": ("Planner", "Sparse Sampling", "Sparse Sampling"),
-    "mcts": ("Planner", "MCTS", "MCTS"),
+    "ei": ("GP-EI with Stopping Rule", "Never Stop", "Never Stop"),
+    "voi_rule": ("GP-EI with Stopping Rule", "One-Step VOI Rule", "One-Step VOI"),
+    "ucb_lcb_4": ("GP-EI with Stopping Rule", "UCB-LCB Regret Stopping", "UCB-LCB"),
+    "pandora_stop": ("GP-EI with Stopping Rule", "Pandora's Box Stopping", "Pandora's Box"),
+    "fs2": ("Planners", "Forward Search", "Forward Search"),
+    "bb2": ("Planners", "Branch and Bound", "Branch and Bound"),
+    "ss2": ("Planners", "Sparse Sampling", "Sparse Sampling"),
+    "mcts": ("Planners", "MCTS", "MCTS"),
     "gate_hard_voi": ("Learned", "Learned Stopping Gate", "Learned Gate"),
-    "ei": ("Never Stops", "GP-EI", "GP-EI"),
 }
 FAMILY = {a: v[0] for a, v in AGENTS.items()}
 NAME = {a: v[1] for a, v in AGENTS.items()}
