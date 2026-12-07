@@ -2,7 +2,7 @@
 
     python paper_figures/figure_2/make_figure.py
 
-Reads results_fail10/leaderboard/campaigns.csv. Writes figure_2/{data.csv, score_vs_compute_time.png}.
+Reads results_fail05/leaderboard/campaigns.csv. Writes figure_2/{data.csv, score_vs_compute_time.png}.
 Net utility: per-seed mean over the four datasets, bars = 95% CI over 250 seeds. Compute time:
 mean wall-clock seconds per decision over all campaigns, measured during the leaderboard run on
 one machine (a relative scale, not an absolute cost).
@@ -22,7 +22,7 @@ import pandas as pd  # noqa: E402
 HERE = Path(__file__).resolve().parent
 # label offsets in points (dx, dy); tuned so no two labels collide
 OFFSET = {"fs2": (-7, 12), "bb2": (7, 14), "voi_rule": (-7, 0), "ss2": (7, 0), "mcts": (7, -6),
-          "pandora_stop": (-7, 0), "ucb_lcb_4": (7, -6), "gate_hard_voi": (7, 0), "ei": (7, 0)}
+          "pandora_stop": (-7, 9), "ucb_lcb_4": (-7, 0), "gate_hard_voi": (7, 0), "ei": (7, 0)}
 LEADER = set()   # labels placed away from a crowded point get a thin leader line
 
 

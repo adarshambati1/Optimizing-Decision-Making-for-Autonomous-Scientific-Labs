@@ -1,9 +1,9 @@
 """Shared setup for the Results and Analysis figures: the 9 main-table agents, their families, names, colors.
 
 Every figure script in figure_*/ imports this. Sources (read only, never written):
-    results_fail10/leaderboard/campaigns.csv   the rerun on current code (Figures 1, 2, 4)
-    figure_3/data/campaigns.csv                the free-experiment convergence run on current code
-                                               (a copy of results_fail10/paper_figures/figure_3/data/)
+    results_fail05/leaderboard/campaigns.csv   the 5% failure-rate rerun on current code (Figures 1, 2, 4)
+    figure_3/data/campaigns.csv                the free-experiment convergence run at 5% failures
+                                               (a copy of results_fail05/paper_figures/figure_3/data/)
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
-LEADERBOARD = REPO / "results_fail10" / "leaderboard" / "campaigns.csv"
+LEADERBOARD = REPO / "results_fail05" / "leaderboard" / "campaigns.csv"
 
 DATASETS = ["p3ht", "perovskite", "crossed_barrel", "agnp"]
 DS_LABEL = {"p3ht": "P3HT/CNT", "perovskite": "Perovskite", "crossed_barrel": "Crossed Barrel", "agnp": "AgNP"}

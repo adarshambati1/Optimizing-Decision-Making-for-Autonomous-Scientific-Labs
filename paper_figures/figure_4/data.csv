@@ -1,10 +1,10 @@
 Agent,Family,P3HT/CNT Mean Experiments,P3HT/CNT SE,Perovskite Mean Experiments,Perovskite SE,Crossed Barrel Mean Experiments,Crossed Barrel SE,AgNP Mean Experiments,AgNP SE,Overall Mean Experiments,Overall SE
 Never Stop,GP-EI with Stopping Rule,50.0,0.0,50.0,0.0,50.0,0.0,50.0,0.0,50.0,0.0
-One-Step VOI,GP-EI with Stopping Rule,13.584,0.422,9.216,0.397,16.816,0.569,12.42,0.429,13.009,0.259
-UCB-LCB,GP-EI with Stopping Rule,14.116,0.541,5.24,0.113,6.488,0.175,14.804,0.387,10.162,0.18
-Pandora's Box,GP-EI with Stopping Rule,23.24,0.645,14.012,0.648,34.924,0.923,19.42,0.669,22.899,0.393
-Forward Search,Planners,12.94,0.388,7.824,0.268,16.972,0.558,14.388,0.405,13.031,0.229
-Branch and Bound,Planners,12.94,0.388,7.824,0.268,16.972,0.558,14.388,0.405,13.031,0.229
-Sparse Sampling,Planners,19.044,0.563,12.324,0.549,26.312,0.839,16.264,0.473,18.486,0.34
-MCTS,Planners,15.536,0.463,8.82,0.338,21.14,0.65,15.18,0.448,15.169,0.265
-Learned Gate,Learned,19.88,0.957,44.456,0.842,22.564,0.911,14.016,0.583,25.229,0.453
+One-Step VOI,GP-EI with Stopping Rule,13.232,0.402,8.624,0.36,16.62,0.563,11.724,0.402,12.55,0.241
+UCB-LCB,GP-EI with Stopping Rule,12.464,0.396,5.12,0.108,6.312,0.174,13.16,0.274,9.264,0.132
+Pandora's Box,GP-EI with Stopping Rule,22.224,0.64,14.188,0.692,33.712,0.919,18.78,0.656,22.226,0.389
+Forward Search,Planners,12.716,0.39,7.68,0.281,16.724,0.521,13.98,0.389,12.775,0.209
+Branch and Bound,Planners,12.716,0.39,7.68,0.281,16.724,0.521,13.98,0.389,12.775,0.209
+Sparse Sampling,Planners,19.84,0.585,12.056,0.543,24.712,0.754,16.12,0.458,18.182,0.29
+MCTS,Planners,15.228,0.477,8.512,0.35,20.46,0.661,15.0,0.439,14.8,0.26
+Learned Gate,Learned,18.548,0.936,43.136,0.914,21.492,0.869,13.156,0.536,24.083,0.442

@@ -2,7 +2,7 @@
 
     python paper_figures/figure_4/make_figure.py
 
-Reads results_fail10/leaderboard/campaigns.csv (250 seeds per dataset). Writes
+Reads results_fail05/leaderboard/campaigns.csv (250 seeds per dataset). Writes
 figure_4/{data.csv, experiments_to_termination.png}. One bar per agent, colored by family;
 error bars are 95% CIs over the 250 campaigns. A campaign terminates when the agent commits to
 a material or abandons; agents that never stop terminate at the 50-experiment budget.
